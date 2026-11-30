@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>고교 선택과목 매칭 · 대원외고 × 2028 대입 권장과목</title>
+<style>
+  :root{
+    --bg:#f4f6fb;
+    --card:#ffffff;
+    --ink:#0e1729;
+    --ink-2:#33415c;
+    --muted:#6b7a94;
+    --line:#e4e9f2;
+    --line-2:#eef2f8;
+    --brand:#3056e3;
+    --brand-2:#6b8cff;
+    --brand-soft:#eef2ff;
+    --ok:#0e9f6e;
+    --ok-soft:#e7f8f1;
+    --bad:#e0393e;
+    --bad-soft:#fdeced;
+    --warn:#c47f13;
+    --warn-soft:#fdf4e3;
+    --violet:#7c3aed;
+    --teal:#0d9488;
+    --radius:18px;
+    --shadow:0 1px 2px rgba(16,30,60,.04), 0 12px 32px -18px rgba(16,30,60,.28);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1200px 420px at 12% -12%, #e7edff 0%, rgba(231,237,255,0) 62%),
+      radial-gradient(900px 320px at 92% -6%, #eafaf5 0%, rgba(234,250,245,0) 58%),
+      var(--bg);
+    color:var(--ink);
+    font-family:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", "Segoe UI", sans-serif;
+    -webkit-font-smoothing:antialiased;
+    letter-spacing:-0.01em;
+    line-height:1.55;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px 64px}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:20;
+    backdrop-filter:saturate(1.4) blur(10px);
+    background:rgba(255,255,255,.82);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-in{max-width:1180px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:14px}
+  .logo{
+    width:38px;height:38px;border-radius:11px;flex:0 0 auto;
+    background:linear-gradient(140deg,#3056e3,#6b8cff 60%,#22c7a9);
+    color:#fff;display:grid;place-items:center;font-weight:800;font-size:19px;
+    box-shadow:0 8px 18px -8px rgba(48,86,227,.8)
+  }
+  .brand{display:flex;flex-direction:column;line-height:1.2}
+  .brand b{font-size:16px;letter-spacing:-0.02em}
+  .brand span{font-size:11.5px;color:var(--muted);letter-spacing:0}
+  .topbar .grow{flex:1}
+  .pill-top{
+    font-size:11.5px;font-weight:700;color:var(--brand);
+    background:var(--brand-soft);border:1px solid #dbe4ff;
+    padding:6px 11px;border-radius:999px;white-space:nowrap
+  }
+  .meta-top{font-size:11.5px;color:var(--muted);text-align:right;line-height:1.35;white-space:nowrap}
+  @media (max-width:820px){ .meta-top{display:none} }
+
+  /* ---------- hero ---------- */
+  .hero{padding:30px 0 6px}
+  .kicker{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12px;font-weight:700;color:var(--brand);
+    background:#fff;border:1px solid #dbe4ff;border-radius:999px;padding:5px 12px;
+  }
+  .kicker i{width:6px;height:6px;border-radius:50%;background:var(--brand);display:block}
+  h1{font-size:31px;line-height:1.25;margin:14px 0 8px;letter-spacing:-0.035em}
+  h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #cfe0ff 62%);padding:0 2px}
+  .sub{color:var(--ink-2);font-size:14.5px;margin:0;max-width:760px}
+  .sub b{color:var(--ink)}
+
+  /* ---------- cards ---------- */
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);
+  }
+  .card + .card{margin-top:16px}
+  .sec-head{display:flex;align-items:baseline;gap:10px;padding:20px 22px 0}
+  .sec-head h2{font-size:16px;margin:0;letter-spacing:-0.02em}
+  .sec-head .num{
+    width:22px;height:22px;border-radius:7px;background:var(--brand-soft);color:var(--brand);
+    font-size:11.5px;font-weight:800;display:grid;place-items:center;flex:0 0 auto
+  }
+  .sec-head .hint{font-size:12px;color:var(--muted)}
+  .sec-head .right{margin-left:auto;font-size:12px;color:var(--muted)}
+  .card-body{padding:16px 22px 22px}
+
+  /* ---------- controls ---------- */
+  .controls{display:grid;grid-template-columns:1.35fr 1.1fr;gap:16px;margin-top:20px}
+  @media (max-width:900px){ .controls{grid-template-columns:1fr} }
+  .ctrl{padding:18px 20px 20px}
+  .ctrl .label{font-size:11.5px;font-weight:800;color:var(--muted);letter-spacing:.04em;margin-bottom:10px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:13px;font-weight:600;color:var(--ink-2);
+    background:#f7f9fd;border:1px solid var(--line);border-radius:12px;
+    padding:9px 12px;cursor:pointer;transition:.16s ease;user-select:none;
+    font-family:inherit;
+  }
+  .chip:hover{border-color:#c9d6f5;background:#fff;transform:translateY(-1px)}
+  .chip.on{
+    background:linear-gradient(180deg,#fff,#f3f7ff);
+    border-color:#9fb6ff;color:var(--brand);
+    box-shadow:0 0 0 3px #eef2ff, 0 8px 18px -14px rgba(48,86,227,.9)
+  }
+  .chip .dot{width:7px;height:7px;border-radius:50%;background:#c3ccdd}
+  .chip.on .dot{background:var(--brand)}
+  .chip small{font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:0}
+  .chip.on small{color:var(--brand)}
+  .src-line{margin-top:12px;font-size:11.5px;color:var(--muted);display:flex;gap:6px;align-items:flex-start}
+  .src-line .ico{color:var(--brand);font-weight:800}
+
+  .badge-mock{
+    display:inline-flex;align-items:center;gap:4px;
+    font-size:10px;font-weight:800;letter-spacing:.02em;color:#8a5b00;
+    background:#fff5dc;border:1px solid #f2dca4;border-radius:6px;padding:1px 6px;
+  }
+  .badge-real{
+    display:inline-flex;align-items:center;gap:4px;
+    font-size:10px;font-weight:800;letter-spacing:.02em;color:#0b7a56;
+    background:#e6f8f0;border:1px solid #b6e9d4;border-radius:6px;padding:1px 6px;
+  }
+
+  /* ---------- result hero ---------- */
+  .result{margin-top:16px;overflow:hidden}
+  .result-grid{display:grid;grid-template-columns:300px 1fr;gap:0}
+  @media (max-width:900px){ .result-grid{grid-template-columns:1fr} }
+  .result-left{
+    padding:26px 24px;border-right:1px solid var(--line-2);
+    background:linear-gradient(180deg,#fbfcff,#f6f8ff);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center
+  }
+  @media (max-width:900px){ .result-left{border-right:0;border-bottom:1px solid var(--line-2)} }
+  .ring-wrap{position:relative;width:168px;height:168px}
+  .ring-wrap svg{transform:rotate(-90deg)}
+  .ring-bg{fill:none;stroke:#e7ecf7;stroke-width:13}
+  .ring{fill:none;stroke:url(#ringGrad);stroke-width:13;stroke-linecap:round;transition:stroke-dasharray .7s cubic-bezier(.2,.8,.2,1)}
+  .ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .ring-center .big{font-size:36px;font-weight:800;letter-spacing:-0.04em;line-height:1}
+  .ring-center .big span{font-size:16px;color:var(--muted);font-weight:700}
+  .ring-center .sm{font-size:11.5px;color:var(--muted);margin-top:6px}
+  .verdict{
+    margin-top:16px;display:inline-flex;align-items:center;gap:7px;
+    font-size:13.5px;font-weight:800;padding:8px 14px;border-radius:999px
+  }
+  .verdict.ok{color:#0a7b57;background:var(--ok-soft);border:1px solid #b7e8d4}
+  .verdict.warn{color:#9a6207;background:var(--warn-soft);border:1px solid #f0dbaa}
+  .verdict.bad{color:#a92227;background:var(--bad-soft);border:1px solid #f7c9cb}
+  .result-right{padding:24px 26px 26px}
+  .result-top{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
+  .result-top h3{margin:0;font-size:19px;letter-spacing:-0.025em}
+  .result-top .u{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .result-top .sep{width:1px;height:34px;background:var(--line);margin:0 6px}
+  .insight{
+    margin-top:16px;background:#fbfcff;border:1px dashed #d9e2f6;border-radius:13px;
+    padding:14px 16px;font-size:13.5px;color:var(--ink-2);line-height:1.62
+  }
+  .insight b{color:var(--ink)}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+  @media (max-width:640px){ .stats{grid-template-columns:1fr} }
+  .stat{border:1px solid var(--line);border-radius:13px;padding:12px 14px;background:#fff}
+  .stat .k{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.02em}
+  .stat .v{font-size:17px;font-weight:800;letter-spacing:-0.03em;margin-top:3px}
+  .stat .v small{font-size:12px;color:var(--muted);font-weight:700}
+  .stat .d{font-size:11px;color:var(--muted);margin-top:2px}
+
+  /* ---------- comparison ---------- */
+  .cmp{display:grid;gap:9px}
+  .cmp-row{display:grid;grid-template-columns:200px 1fr 62px;gap:12px;align-items:center}
+  @media (max-width:640px){ .cmp-row{grid-template-columns:130px 1fr 54px} }
+  .cmp-name{font-size:12.5px;font-weight:700;color:var(--ink-2);display:flex;align-items:center;gap:6px}
+  .cmp-name .cur{font-size:10px;color:var(--brand);background:var(--brand-soft);border-radius:5px;padding:1px 5px;font-weight:800}
+  .bar{height:9px;background:#eef1f8;border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#3056e3,#6b8cff);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+  .bar i.warn{background:linear-gradient(90deg,#e0a13a,#f2c46a)}
+  .bar i.bad{background:linear-gradient(90deg,#e0393e,#f58b8e)}
+  .cmp-val{font-size:12.5px;font-weight:800;text-align:right;color:var(--ink-2)}
+
+  /* ---------- match table ---------- */
+  table.match{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+  table.match th{
+    text-align:left;font-size:11.5px;color:var(--muted);font-weight:800;letter-spacing:.02em;
+    padding:10px 12px;background:#fbfcff;border-bottom:1px solid var(--line);border-top:1px solid var(--line)
+  }
+  table.match th:first-child{border-left:1px solid var(--line);border-top-left-radius:10px}
+  table.match th:last-child{border-right:1px solid var(--line);border-top-right-radius:10px}
+  table.match td{padding:12px;border-bottom:1px solid var(--line-2);vertical-align:middle}
+  table.match tr.ok td:first-child{border-left:3px solid var(--ok)}
+  table.match tr.bad td:first-child{border-left:3px solid var(--bad)}
+  table.match tr.bad{background:#fffafa}
+  .subj{font-weight:800;font-size:13.5px;letter-spacing:-0.01em}
+  .subj .nt{display:block;font-size:11px;color:var(--muted);font-weight:600;margin-top:2px;letter-spacing:0}
+  .tag{
+    display:inline-block;font-size:10.5px;font-weight:800;border-radius:6px;padding:2px 7px;white-space:nowrap
+  }
+  .t-gong{background:#f1f4fa;color:#5d6b85}
+  .t-il{background:#eaf1ff;color:#2258d8}
+  .t-jin{background:#f3ecff;color:#6b30d9}
+  .t-yung{background:#e6f7f5;color:#0b7f76}
+  .mark{
+    display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:12.5px;
+    padding:5px 10px;border-radius:9px;white-space:nowrap
+  }
+  .mark.ok{color:#0a7b57;background:var(--ok-soft);border:1px solid #c2ebdb}
+  .mark.bad{color:#a92227;background:var(--bad-soft);border:1px solid #f8cdcf}
+  .mark .x{font-weight:900}
+  .term{font-size:12.5px;font-weight:700}
+  .term span{display:block;font-size:11px;color:var(--muted);font-weight:600}
+  .none{color:#a92227;font-weight:700;font-size:12.5px}
+
+  /* ---------- make-up cards ---------- */
+  .mk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:12px}
+  @media (max-width:900px){ .mk-grid{grid-template-columns:1fr} }
+  .mk{
+    border:1px solid var(--line);border-radius:14px;padding:14px 15px;background:#fff;
+    display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden
+  }
+  .mk:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,#6b8cff,#22c7a9)}
+  .mk .kind{font-size:10.5px;font-weight:800;color:var(--brand);letter-spacing:.02em}
+  .mk .ttl{font-size:13.5px;font-weight:800;letter-spacing:-0.02em;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .mk .subj-pill{font-size:11px;font-weight:800;color:#0b7f76;background:#e6f7f5;border-radius:6px;padding:2px 7px}
+  .mk .det{font-size:12px;color:var(--ink-2);line-height:1.55}
+  .mk .foot{font-size:11px;color:var(--muted);margin-top:auto}
+  .mk-note{
+    margin-top:12px;font-size:11.5px;color:var(--muted);
+    background:#fbfcff;border:1px dashed #dde4f3;border-radius:11px;padding:10px 13px
+  }
+
+  /* ---------- curriculum summary ---------- */
+  .cur-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  @media (max-width:900px){ .cur-grid{grid-template-columns:1fr} }
+  .cur{border:1px solid var(--line);border-radius:13px;padding:13px 15px;background:#fff}
+  .cur h4{margin:0 0 9px;font-size:12.5px;font-weight:800;display:flex;align-items:center;gap:8px;letter-spacing:-0.01em}
+  .cur h4 .cnt{font-size:10.5px;color:var(--muted);font-weight:700}
+  .cur .tags{display:flex;flex-wrap:wrap;gap:5px}
+  .cur .tags span{font-size:11.5px;font-weight:600;color:var(--ink-2);background:#f7f9fd;border:1px solid var(--line-2);border-radius:7px;padding:3px 7px}
+  .cur .tags span.jin{border-color:#e5d9ff;background:#faf7ff;color:#5b28c2}
+  .cur .tags span.yung{border-color:#cfeeea;background:#f4fdfb;color:#0b7f76}
+  .cur .tags span.il{border-color:#dbe6ff;background:#f7faff;color:#2258d8}
+  .school-facts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .school-facts span{font-size:11px;font-weight:700;color:var(--ink-2);background:#f7f9fd;border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+  .school-note{margin-top:10px;font-size:11.5px;color:var(--muted);line-height:1.6}
+  .mk.more{background:linear-gradient(180deg,#fbfcff,#f6f8ff);border-style:dashed;justify-content:center}
+  .mk.more .ttl{font-size:13px;color:var(--ink-2)}
+  .mk.more .det{font-size:11.5px;color:var(--muted)}
+  .missing-box{
+    margin-top:12px;border:1px solid #f6d3d5;background:linear-gradient(180deg,#fffafa,#fff);border-radius:13px;padding:13px 15px
+  }
+  .missing-box .h{font-size:12px;font-weight:800;color:#a92227;margin-bottom:7px}
+  .missing-box .tags{display:flex;flex-wrap:wrap;gap:5px}
+  .missing-box .tags span{font-size:11.5px;font-weight:700;color:#a92227;background:#fdeced;border:1px solid #f8cdcf;border-radius:7px;padding:3px 7px}
+
+  /* ---------- detail ---------- */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:900px){ .two{grid-template-columns:1fr} }
+  .info{border:1px solid var(--line);border-radius:13px;padding:15px 16px;background:#fff}
+  .info h4{margin:0 0 4px;font-size:13.5px;letter-spacing:-0.02em}
+  .info .univ{font-size:11px;color:var(--muted);font-weight:700;margin-bottom:10px}
+  .info ul{margin:0;padding-left:16px}
+  .info li{font-size:12.5px;color:var(--ink-2);margin:5px 0;line-height:1.55}
+  .info li b{color:var(--ink)}
+  .info a{color:var(--brand);text-decoration:none;border-bottom:1px solid #c8d6ff}
+  .major-bar{
+    display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+    background:linear-gradient(180deg,#f8faff,#f3f6ff);border:1px solid #e0e8ff;border-radius:13px;padding:12px 15px
+  }
+  .major-bar .who{font-size:12.5px;font-weight:800;letter-spacing:-0.01em}
+  .major-bar .sum{font-size:12px;color:var(--ink-2);flex:1;min-width:240px}
+  .major-bar .r{display:flex;gap:6px;flex-wrap:wrap}
+  .major-bar .r span{font-size:11px;font-weight:800;color:#2258d8;background:#fff;border:1px solid #d5e0ff;border-radius:999px;padding:3px 9px}
+  .quote{
+    margin-top:10px;background:#fbfcff;border-left:3px solid var(--brand-2);border-radius:0 9px 9px 0;
+    padding:9px 12px;font-size:12px;color:var(--ink-2)
+  }
+
+  /* ---------- sources ---------- */
+  .src-list{display:grid;gap:9px}
+  .src{display:grid;grid-template-columns:74px 1fr;gap:12px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:#fff}
+  .src .k{font-size:10.5px;font-weight:800;color:var(--brand);background:var(--brand-soft);border-radius:6px;padding:3px 7px;text-align:center}
+  .src .v{font-size:12.5px;font-weight:700;line-height:1.45}
+  .src .v small{display:block;font-size:11px;color:var(--muted);font-weight:600;margin-top:2px}
+  .src a{color:var(--brand);text-decoration:none;word-break:break-all}
+
+  /* ---------- footer ---------- */
+  .foot-note{
+    margin-top:18px;font-size:11.5px;color:var(--muted);line-height:1.7;
+    background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px
+  }
+  .foot-note b{color:var(--ink-2)}
+  .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:11.5px;color:var(--muted);margin-top:10px}
+  .legend span{display:inline-flex;align-items:center;gap:5px}
+  .legend i{width:9px;height:9px;border-radius:3px;display:block}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="logo">과</div>
+    <div class="brand">
+      <b>과목나침반</b>
+      <span>고교 교육과정 × 2028 대입 권장과목 매칭</span>
+    </div>
+    <div class="grow"></div>
+    <div class="pill-top">발주 협의용 프로토타입</div>
+    <div class="meta-top">
+      데이터 기준 2026-11-30<br>
+      적용 학년도 2028 (2025학년도 고교 입학생)
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="hero">
+    <span class="kicker"><i></i>학교는 무엇을 가르치고, 그 학과는 무엇을 원하는가</span>
+    <h1>내 학교 교육과정으로 <em>그 학과</em>에 갈 수 있을까?</h1>
+    <p class="sub">
+      학교알리미에 공시된 <b>실제 교육과정 편제표</b>와 대학이 발표한 <b>2028학년도 권장과목</b>을 과목 단위로 대조합니다.
+      편제에 없는 과목은 <b>공동교육과정·온라인학교 보완</b>까지 함께 안내합니다.
+    </p>
+  </div>
+
+  <!-- 1. 선택 -->
+  <div class="controls">
+    <div class="card ctrl">
+      <div class="label">① 고등학교 선택</div>
+      <div class="chips" id="schoolChips"></div>
+      <div class="src-line" id="schoolSrc"></div>
+      <div class="school-facts" id="schoolFacts"></div>
+      <div class="school-note" id="schoolNote"></div>
+    </div>
+    <div class="card ctrl">
+      <div class="label">② 목표 대학 · 학과 선택</div>
+      <div class="chips" id="majorChips"></div>
+      <div class="src-line" id="majorSrc"></div>
+    </div>
+  </div>
+
+  <!-- 2. 결과 -->
+  <div class="card result">
+    <div class="result-grid">
+      <div class="result-left">
+        <div class="ring-wrap">
+          <svg width="168" height="168" viewBox="0 0 168 168">
+            <defs>
+              <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#3056e3"/>
+                <stop offset="100%" stop-color="#22c7a9"/>
+              </linearGradient>
+            </defs>
+            <circle class="ring-bg" cx="84" cy="84" r="68"></circle>
+            <circle class="ring" id="ring" cx="84" cy="84" r="68"></circle>
+          </svg>
+          <div class="ring-center">
+            <div class="big"><span id="metN">0</span><span>/</span><span id="totN">0</span></div>
+            <div class="sm">권장·요구 항목 충족</div>
+          </div>
+        </div>
+        <div class="verdict bad" id="verdict">보완 필요</div>
+      </div>
+      <div class="result-right">
+        <div class="result-top">
+          <div>
+            <h3 id="resSchool">대원외국어고등학교</h3>
+            <div class="u" id="resSchoolSub"></div>
+          </div>
+          <div class="sep"></div>
+          <div>
+            <h3 id="resMajor">서울대학교 의예과</h3>
+            <div class="u" id="resMajorSub"></div>
+          </div>
+        </div>
+        <div class="insight" id="insight"></div>
+        <div class="stats">
+          <div class="stat">
+            <div class="k">지정 과목 충족</div>
+            <div class="v" id="stat1">–</div>
+            <div class="d" id="stat1d"></div>
+          </div>
+          <div class="stat">
+            <div class="k">과학 진로선택 개설</div>
+            <div class="v" id="stat2">–</div>
+            <div class="d">대학 요구 기준 3과목 이상</div>
+          </div>
+          <div class="stat">
+            <div class="k">제2외국어 / 한문</div>
+            <div class="v" id="stat3">–</div>
+            <div class="d" id="stat3d"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. 학교 비교 -->
+  <div class="card">
+    <div class="sec-head">
+      <span class="num">③</span><h2>같은 학과, 학교별 충족도 비교</h2>
+      <span class="hint">선택한 학과 기준 · 현재 학교 강조</span>
+    </div>
+    <div class="card-body">
+      <div class="cmp" id="cmp"></div>
+    </div>
+  </div>
+
+  <!-- 4. 매칭 표 -->
+  <div class="card">
+    <div class="sec-head">
+      <span class="num">④</span><h2>권장과목 × 실제 개설 여부</h2>
+      <span class="right" id="tableRight"></span>
+    </div>
+    <div class="card-body" style="padding-top:14px">
+      <table class="match">
+        <thead>
+          <tr>
+            <th style="width:26%">권장 · 요구 과목</th>
+            <th style="width:24%">교과 / 유형</th>
+            <th style="width:20%">판정</th>
+            <th style="width:30%">우리 학교 개설 정보</th>
+          </tr>
+        </thead>
+        <tbody id="matchBody"></tbody>
+      </table>
+      <div class="legend">
+        <span><i style="background:#6b7a94"></i>공통</span>
+        <span><i style="background:#2258d8"></i>일반선택</span>
+        <span><i style="background:#6b30d9"></i>진로선택</span>
+        <span><i style="background:#0b7f76"></i>융합선택</span>
+        <span style="margin-left:auto">✅ 개설 = 편제표에 편성 · ❌ 미개설 = 공동교육과정·온라인학교 보완 필요</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. 보완 -->
+  <div class="card" id="makeupCard">
+    <div class="sec-head">
+      <span class="num">⑤</span><h2>미개설 과목 보완 방안</h2>
+      <span class="hint">공동교육과정 · 온라인학교 · 지역 연계</span>
+      <span class="right"><span class="badge-mock">예시 데이터</span></span>
+    </div>
+    <div class="card-body">
+      <div class="mk-grid" id="makeupGrid"></div>
+      <div class="mk-note" id="makeupNote"></div>
+    </div>
+  </div>
+
+  <!-- 6. 편제표 요약 -->
+  <div class="card">
+    <div class="sec-head">
+      <span class="num">⑥</span><h2>학교 교육과정 편제표 요약</h2>
+      <span class="hint" id="curHint"></span>
+    </div>
+    <div class="card-body">
+      <div class="cur-grid" id="curGrid"></div>
+      <div class="missing-box" id="missingBox"></div>
+    </div>
+  </div>
+
+  <!-- 7. 대학 반영 방식 -->
+  <div class="card">
+    <div class="sec-head">
+      <span class="num">⑦</span><h2>대학·학과별 반영 방식 상세</h2>
+      <span class="hint">권장과목은 지원 자격이 아니라 평가 자료입니다</span>
+    </div>
+    <div class="card-body">
+      <div class="major-bar" id="majorBar"></div>
+      <div class="two" style="margin-top:12px">
+        <div class="info">
+          <h4>권장과목은 어떻게 쓰이나</h4>
+          <div class="univ">서울대학교 · 2028학년도 전공 연계 과목 선택 안내</div>
+          <ul>
+            <li><b>수시 서류평가</b>와 <b>정시 교과역량평가</b>에 이수 여부가 반영됩니다.</li>
+            <li>미이수만으로 <b>지원이 제한되거나 자동 감점</b>되지는 않습니다.</li>
+            <li>이수 여부뿐 아니라 <b>주도적 학습 경험과 깊이</b>를 함께 봅니다.</li>
+            <li>교과 위계를 고려해야 합니다 — 미적분Ⅱ는 미적분Ⅰ을 밟고 올라가는 과목이라 3학년에 몰아 담기 어렵습니다.</li>
+          </ul>
+          <div class="quote">의예과는 과학 진로선택 3과목 이상에 <b>‘세포와 물질대사·생물의 유전’ 포함</b>을 권장하고, 일반선택 <b>생명과학</b>을 우선 이수하도록 안내합니다.</div>
+        </div>
+        <div class="info">
+          <h4>개설되지 않은 과목은 어떻게 평가되나</h4>
+          <div class="univ">연세대학교 · 2028학년도 전공연계과목 선택 가이드라인</div>
+          <ul>
+            <li>같은 과목이라도 <b>개설됐는데 이수하지 않은 경우</b>와 <b>개설되지 않아 이수할 수 없었던 경우</b>를 구분해 평가합니다.</li>
+            <li>학교 여건상 개설되지 않았을 때 <b>공동교육과정 참여 등 적극적 이수 노력</b>은 긍정적으로 평가할 수 있다고 밝혔습니다.</li>
+            <li>인문계열은 <b>특정 전공연계과목을 지정하지 않고</b> 진로·적성에 따른 선택을 권장합니다.</li>
+            <li>반영처: 학생부종합 서류평가, 교과추천형 2단계 서류평가.</li>
+          </ul>
+          <div class="quote">→ 그래서 이 화면은 <b>‘유리/불리 점수화’가 아니라 ‘개설 여부 + 보완 경로’</b>를 보여주는 방식이 안전합니다.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. 출처 -->
+  <div class="card">
+    <div class="sec-head">
+      <span class="num">⑧</span><h2>출처</h2>
+      <span class="hint">원문 링크로 바로 확인</span>
+    </div>
+    <div class="card-body">
+      <div class="src-list" id="srcList"></div>
+    </div>
+  </div>
+
+  <div class="foot-note">
+    <b>프로토타입 안내.</b> 학교 교육과정 데이터는 대원외국어고등학교의 경우 <b>학교알리미 공시 원문(2026학년도 학교교육과정 편성·운영·평가 계획 PDF)</b>에서 파싱한 실제 값이고,
+    비교용 학교 3곳과 보완 방안 카드는 <b>서비스 구조를 보여주기 위한 예시(Mock) 데이터</b>입니다(화면에 배지 표시).
+    권장과목은 서울대·연세대가 발표한 2028학년도 기준 자료이며, 대학·학년도에 따라 달라질 수 있어 원서 접수 전 모집요강 확인이 필요합니다.
+    편제표에 있어도 수강 인원이 적으면 폐강될 수 있으므로, 최종 확인은 학교 교육과정 담당 부서에서 해야 합니다.
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   실제 데이터 — 대원외국어고등학교
+   출처: 학교알리미 공시「2026학년도 대원외고 학교교육과정 편성·운영·평가 계획」
+        (공시 2026년 4월, 작성 최유정 / 확인 도병준)
+        Ⅱ. 교육과정 편성 > 2. 2025학년도(2022 개정 교육과정) 입학생 (pp.55~56)
+   → 2025학년도 입학생 = 2028학년도 대입 대상
+   ========================================================= */
+const DAEWON_SUBS = {
+  /* 수학 */
+  '공통수학1':{type:'공통', term:'1학년 1학기'},
+  '공통수학2':{type:'공통', term:'1학년 2학기'},
+  '대수':{type:'일반선택', term:'2학년 1학기'},
+  '미적분Ⅰ':{type:'일반선택', term:'2학년 2학기'},
+  '확률과 통계':{type:'일반선택', term:'3학년 1학기'},
+  '미적분Ⅱ':{type:'진로선택', term:'3학년 1학기', note:'경제 수학과 택1'},
+  '경제 수학':{type:'진로선택', term:'3학년 1학기', note:'미적분Ⅱ와 택1'},
+  '수학과 문화':{type:'융합선택', term:'3학년 2학기'},
+  '실용 통계':{type:'융합선택', term:'3학년 2학기'},
+  '수학과제 탐구':{type:'융합선택', term:'3학년 2학기'},
+  /* 국어 */
+  '문학':{type:'일반선택', term:'2학년 1학기'},
+  '화법과 언어':{type:'일반선택', term:'2학년 2학기', note:'생활 한국어와 택1'},
+  '독서와 작문':{type:'일반선택', term:'3학년 1학기', note:'학습 한국어와 택1'},
+  '독서 토론과 글쓰기':{type:'융합선택', term:'3학년 2학기'},
+  '매체 의사소통':{type:'융합선택', term:'3학년 2학기'},
+  /* 영어 */
+  '세계 문화와 영어':{type:'융합선택', term:'3학년 2학기'},
+  '심화 영어 회화Ⅰ':{type:'진로선택', term:'1학년 1학기'},
+  '심화 영어 회화Ⅱ':{type:'진로선택', term:'1학년 2학기'},
+  '심화 영어Ⅰ':{type:'진로선택', term:'2학년 1학기'},
+  '심화 영어Ⅱ':{type:'진로선택', term:'2학년 2학기'},
+  '영미 문학 읽기':{type:'진로선택', term:'3학년 2학기'},
+  '심화 영어 독해와 작문':{type:'진로선택', term:'3학년 2학기'},
+  '영어 비판적 사고와 논증':{type:'진로선택', term:'3학년 2학기'},
+  /* 사회 */
+  '인문학과 윤리':{type:'진로선택', term:'2학년 1학기'},
+  '윤리문제 탐구':{type:'융합선택', term:'2학년 2학기'},
+  '지역 이해':{type:'진로선택', term:'2학년 1학기'},
+  '세계 역사와 문화':{type:'진로선택', term:'2학년 1학기'},
+  '미시경제학 탐구':{type:'진로선택', term:'2학년 1학기'},
+  '비교 문화':{type:'진로선택', term:'2학년 2학기'},
+  '현대 세계의 변화':{type:'진로선택', term:'2학년 2학기'},
+  '거시경제학 탐구':{type:'진로선택', term:'2학년 2학기'},
+  '세계 문제와 미래 사회':{type:'진로선택', term:'3학년 2학기'},
+  '역사학으로 국제사회 읽기':{type:'진로선택', term:'3학년 2학기'},
+  '동양근대사 탐구':{type:'진로선택', term:'3학년 2학기'},
+  '국제 정치':{type:'진로선택', term:'3학년 2학기'},
+  /* 과학 — 통합과학·과학탐구실험 + 3학년 융합선택 3과목이 전부 */
+  '통합과학1':{type:'공통', term:'1학년 1학기'},
+  '통합과학2':{type:'공통', term:'1학년 2학기'},
+  '과학탐구실험1':{type:'공통', term:'2학년 1학기'},
+  '과학탐구실험2':{type:'공통', term:'2학년 2학기'},
+  '기후변화와 환경생태':{type:'융합선택', term:'3학년 1학기'},
+  '과학의 역사와 문화':{type:'융합선택', term:'3학년 1학기'},
+  '융합과학 탐구':{type:'융합선택', term:'3학년 1학기'},
+  /* 체육·예술·교양 */
+  '스포츠 생활1':{type:'융합선택', term:'2학년 1학기'},
+  '스포츠 생활2':{type:'융합선택', term:'2학년 2학기'},
+  '스포츠 문화':{type:'진로선택', term:'3학년 1학기'},
+  '스포츠 과학':{type:'진로선택', term:'3학년 2학기'},
+  '생태와 환경':{type:'일반선택', term:'3학년 2학기'},
+  '진로와 직업':{type:'일반선택', term:'3학년 1학기'},
+  '인간과 경제활동':{type:'융합선택', term:'3학년 2학기'},
+  '교육의 이해':{type:'진로선택', term:'3학년 1학기'},
+  '논술':{type:'융합선택', term:'3학년 2학기'},
+  '논리와 사고':{type:'진로선택', term:'3학년 2학기'},
+  /* 제2외국어 — 전공어 1개(6학점) + 회화·문화·심화·독해와 작문 총 42학점 */
+  '전공 기초 외국어':{type:'진로선택', term:'1학년 1학기 (6학점)'},
+  '전공어 회화Ⅰ':{type:'진로선택', term:'1학년 2학기'},
+  '전공어 회화Ⅱ':{type:'진로선택', term:'2학년 1학기'},
+  '전공어 독해와 작문Ⅰ':{type:'진로선택', term:'2학년 2학기'},
+  '전공어 독해와 작문Ⅱ':{type:'진로선택', term:'3학년 1학기'},
+  '전공어권 문화':{type:'융합선택', term:'3학년 1학기'},
+  '심화 전공어':{type:'진로선택', term:'3학년 2학기'}
+};
+
+const SCHOOLS = [
+  {
+    id:'daewon',
+    name:'대원외국어고등학교',
+    short:'대원외고',
+    kind:'외국어고 · 특수목적고',
+    real:true,
+    cohort:'2025학년도 입학생 → 2028학년도 대입',
+    facts:['선택과목 개설 폭 넓음','제2외국어 42학점 편성','과학 진로선택 0과목'],
+    note:'2·3학년 선택과목이 외국어·인문 중심으로 짜여 있고, 자연계 진로선택은 편성되어 있지 않습니다.',
+    subs:DAEWON_SUBS,
+    sciCareer:0,
+    sciCareerList:[],
+    foreign:{ok:true, note:'전공 기초 외국어 6학점 + 회화Ⅰ·Ⅱ·어권 문화·심화·독해와 작문 = 42학점 편성(필수 41)'},
+    cur:[
+      {g:'제2외국어 (42학점 편성)', items:[['전공 기초 외국어','jin'],['전공어 회화Ⅰ·Ⅱ','jin'],['전공어 독해와 작문Ⅰ·Ⅱ','jin'],['전공어권 문화','yung'],['심화 전공어','jin']]},
+      {g:'국어', items:[['공통국어1·2',''],['문학','il'],['화법과 언어','il'],['생활 한국어','yung'],['독서와 작문','il'],['학습 한국어','yung'],['독서 토론과 글쓰기','yung'],['매체 의사소통','yung']]},
+      {g:'수학', items:[['공통수학1·2',''],['대수','il'],['미적분Ⅰ','il'],['확률과 통계','il'],['미적분Ⅱ','jin'],['경제 수학','jin'],['수학과 문화·실용 통계·수학과제 탐구','yung']]},
+      {g:'영어', items:[['공통영어1·2',''],['세계 문화와 영어','yung'],['심화 영어 회화Ⅰ·Ⅱ','jin'],['심화 영어Ⅰ·Ⅱ','jin'],['영미 문학 읽기','jin'],['심화 영어 독해와 작문','jin'],['영어 비판적 사고와 논증','jin']]},
+      {g:'사회', items:[['한국사1·2',''],['통합사회1·2',''],['인문학과 윤리','jin'],['윤리문제 탐구','yung'],['지역 이해·세계 역사와 문화·미시경제학 탐구','jin'],['비교 문화·현대 세계의 변화·거시경제학 탐구','jin'],['세계 문제와 미래 사회·역사학으로 국제사회 읽기·동양근대사 탐구·국제 정치','jin']]},
+      {g:'과학 — 진로선택 0과목', items:[['통합과학1·2',''],['과학탐구실험1·2',''],['기후변화와 환경생태','yung'],['과학의 역사와 문화','yung'],['융합과학 탐구','yung']]},
+      {g:'교양', items:[['생태와 환경','il'],['진로와 직업','il'],['인간과 경제활동','yung'],['교육의 이해','jin'],['논술','yung'],['논리와 사고','jin']]},
+      {g:'체육 · 예술', items:[['체육1·2','il'],['스포츠 생활1·2','yung'],['스포츠 문화','jin'],['스포츠 과학','jin'],['음악·미술','il']]}
+    ],
+    missing:['기하','물리학','화학','생명과학','지구과학','과학 진로선택 8과목 전체'],
+    missingNote:'자연계 진로선택(역학과 에너지·전자기와 양자·물질의 구조와 성질·화학 반응의 세계·세포와 물질대사·생물의 유전 등)이 편제에 없습니다.'
+  },
+  {
+    id:'mock_a',
+    name:'서울 일반고 A',
+    short:'일반고 A',
+    kind:'일반고',
+    real:false,
+    cohort:'2028 대입 기준 구성 (예시)',
+    facts:['자연계 진로선택 6과목','기하·미적분Ⅱ 개설','제2외국어 일반선택'],
+    note:'자연계 진로선택을 고르게 개설한 전형적인 일반고 구성입니다.',
+    subs:{
+      '미적분Ⅰ':{type:'일반선택', term:'2학년 2학기'},
+      '미적분Ⅱ':{type:'진로선택', term:'3학년 1학기'},
+      '기하':{type:'진로선택', term:'3학년 1학기'},
+      '확률과 통계':{type:'일반선택', term:'2학년 2학기'},
+      '물리학':{type:'일반선택', term:'2학년 1학기'},
+      '화학':{type:'일반선택', term:'2학년 1학기'},
+      '생명과학':{type:'일반선택', term:'2학년 2학기'},
+      '지구과학':{type:'일반선택', term:'2학년 2학기'},
+      '역학과 에너지':{type:'진로선택', term:'3학년 1학기'},
+      '전자기와 양자':{type:'진로선택', term:'3학년 2학기'},
+      '물질의 구조와 성질':{type:'진로선택', term:'3학년 1학기'},
+      '화학 반응의 세계':{type:'진로선택', term:'3학년 2학기'},
+      '세포와 물질대사':{type:'진로선택', term:'3학년 1학기'},
+      '생물의 유전':{type:'진로선택', term:'3학년 2학기'},
+      '중국어Ⅰ':{type:'일반선택', term:'2학년 1학기'},
+      '일본어Ⅰ':{type:'일반선택', term:'2학년 1학기'}
+    },
+    sciCareer:6,
+    sciCareerList:['역학과 에너지','전자기와 양자','물질의 구조와 성질','화학 반응의 세계','세포와 물질대사','생물의 유전'],
+    foreign:{ok:true, note:'제2외국어Ⅰ(중국어·일본어) 일반선택 개설'},
+    cur:[
+      {g:'수학', items:[['공통수학1·2',''],['대수','il'],['미적분Ⅰ','il'],['확률과 통계','il'],['기하','jin'],['미적분Ⅱ','jin'],['수학과제 탐구','yung']]},
+      {g:'과학', items:[['통합과학1·2',''],['과학탐구실험1·2',''],['물리학','il'],['화학','il'],['생명과학','il'],['지구과학','il'],['역학과 에너지','jin'],['전자기와 양자','jin'],['물질의 구조와 성질','jin'],['화학 반응의 세계','jin'],['세포와 물질대사','jin'],['생물의 유전','jin']]},
+      {g:'국어 · 영어', items:[['공통국어1·2',''],['문학','il'],['화법과 언어','il'],['독서와 작문','il'],['공통영어1·2',''],['영어Ⅰ·Ⅱ','il'],['영미 문학 읽기','jin']]},
+      {g:'사회 · 제2외국어', items:[['한국사1·2',''],['통합사회1·2',''],['사회·문화','il'],['생활과 윤리','il'],['중국어Ⅰ','il'],['일본어Ⅰ','il']]}
+    ],
+    missing:[],
+    missingNote:'2028 대입 기준 주요 권장과목이 모두 편성된 예시 학교입니다.'
+  },
+  {
+    id:'mock_b',
+    name:'경기 과학고 B',
+    short:'과학고 B',
+    kind:'과학고',
+    real:false,
+    cohort:'2028 대입 기준 구성 (예시)',
+    facts:['자연계 진로선택 7과목','과학과제 연구 개설','제2외국어 미편성'],
+    note:'과학 진로선택이 가장 많지만 제2외국어·한문 교과가 없습니다.',
+    subs:{
+      '미적분Ⅱ':{type:'진로선택', term:'3학년 1학기'},
+      '기하':{type:'진로선택', term:'3학년 1학기'},
+      '물리학':{type:'일반선택', term:'2학년 1학기'},
+      '화학':{type:'일반선택', term:'2학년 1학기'},
+      '생명과학':{type:'일반선택', term:'2학년 2학기'},
+      '지구과학':{type:'일반선택', term:'2학년 2학기'},
+      '역학과 에너지':{type:'진로선택', term:'3학년 1학기'},
+      '전자기와 양자':{type:'진로선택', term:'3학년 1학기'},
+      '물질의 구조와 성질':{type:'진로선택', term:'3학년 1학기'},
+      '화학 반응의 세계':{type:'진로선택', term:'3학년 1학기'},
+      '세포와 물질대사':{type:'진로선택', term:'3학년 2학기'},
+      '생물의 유전':{type:'진로선택', term:'3학년 2학기'},
+      '과학과제 연구':{type:'진로선택', term:'3학년 2학기'}
+    },
+    sciCareer:7,
+    sciCareerList:['역학과 에너지','전자기와 양자','물질의 구조와 성질','화학 반응의 세계','세포와 물질대사','생물의 유전','과학과제 연구'],
+    foreign:{ok:false, note:'제2외국어·한문 교과 미편성'},
+    cur:[
+      {g:'수학', items:[['공통수학1·2',''],['대수','il'],['미적분Ⅰ','il'],['기하','jin'],['미적분Ⅱ','jin']]},
+      {g:'과학', items:[['통합과학1·2',''],['물리학','il'],['화학','il'],['생명과학','il'],['지구과학','il'],['역학과 에너지','jin'],['전자기와 양자','jin'],['물질의 구조와 성질','jin'],['화학 반응의 세계','jin'],['세포와 물질대사','jin'],['생물의 유전','jin'],['과학과제 연구','jin']]},
+      {g:'국어 · 영어', items:[['공통국어1·2',''],['문학','il'],['독서와 작문','il'],['공통영어1·2',''],['영어Ⅰ·Ⅱ','il'],['심화 영어','jin']]},
+      {g:'사회 · 기타', items:[['한국사1·2',''],['통합사회1·2',''],['사회·문화','il'],['정보','il']]}
+    ],
+    missing:['제2외국어 / 한문'],
+    missingNote:'인문·사회계열이 요구하는 제2외국어/한문 교과가 편성되어 있지 않습니다.'
+  },
+  {
+    id:'mock_c',
+    name:'서울 자사고 C',
+    short:'자사고 C',
+    kind:'자립형사립고',
+    real:false,
+    cohort:'2028 대입 기준 구성 (예시)',
+    facts:['자연계 진로선택 4과목','기하·미적분Ⅱ 개설','생물의 유전 미개설'],
+    note:'자연계 과목은 상위권이나 생명 계열 진로선택이 일부 비어 있습니다.',
+    subs:{
+      '미적분Ⅱ':{type:'진로선택', term:'3학년 1학기'},
+      '기하':{type:'진로선택', term:'3학년 1학기'},
+      '확률과 통계':{type:'일반선택', term:'3학년 1학기'},
+      '물리학':{type:'일반선택', term:'2학년 1학기'},
+      '화학':{type:'일반선택', term:'2학년 1학기'},
+      '생명과학':{type:'일반선택', term:'2학년 2학기'},
+      '세포와 물질대사':{type:'진로선택', term:'3학년 1학기'},
+      '물질의 구조와 성질':{type:'진로선택', term:'3학년 1학기'},
+      '화학 반응의 세계':{type:'진로선택', term:'3학년 2학기'},
+      '역학과 에너지':{type:'진로선택', term:'3학년 2학기'},
+      '중국어Ⅰ':{type:'일반선택', term:'2학년 1학기'},
+      '스페인어Ⅰ':{type:'일반선택', term:'2학년 2학기'}
+    },
+    sciCareer:4,
+    sciCareerList:['세포와 물질대사','물질의 구조와 성질','화학 반응의 세계','역학과 에너지'],
+    foreign:{ok:true, note:'제2외국어Ⅰ(중국어·스페인어) 개설'},
+    cur:[
+      {g:'수학', items:[['공통수학1·2',''],['대수','il'],['미적분Ⅰ','il'],['확률과 통계','il'],['기하','jin'],['미적분Ⅱ','jin']]},
+      {g:'과학', items:[['통합과학1·2',''],['물리학','il'],['화학','il'],['생명과학','il'],['세포와 물질대사','jin'],['물질의 구조와 성질','jin'],['화학 반응의 세계','jin'],['역학과 에너지','jin']]},
+      {g:'국어 · 영어', items:[['공통국어1·2',''],['문학','il'],['화법과 언어','il'],['독서와 작문','il'],['공통영어1·2',''],['영어Ⅰ·Ⅱ','il']]},
+      {g:'사회 · 제2외국어', items:[['한국사1·2',''],['통합사회1·2',''],['사회·문화','il'],['윤리와 사상','il'],['중국어Ⅰ','il'],['스페인어Ⅰ','il']]}
+    ],
+    missing:['생물의 유전'],
+    missingNote:'생명 계열 진로선택 ‘생물의 유전’이 편제되어 있지 않습니다.'
+  }
+];
+
+/* =========================================================
+   실제 데이터 — 2028학년도 권장과목
+   서울대: 입학본부 「2028학년도 전공 연계 과목 선택 안내」(2025.6.30)
+   연세대: 입학처 「2028학년도 전공연계과목 선택 가이드라인」(2026.4)
+   ========================================================= */
+const MAJORS = [
+  {
+    id:'snu_med', univ:'서울대학교', dept:'의예과', college:'의과대학',
+    reqs:[
+      {name:'기하', cat:'수학 · 진로선택', kind:'subject'},
+      {name:'미적분Ⅱ', cat:'수학 · 진로선택', kind:'subject'},
+      {name:'생명과학', cat:'과학 · 일반선택(우선 이수)', kind:'subject'},
+      {name:'세포와 물질대사', cat:'과학 · 진로선택(지정 포함)', kind:'subject'},
+      {name:'생물의 유전', cat:'과학 · 진로선택(지정 포함)', kind:'subject'}
+    ],
+    conds:[{name:'과학 진로선택 3과목 이상', cat:'과학 · 진로선택', kind:'count', need:3, note:'세포와 물질대사·생물의 유전 포함'}],
+    summary:'기하 + 미적분Ⅱ / 생명과학 우선 / 과학 진로선택 3과목 이상(세포와 물질대사·생물의 유전 포함)'
+  },
+  {
+    id:'snu_cs', univ:'서울대학교', dept:'컴퓨터공학부', college:'공과대학',
+    reqs:[
+      {name:'기하', cat:'수학 · 진로선택', kind:'subject'},
+      {name:'미적분Ⅱ', cat:'수학 · 진로선택', kind:'subject'}
+    ],
+    conds:[{name:'과학 진로선택 3과목 이상', cat:'과학 · 진로선택', kind:'count', need:3, note:'과목 지정 없음'}],
+    summary:'기하 + 미적분Ⅱ / 과학 진로선택 3과목 이상'
+  },
+  {
+    id:'snu_hum', univ:'서울대학교', dept:'인문대학 어문계열', college:'인문대학',
+    reqs:[{name:'제2외국어/한문 1과목 이상', cat:'제2외국어 / 한문', kind:'foreign'}],
+    conds:[],
+    summary:'제2외국어/한문 교과 1과목 이상 (그 외 과목 지정 없음)'
+  },
+  {
+    id:'snu_biz', univ:'서울대학교', dept:'경영대학 경영학과', college:'경영대학',
+    reqs:[{name:'제2외국어/한문 1과목 이상', cat:'제2외국어 / 한문', kind:'foreign'}],
+    conds:[],
+    summary:'제2외국어/한문 교과 1과목 이상 (그 외 과목 지정 없음)'
+  },
+  {
+    id:'yon_med', univ:'연세대학교', dept:'의예과', college:'의과대학',
+    reqs:[
+      {name:'기하', cat:'수학 · 진로선택', kind:'subject'},
+      {name:'미적분Ⅱ', cat:'수학 · 진로선택', kind:'subject'},
+      {name:'생명과학', cat:'과학 · 일반선택', kind:'subject'}
+    ],
+    conds:[{name:'과학 진로선택 3과목 이상', cat:'과학 · 진로선택', kind:'count', need:3, note:'위계를 고려한 3과목'}],
+    summary:'기하 + 미적분Ⅱ / 생명과학 / 과학 진로선택 3과목 이상'
+  }
+];
+
+/* 보완 방안 (예시 Mock) */
+const MAKEUP = {
+  '기하':{kind:'온라인학교', org:'서울온라인학교 (예시)', det:'1학기 개설 · 실시간 쌍방향 · 소속교 추천 후 수강 신청', foot:'신청 2월 / 정원 30명'},
+  '생명과학':{kind:'공동교육과정', org:'광진·성동 공동교육과정 (예시)', det:'일반선택 위탁 개설 · 토요일 3시간 · 인근 거점학교 이동 수업', foot:'신청 2월 / 정원 20명'},
+  '세포와 물질대사':{kind:'공동교육과정', org:'광진구 거점학교 공동교육과정 (예시)', det:'진로선택 개설 · 2학기 주 1회 · 실험 50% 편성', foot:'신청 8월 / 정원 20명'},
+  '생물의 유전':{kind:'지역대학 연계', org:'지역 대학 생명과학 연계과정 (예시)', det:'여름방학 집중 30시간 · 이수 후 생활기록부 교과 세특 연계', foot:'신청 6월 / 정원 15명'},
+  '물질의 구조와 성질':{kind:'공동교육과정', org:'인근 거점학교 공동교육과정 (예시)', det:'진로선택 개설 · 2학기 주 1회 · 온·오프 병행', foot:'신청 8월 / 정원 20명'},
+  '화학 반응의 세계':{kind:'온라인학교', org:'서울온라인학교 (예시)', det:'2학기 개설 · 실시간 수업 + 오프라인 실험 2회', foot:'신청 8월 / 정원 25명'},
+  '역학과 에너지':{kind:'공동교육과정', org:'인근 거점학교 공동교육과정 (예시)', det:'진로선택 개설 · 1학기 주 1회', foot:'신청 2월 / 정원 20명'},
+  '전자기와 양자':{kind:'온라인학교', org:'서울온라인학교 (예시)', det:'2학기 개설 · 실시간 쌍방향', foot:'신청 8월 / 정원 25명'}
+};
+
+/* =========================================================
+   렌더링
+   ========================================================= */
+const state = { school:'daewon', major:'snu_med' };
+const $ = (s)=>document.querySelector(s);
+const CIRC = 2*Math.PI*68;
+
+const typeClass = t => t==='진로선택' ? 't-jin' : t==='융합선택' ? 't-yung' : t==='일반선택' ? 't-il' : 't-gong';
+
+function evaluate(school, major){
+  const rows = [];
+  major.reqs.forEach(r=>{
+    if(r.kind==='subject'){
+      const s = school.subs[r.name];
+      rows.push({
+        name:r.name, cat:r.cat, ok:!!s,
+        school: s ? `${s.term} · ${s.type}${s.note ? ' ('+s.note+')' : ''}` : '편제표에 없음',
+        type: s ? s.type : null
+      });
+    } else if(r.kind==='foreign'){
+      rows.push({
+        name:r.name, cat:r.cat, ok:school.foreign.ok,
+        school: school.foreign.note, type:null
+      });
+    }
+  });
+  const conds = major.conds.map(c=>{
+    if(c.kind==='count'){
+      const have = school.sciCareer;
+      return {
+        name:c.name, cat:c.cat, ok:have>=c.need, isCond:true,
+        school:`개설 ${have}과목${have? ' — '+school.sciCareerList.join(', ') : ' — 과학 진로선택 없음'}`,
+        type:'진로선택', prog:`${Math.min(have,c.need)}/${c.need}`, note:c.note
+      };
+    }
+  });
+  const all = rows.concat(conds);
+  const met = all.filter(r=>r.ok).length;
+  return {rows:all, met, total:all.length, ratio: all.length? met/all.length : 0,
+          subTotal: rows.length, subMet: rows.filter(r=>r.ok).length};
+}
+
+function schoolById(id){ return SCHOOLS.find(s=>s.id===id); }
+function majorById(id){ return MAJORS.find(m=>m.id===id); }
+
+function renderChips(){
+  $('#schoolChips').innerHTML = SCHOOLS.map(s=>`
+    <button class="chip ${state.school===s.id?'on':''}" data-school="${s.id}">
+      <span class="dot"></span>${s.short}
+      ${s.real ? '<span class="badge-real">실제</span>' : '<span class="badge-mock">예시</span>'}
+    </button>`).join('');
+  $('#majorChips').innerHTML = MAJORS.map(m=>`
+    <button class="chip ${state.major===m.id?'on':''}" data-major="${m.id}">
+      <span class="dot"></span>${m.univ.replace('학교','')} ${m.dept}
+    </button>`).join('');
+  document.querySelectorAll('[data-school]').forEach(el=>el.onclick=()=>{state.school=el.dataset.school;render();});
+  document.querySelectorAll('[data-major]').forEach(el=>el.onclick=()=>{state.major=el.dataset.major;render();});
+}
+
+function render(){
+  const school = schoolById(state.school);
+  const major = majorById(state.major);
+  const ev = evaluate(school, major);
+  renderChips();
+
+  /* 출처 줄 */
+  $('#schoolSrc').innerHTML = school.real
+    ? '<span class="ico">◈</span><span>학교알리미 공시 원문 파싱 · 2026학년도 편성·운영·평가 계획 PDF · ' + school.cohort + ' · 편제표 pp.55–56</span>'
+    : '<span class="ico">◈</span><span>서비스 구조 설명용 <b>예시 데이터</b>입니다(실제 학교 편제표 아님) · ' + school.cohort + '</span>';
+  $('#majorSrc').innerHTML = '<span class="ico">◈</span><span>' + major.univ + ' 발표 2028학년도 기준 · ' + major.summary + '</span>';
+  $('#schoolFacts').innerHTML = (school.facts||[]).map(f=>`<span>${f}</span>`).join('');
+  $('#schoolNote').textContent = school.note || '';
+  const tags = major.univ==='서울대학교'
+    ? ['수시 서류평가 반영','정시 교과역량평가 반영','미이수 = 지원 제한 아님']
+    : ['학생부종합 서류평가 반영','교과추천형 2단계 반영','개설 여부 구분 평가'];
+  $('#majorBar').innerHTML = `<div class="who">${major.univ} ${major.dept}</div>
+    <div class="sum">${major.summary}</div>
+    <div class="r">${tags.map(t=>`<span>${t}</span>`).join('')}</div>`;
+
+  /* 결과 */
+  $('#resSchool').textContent = school.name;
+  $('#resSchoolSub').textContent = school.kind + ' · ' + school.cohort;
+  $('#resMajor').textContent = major.univ + ' ' + major.dept;
+  $('#resMajorSub').textContent = major.college + ' · 2028학년도 권장과목 기준';
+
+  $('#metN').textContent = ev.met;
+  $('#totN').textContent = ev.total;
+  const ring = $('#ring');
+  ring.style.strokeDasharray = `${CIRC*ev.ratio} ${CIRC}`;
+
+  const v = $('#verdict');
+  v.className = 'verdict ' + (ev.ratio>=0.999 ? 'ok' : ev.ratio>=0.5 ? 'warn' : 'bad');
+  v.textContent = ev.ratio>=0.999
+    ? '✓ 권장과목 충족'
+    : ev.ratio>=0.5 ? '△ 일부 보완 필요' : '! 보완 필요 · 공동교육과정 병행';
+
+  /* 인사이트 */
+  const missing = ev.rows.filter(r=>!r.ok).map(r=>r.name);
+  const have = ev.rows.filter(r=>r.ok).map(r=>r.name);
+  let ins = '';
+  if(missing.length===0){
+    ins = `<b>${school.short}</b> 편제만으로 <b>${major.univ} ${major.dept}</b>의 2028 권장과목 항목을 모두 채울 수 있습니다. ` +
+          `이수 시기(${ev.rows.filter(r=>r.ok && r.type).slice(0,2).map(r=>r.school.split(' · ')[0]).join('·') || '2~3학년'})를 학년별 로드맵에 맞춰 배치하는 것이 다음 단계입니다.`;
+  } else {
+    ins = `<b>${school.short}</b>에서는 <b>${have.length}개</b> 항목이 채워지고, <b>${missing.length}개</b>가 비어 있습니다: ` +
+          `<b>${missing.join(' · ')}</b>. ` +
+          (school.real && major.id==='snu_med'
+            ? `미적분Ⅱ는 3학년 1학기 진로선택으로 열려 있지만, 기하와 과학 진로선택은 편제 자체가 없어 <b>공동교육과정·온라인학교로 별도 이수</b>해야 합니다. `
+            : `해당 과목은 공동교육과정·온라인학교로 보완 이수하는 경로를 아래에서 확인하세요. `) +
+          `두 대학 모두 “개설되지 않아 이수하지 못한 경우”와 “개설됐는데 이수하지 않은 경우”를 구분해 평가한다고 밝혔습니다.`;
+  }
+  $('#insight').innerHTML = ins;
+
+  $('#stat1').innerHTML = `${ev.subMet}<small>/${ev.subTotal}</small>`;
+  $('#stat1d').textContent = ev.subMet===ev.subTotal ? '지정 과목 전부 충족' : '지정 과목 중 미개설 ' + (ev.subTotal-ev.subMet) + '개';
+  $('#stat2').innerHTML = `${school.sciCareer}<small>과목</small>`;
+  $('#stat3').innerHTML = school.foreign.ok ? '✅ 개설' : '❌ 미편성';
+  $('#stat3d').textContent = school.foreign.ok ? school.foreign.note : '인문계열 권장 미충족';
+
+  /* 비교 */
+  $('#cmp').innerHTML = SCHOOLS.map(s=>{
+    const e = evaluate(s, major);
+    const cls = e.ratio>=0.999 ? '' : e.ratio>=0.5 ? 'warn' : 'bad';
+    return `<div class="cmp-row">
+      <div class="cmp-name">${s.short} ${s.real?'<span class="badge-real">실제</span>':'<span class="badge-mock">예시</span>'}
+        ${state.school===s.id?'<span class="cur">선택</span>':''}</div>
+      <div class="bar"><i class="${cls}" style="width:${Math.round(e.ratio*100)}%"></i></div>
+      <div class="cmp-val">${e.met}/${e.total}</div>
+    </div>`;
+  }).join('');
+
+  /* 매칭 표 */
+  $('#tableRight').textContent = `${school.short} × ${major.dept}`;
+  $('#matchBody').innerHTML = ev.rows.map(r=>`
+    <tr class="${r.ok?'ok':'bad'}">
+      <td><div class="subj">${r.name}${r.note?`<span class="nt">${r.note}</span>`:''}</div></td>
+      <td>${r.cat}</td>
+      <td><span class="mark ${r.ok?'ok':'bad'}">${r.isCond ? (r.ok?'✓ 충족':'✕ 미충족') : (r.ok?'✓ 개설':'✕ 미개설')}</span></td>
+      <td>${r.ok
+        ? `<div class="term">${r.school.split(' · ')[0]}<span>${r.school.split(' · ').slice(1).join(' · ') || ''}</span></div>`
+        : `<div class="none">${r.school}</div>`}</td>
+    </tr>`).join('');
+
+  /* 보완 카드 */
+  const mkAll = missing.filter(n=>MAKEUP[n]);
+  const mkList = mkAll.slice(0,3);
+  const moreN = mkAll.length - mkList.length;
+  $('#makeupGrid').innerHTML = mkList.length ? mkList.map(n=>{
+    const m = MAKEUP[n];
+    return `<div class="mk">
+      <div class="kind">${m.kind} <span class="badge-mock">예시</span></div>
+      <div class="ttl"><span class="subj-pill">${n}</span>${m.org}</div>
+      <div class="det">${m.det}</div>
+      <div class="foot">${m.foot}</div>
+    </div>`;
+  }).join('') + (moreN>0 ? `<div class="mk more">
+      <div class="kind">추가 검토</div>
+      <div class="ttl">외 ${moreN}과목 더</div>
+      <div class="det">${mkAll.slice(3).map(n=>n).join(' · ')}<br>같은 방식으로 공동교육과정·온라인학교 개설 여부를 조회합니다.</div>
+      <div class="foot">
+        <span class="badge-mock">예시</span>
+      </div>
+    </div>` : '') : `<div class="mk"><div class="kind">보완 불필요 <span class="badge-real">해당 없음</span></div>
+      <div class="ttl">미개설 과목이 없습니다</div>
+      <div class="det">선택한 학과의 권장과목이 모두 편제되어 있어, 학년별 이수 로드맵만 설계하면 됩니다.</div>
+      <div class="foot">—</div></div>`;
+  $('#makeupNote').innerHTML = missing.length
+    ? `개설 과목·수강 대상·신청 조건은 지역과 학교에 따라 다르며, <b>실제 서비스에서는 교육지원청 공동교육과정 공고와 온라인학교 개설 목록을 실시간으로 연결</b>합니다. (현재 카드의 기관·일정은 화면 구성용 예시입니다.)`
+    : `이 학교는 보완 카드가 표시되지 않습니다. 다른 학교로 전환하면 미개설 과목에 대한 보완 카드가 나타납니다.`;
+
+  /* 편제표 */
+  $('#curHint').textContent = school.real ? '학교알리미 공시 원문 그대로 · 선택과목 중심' : '예시 데이터 · 선택과목 중심';
+  $('#curGrid').innerHTML = school.cur.map(g=>`
+    <div class="cur">
+      <h4>${g.g} <span class="cnt">${g.items.length}</span></h4>
+      <div class="tags">${g.items.map(([n,c])=>`<span class="${c}">${n}</span>`).join('')}</div>
+    </div>`).join('');
+  if(school.missing.length){
+    $('#missingBox').style.display='block';
+    $('#missingBox').innerHTML = `<div class="h">이 편제표에 없는 것 — ${school.missingNote}</div>
+      <div class="tags">${school.missing.map(m=>`<span>${m}</span>`).join('')}</div>`;
+  } else {
+    $('#missingBox').style.display='none';
+  }
+
+  /* 출처 */
+  $('#srcList').innerHTML = `
+    <div class="src"><div class="k">학교</div><div class="v">
+      학교알리미 — 대원외국어고등학교 공시정보 &gt; 교육활동 &gt; 학교교육과정 편성·운영 및 평가에 관한 사항
+      <small>「2026학년도 대원외고 학교교육과정 편성 운영 평가 계획」 PDF (2026년 4월 공시 · 작성 최유정 / 확인 도병준)</small>
+      <small><a href="https://www.schoolinfo.go.kr/ei/ss/Pneiss_b01_s0.do?SHL_IDF_CD=8b9cd11f-cff2-4671-ac56-f42c534b5fdc" target="_blank" rel="noopener">schoolinfo.go.kr 대원외고 공시 바로가기</a></small>
+    </div></div>
+    <div class="src"><div class="k">학교</div><div class="v">
+      대원외국어고등학교 홈페이지 — 1학년 교육과정(2022 개정) 편제표
+      <small>2025학년도 입학생 편제표 게시 페이지 (공시 PDF와 동일 내용)</small>
+      <small><a href="http://www.dwfl.hs.kr/?act=doc&mcode=121711" target="_blank" rel="noopener">dwfl.hs.kr/?act=doc&amp;mcode=121711</a></small>
+    </div></div>
+    <div class="src"><div class="k">대학</div><div class="v">
+      서울대학교 입학본부 — 「2028학년도 전공 연계 과목 선택 안내」
+      <small>2025.6.30 발표 · 의예과는 기하·미적분Ⅱ, 생명과학 우선, 과학 진로선택 3과목 이상(세포와 물질대사·생물의 유전 포함)</small>
+      <small><a href="https://admission.snu.ac.kr/undergraduate/notice?bbsidx=158712&md=v" target="_blank" rel="noopener">admission.snu.ac.kr 공지</a></small>
+    </div></div>
+    <div class="src"><div class="k">대학</div><div class="v">
+      연세대학교 입학처 — 「2028학년도 전공연계과목 선택 가이드라인」
+      <small>2026.4 배포 · 자연·의치약 계열은 기하·미적분Ⅱ + 과학 진로선택 3과목 이상, 의예과는 생명과학</small>
+      <small><a href="https://www2.yonsei.ac.kr/entrance/plan/2028_guide.pdf" target="_blank" rel="noopener">yonsei.ac.kr 2028_guide.pdf</a></small>
+    </div></div>
+    <div class="src"><div class="k">예시</div><div class="v">
+      비교용 학교 3곳 · 보완 방안 카드
+      <small>서비스 구조 설명을 위한 Mock 데이터입니다. 실제 편제표·기관명·신청 일정이 아닙니다.</small>
+    </div></div>`;
+}
+
+render();
+</script>
+</body>
+</html>
