@@ -268,10 +268,7 @@
     var sc = global.Data.statusCounts();
     document.getElementById('statSchools').textContent = global.Data.schools.length;
     document.getElementById('statParsed').textContent = sc.verified + sc.partial;
-    document.getElementById('statUnis').textContent =
-      global.Data.universities.filter(function (u) {
-        return u.status !== 'unspecified' && u.status !== 'not_parsed';
-      }).length;
+    document.getElementById('statUnis').textContent = global.Data.universities.length;
     document.getElementById('statUnits').textContent = global.Data.unitCount();
     document.getElementById('st-Verified').textContent = sc.verified;
     document.getElementById('st-Partial').textContent = sc.partial;

@@ -49,21 +49,47 @@
   };
 
   /* ---------- 대학 select ---------- */
+  var UNI_STATUS = {
+    specified: { tail: '', cls: 'b-ok', label: '권장과목 확인' },
+    specified_admission: { tail: '', cls: 'b-ok', label: '입학처 원문' },
+    unspecified: { tail: ' · 권장과목 미지정', cls: 'b-part', label: '권장과목 미지정' },
+    needs_manual: { tail: ' · 확인 필요', cls: 'b-man', label: '확인 필요' },
+    unverified: { tail: ' · 미확인', cls: 'b-man', label: '미확인' }
+  };
+  UI.UNI_STATUS = UNI_STATUS;
+
+  UI.uniStatus = function (u) {
+    return UNI_STATUS[u.specStatus] || UNI_STATUS.unverified;
+  };
+
   UI.renderUniSelect = function () {
     var sel = document.getElementById('uniSelect');
-    var q = (document.getElementById('uniSearch').value || '').trim();
+    var q = (document.getElementById('uniSearch').value || '').trim().toLowerCase();
     var list = global.Data.universities.filter(function (u) {
-      return !q || u.name.indexOf(q) !== -1 || (u.short || '').indexOf(q) !== -1;
+      if (!q) return true;
+      var hay = (u.name + ' ' + (u.short || '') + ' ' + (u.city || '') + ' ' + (u.category || '') + ' ' + (u.searchAlias || '')).toLowerCase();
+      return hay.indexOf(q) !== -1;
     });
     var curName = (global.App && global.App.state) ? global.App.state.uniName : UI.state.uniName;
-    sel.innerHTML = '<option value="">대학을 선택하세요</option>' + list.map(function (u) {
-      var n = (u.units || []).length;
-      var tail = n ? ' (' + n + ')'
-        : (u.status === 'unspecified' ? ' · 권장과목 미지정'
-        : (u.status === 'not_parsed' ? ' · 표 미수록' : ' · 권장과목 없음'));
-      return '<option value="' + esc(u.name) + '"' + (u.name === curName ? ' selected' : '') + '>' +
-        esc(u.name) + (u.city ? ' · ' + esc(u.city) : '') + tail + '</option>';
-    }).join('');
+    var groups = {}, order = [];
+    list.forEach(function (u) {
+      var k = u.city || '기타';
+      if (!groups[k]) { groups[k] = []; order.push(k); }
+      groups[k].push(u);
+    });
+    var out = ['<option value="">대학을 선택하세요</option>'];
+    order.forEach(function (k) {
+      out.push('<optgroup label="' + esc(k) + '">');
+      groups[k].forEach(function (u) {
+        var n = (u.units || []).length;
+        var st = UI.uniStatus(u);
+        var tail = n ? ' (' + n + ')' : st.tail;
+        out.push('<option value="' + esc(u.name) + '"' + (u.name === curName ? ' selected' : '') + '>' +
+          esc(u.name) + tail + '</option>');
+      });
+      out.push('</optgroup>');
+    });
+    sel.innerHTML = out.join('');
   };
 
   UI.renderUnitSelect = function () {
@@ -77,16 +103,21 @@
     }
     if (!(uni.units || []).length) {
       sel.innerHTML = '<option value="">모집단위 없음</option>';
-      document.getElementById('unitNote').innerHTML = '<span class="muted">' + esc(uni.note || '이 대학은 모집단위별 권장과목이 공시되지 않았습니다.') + '</span>';
+      document.getElementById('unitNote').innerHTML = '<span class="badge ' + UI.uniStatus(uni).cls + '">' +
+        esc(UI.uniStatus(uni).label) + '</span> <span class="muted">' + esc(uni.note || '') + '</span>';
       return;
     }
     sel.innerHTML = '<option value="">모집단위를 선택하세요</option>' + (uni.units || []).map(function (u, i) {
       var label = u.unit || '(모집단위 미기재)';
+      if (!(u.coreSubjects || []).length && !(u.recSubjects || []).length) label += ' · 권장과목 미제시';
       var curKey = (global.App && global.App.state) ? global.App.state.unitKey : UI.state.unitKey;
       return '<option value="' + i + '"' + (String(curKey) === String(i) ? ' selected' : '') + '>' + esc(label) + '</option>';
     }).join('');
     var note = document.getElementById('unitNote');
-    note.innerHTML = '<span class="muted">자료집 ' + (uni.page ? 'p.' + uni.page : '') + ' 기준 · 모집단위 ' + uni.units.length + '개</span>';
+    var src = uni.specStatus === 'specified_admission'
+      ? '입학처 원문 기준' : '자료집 ' + (uni.sourcePage ? 'p.' + uni.sourcePage : '기준');
+    note.innerHTML = '<span class="badge ' + UI.uniStatus(uni).cls + '">' + esc(UI.uniStatus(uni).label) + '</span>' +
+      ' <span class="muted">' + esc(src) + ' · 모집단위 ' + uni.units.length + '개</span>';
   };
 
   /* ---------- 결과 ---------- */
@@ -171,11 +202,17 @@
   UI.renderNoUnits = function (uni) {
     var body = document.getElementById('resultBody');
     var empty = document.getElementById('resultEmpty');
-    body.innerHTML = '<div class="res-head"><div><div class="res-title">' + esc(uni.name) + '</div>' +
-      '<div class="res-sub">' + esc(uni.city || '') + '</div></div></div>' +
-      '<div class="warn-box">' + esc(uni.note || '이 대학은 2028학년도 모집단위별 핵심·권장과목이 공시되지 않았습니다.') +
-      '<br>권장과목을 지정하지 않은 대학은 대학이 발표한 모집요강과 전공 안내를 확인하세요.</div>' +
-      '<p class="src">자료집 기준: 한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」</p>';
+    var st = UI.uniStatus(uni);
+    var link = uni.sourceUrl
+      ? ' <a href="' + esc(uni.sourceUrl) + '" target="_blank" rel="noopener">원문 보기</a>' : '';
+    body.innerHTML = '<div class="res-head"><div><div class="res-title">' + esc(uni.name) +
+      ' <span class="badge ' + st.cls + '">' + esc(st.label) + '</span></div>' +
+      '<div class="res-sub">' + esc(uni.city || '') + (uni.kind ? ' · ' + esc(uni.kind) : '') +
+      (uni.category && uni.category !== '일반대학' ? ' · ' + esc(uni.category) : '') + '</div></div></div>' +
+      '<div class="warn-box">' + esc(uni.note || '이 대학은 2028학년도 모집단위별 핵심·권장과목이 확인되지 않았습니다.') +
+      '<br><b>미지정은 “이수 제한 없음”이 아닙니다.</b> 대학이 공개한 모집요강과 전공 안내를 확인하세요.' + link + '</div>' +
+      '<p class="src">출처: ' + esc(uni.sourceTitle || '대학 입학처 공개 자료') +
+      (uni.specDate ? ' · 기준일 ' + esc(uni.specDate) : '') + '</p>';
     body.hidden = false;
     empty.hidden = true;
   };
@@ -222,6 +259,7 @@
       '<h3 class="card-h">권장과목</h3>' +
       '<div class="table-wrap"><table class="subj"><thead><tr><th style="width:38%">과목</th><th style="width:22%">판정</th><th>안내</th></tr></thead><tbody>' +
         subjectRows(r.rec, '권장과목') + '</tbody></table></div>' +
+      (unit.answerMerged ? '<div class="info-box">자료집이 이 모집단위의 과목을 <b>핵심·권장으로 나누지 않고 “반영과목” 한 칸</b>으로 적었습니다. 그래서 위 표의 핵심과목 칸에 함께 표시했습니다.</div>' : '') +
       (unit.note ? '<div class="info-box">자료집 비고: ' + esc(unit.note) + '</div>' : '') +
       '<h3 class="card-h">학년별 모수 · 1등급 예상</h3>' + studentsBlock(s) +
       subjectsBlock(s) +
@@ -232,7 +270,10 @@
       '<p class="src">출처: ' +
         (s.sourceFile ? '학교알리미 공시 2-가 「' + esc(s.sourceFile) + '」 · ' : '') +
         (s.cohortYear ? esc(s.cohortYear) + '학년도 입학생 편제 기준 · ' : '') +
-        '대교협 2028 자료집' + (uni && uni.page ? ' p.' + uni.page : '') + ' · 학년별 학생 수는 2026년 공시값' +
+        (uni && uni.specStatus === 'specified_admission'
+          ? '입학처 2028 권장과목 원문(' + esc(uni.sourceTitle || '') + ')'
+          : '대교협 2028 자료집' + (uni && uni.sourcePage ? ' p.' + uni.sourcePage : '')) +
+        ' · 학년별 학생 수는 2026년 공시값' +
         '<br>편성 ≠ 개설: 편제표에 있어도 수강 인원·교사 확보에 따라 폐강될 수 있습니다. 대학의 권장과목은 필수 이수 조건이 아닙니다.</p>';
 
     body.hidden = false;

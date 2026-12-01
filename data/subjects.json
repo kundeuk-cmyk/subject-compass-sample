@@ -1,5 +1,5 @@
 {
- "count": 1343,
+ "count": 1349,
  "subjects": [
   {
    "name": "(1,2,3학년)",
@@ -2452,6 +2452,12 @@
    "schools": 39
   },
   {
+   "name": "물질대사",
+   "gua": "과학",
+   "schools": 0,
+   "unisOnly": true
+  },
+  {
    "name": "미디어 영어",
    "gua": "영어",
    "schools": 25
@@ -3887,6 +3893,12 @@
    "schools": 1
   },
   {
+   "name": "언어",
+   "gua": "국어",
+   "schools": 0,
+   "unisOnly": true
+  },
+  {
    "name": "언어생활 탐구",
    "gua": "국어",
    "schools": 32
@@ -3925,6 +3937,12 @@
    "name": "역량기반 교육과정운영 성과분석 및 환류",
    "gua": "기타",
    "schools": 1
+  },
+  {
+   "name": "역사",
+   "gua": "사회",
+   "schools": 0,
+   "unisOnly": true
   },
   {
    "name": "역사로 탐구하는 현대세계",
@@ -4220,6 +4238,12 @@
    "name": "유체지구과학",
    "gua": "과학",
    "schools": 1
+  },
+  {
+   "name": "윤리",
+   "gua": "사회",
+   "schools": 0,
+   "unisOnly": true
   },
   {
    "name": "윤리문제 탐구",
@@ -5132,6 +5156,12 @@
    "schools": 1
   },
   {
+   "name": "제2외국어",
+   "gua": "국어",
+   "schools": 0,
+   "unisOnly": true
+  },
+  {
    "name": "제2외국어/한문/교양",
    "gua": "국어",
    "schools": 1
@@ -5875,6 +5905,12 @@
    "name": "토론해보기",
    "gua": "국어",
    "schools": 1
+  },
+  {
+   "name": "통계",
+   "gua": "수학",
+   "schools": 0,
+   "unisOnly": true
   },
   {
    "name": "통계로 바라보는 국제문제",

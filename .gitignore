@@ -1,0 +1,8 @@
+# 수집·파싱 중간 산출물 — 저장소에 올리지 않는다
+build/
+out/
+scratch/
+scratch_*.pdf
+*.pdf
+__pycache__/
+*.pyc
