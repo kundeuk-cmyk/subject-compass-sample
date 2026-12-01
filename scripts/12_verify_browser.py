@@ -56,8 +56,13 @@ def main():
         check('HTTP 200', resp.status == 200, resp.status)
         check('스크립트 오류 없음', not errors, errors)
         check('콘솔 오류 없음', not console, console[:3])
-        check('학교 85개 목록', page.locator('#schoolList .school-item').count() == 85,
+        import json as _json
+        _sd = _json.load(open(os.path.join(BASE, 'data', 'schools.json')))
+        _total = _sd['meta']['total']
+        check('학교 %d개 목록' % _total, page.locator('#schoolList .school-item').count() == _total,
               page.locator('#schoolList .school-item').count())
+        _dist = page.locator('#districtRow .pill').count()
+        check('서울 자치구 25개 + 특목·자사 필터', _dist >= 26, _dist)
         check('대학 206개 옵션', page.locator('#uniSelect option').count() == 207,
               page.locator('#uniSelect option').count())
 

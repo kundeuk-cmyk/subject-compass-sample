@@ -185,8 +185,11 @@ def main():
       })()
     """)
     print('    상위:', rev['ranked'])
-    check('needs_manual 9교는 순위에서 분리',
-          rev['manualCount'] == 9 and all(x['s'] != 'needs_manual' for x in rev['ranked']))
+    import json as _json
+    _manual = sum(1 for x in _json.load(open(os.path.join(BASE, 'data', 'schools.json')))['schools']
+                  if x['dataStatus'] == 'needs_manual')
+    check('needs_manual %d교는 순위에서 분리' % _manual,
+          rev['manualCount'] == _manual and all(x['s'] != 'needs_manual' for x in rev['ranked']))
     check('핵심 충족 수 내림차순 정렬',
           all(rev['ranked'][i]['c'] >= rev['ranked'][i + 1]['c'] for i in range(len(rev['ranked']) - 1)))
     check('권장 충족 수 2차 정렬', all(
@@ -198,13 +201,13 @@ def main():
     check('정렬 기준을 문장으로 표시', '핵심 충족 수 → 권장 충족 수 → 공시 신뢰도' in rev_html)
     check('판정 어휘 0건(역방향 화면)', not re.search(r'추천|적합|우수|유리|불리', rev_html),
           re.findall(r'추천|적합|우수|유리|불리', rev_html))
-    check('needs_manual 별도 그룹 안내', '직접 확인 필요 9개교' in rev_html)
+    check('needs_manual 별도 그룹 안내', ('직접 확인 필요 %d개교' % _manual) in rev_html)
     check('카드에 원문 링크·학교로 보기', 'SHL_IDF_CD=' in rev_html and 'data-pick-school' in rev_html)
-    check('미개설 과목 미리보기', '미개설' in rev_html)
 
     ctx.eval("App.state.reverse.manual = true; UI.state.reverse = App.state.reverse;")
     rev2 = ctx.eval("UI.renderReverse(); document.getElementById('resultBody').innerHTML")
     check('직접 확인 필요 포함 시 별도 목록', 'man-fold' in rev2 and rev2.count('rev-card') >= 10)
+    check('미개설 과목 미리보기', '미개설' in rev2)
 
     print('[U1/U2] 용어 툴팁 · 학교알리미 원클릭')
     terms = json_eval("JSON.stringify(Object.keys(UI.TERMS))")

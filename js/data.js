@@ -102,8 +102,15 @@
       set[s.district] = (set[s.district] || 0) + 1;
     });
     return Object.keys(set).sort(function (a, b) {
-      var order = { '특목·자사': 0, '강남구': 1, '서초구': 2, '송파구': 3, '구리시': 4 };
-      return (order[a] == null ? 9 : order[a]) - (order[b] == null ? 9 : order[b]);
+      /* 특목·자사 → 서울 자치구(가나다) → 경기 순 */
+      var rank = function (k) {
+        if (k === '특목·자사') return 0;
+        if (/구$/.test(k)) return 1;
+        return 2;
+      };
+      var ra = rank(a), rb = rank(b);
+      if (ra !== rb) return ra - rb;
+      return a.localeCompare(b, 'ko');
     }).map(function (k) { return { key: k, count: set[k] }; });
   };
 
