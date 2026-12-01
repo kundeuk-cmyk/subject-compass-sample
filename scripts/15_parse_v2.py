@@ -20,6 +20,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tbl
 import gridparse
 import curriculum
+import subjectdict
 
 _spec = importlib.util.spec_from_file_location('p03', os.path.dirname(os.path.abspath(__file__)) + '/03_parse_schools.py')
 p03 = importlib.util.module_from_spec(_spec)
@@ -142,9 +143,41 @@ def strip_type_suffix(nm, known):
     return nm
 
 
+def expand_merged(rows):
+    """한 칸에 두 과목 이상이 붙어 내려온 행을 표준 사전 완전 일치로만 나눈다.
+
+    나눈 조각이 2개이고 행의 학기 칸도 그 수만큼 비어 있으면 왼쪽 칸부터 차례로 대응시킨다
+    (표의 열 순서와 세부과목 표기 순서가 같기 때문). 그렇지 않으면 조각 모두에
+    같은 학기 묶음을 준다 — 원문보다 좁게 단정하지 않는다.
+    """
+    out = []
+    for r in rows:
+        name = r.get('subject') or ''
+        parts = subjectdict.split_merged(name)
+        if not parts:
+            out.append(r)
+            continue
+        sems = list(r.get('sems') or [None] * 6)
+        creds = list(r.get('credits') or [None] * 6)
+        pos = [i for i, v in enumerate(sems) if v]
+        if len(pos) == len(parts) and pos:
+            for j, p in enumerate(parts):
+                i = pos[j]
+                rs = [None] * 6
+                rs[i] = sems[i]
+                rc = [None] * 6
+                rc[i] = creds[i] if i < len(creds) else None
+                out.append(dict(r, subject=p, sems=rs, credits=rc, splitFrom=name))
+        else:
+            for p in parts:
+                out.append(dict(r, subject=p, splitFrom=name))
+    return out
+
+
 def rows_to_subjects(rows):
     subs = {}
     known = official_subjects()
+    rows = expand_merged(rows)
     for r in rows:
         _nm, _typ = clean_subject(r['subject'], r.get('type', ''))
         r = dict(r, subject=strip_type_suffix(_nm, known), type=_typ)
@@ -229,12 +262,65 @@ def group_tables(tables):
     return by
 
 
+def table_score(t):
+    """표 하나의 점수 — 표준 과목명과 정확히 일치하는 과목 수, 그다음 전체 과목 수."""
+    subs = rows_to_subjects(t['rows'])
+    known = {k for k, v in subs.items() if subjectdict.is_known(v['name'])}
+    return len(known), len(subs), known
+
+
+def pick_tables(parsed):
+    """문서 안 여러 표 중 **편제표다운 표** 하나를 고르고, 같은 시기의 이어지는 표만 덧붙인다.
+
+    이전에는 같은 연도의 표를 모두 합쳤기 때문에 창의적 체험활동·학사일정 표의 글자가
+    과목처럼 섞여 들어왔다(인천영종고 등). 이제는 표준 과목명이 가장 많은 표를 기준으로
+    삼고, 같은 연도이면서 표준 과목명을 3개 이상 공유하는 표(여러 쪽에 나뉜 편제표)만 합친다.
+    """
+    scored = []
+    for t in parsed:
+        k, n, known = table_score(t)
+        scored.append((k, 1 if t.get('cohort') == TARGET_COHORT else 0, n, t, known))
+    if not scored:
+        return None, []
+    scored.sort(key=lambda x: (x[0], x[1], x[2]), reverse=True)
+    k0 = scored[0][0]
+    best = scored[0][3]
+    cohort = best.get('cohort')
+    names0 = scored[0][4]
+    rows = list(best['rows'])
+    for k, _c, n, t, known in scored[1:]:
+        if t.get('cohort') != cohort:
+            continue
+        if k0 >= 5 and k >= 3 and (known & names0):
+            rows.extend(t['rows'])
+        elif k0 < 5 and k0 > 0 and k >= 1 and (known & names0):
+            rows.extend(t['rows'])
+    curriculum.assign_groups(rows)
+    return cohort, rows
+
+
 def choose(by):
     order = [c for c in COHORT_ORDER if c in by] + [c for c in by if c not in COHORT_ORDER]
     return (order[0] if order else None), (by.get(order[0]) if order else [])
 
 
 # ---------- 형식별 ----------
+def _pdf_grids(pages):
+    """PDF 페이지 좌표 → 격자 목록(표 후보 페이지 전부)."""
+    out = []
+    for pg in pages:
+        toks = pg.get('tokens') or []
+        if len(toks) < 20:
+            continue
+        try:
+            g = tbl.grid_from_tokens(toks)
+        except Exception:
+            g = None
+        if g and len(g) >= 4:
+            out.append(g)
+    return out
+
+
 def parse_pdf_doc(path):
     pages = tbl.page_tokens(path)
     tables = tbl.extract_tables(path)
@@ -249,11 +335,10 @@ def parse_pdf_doc(path):
             curriculum.assign_groups(rows)
             parsed.append({'cohort': t['cohort'], 'rows': rows})
         if parsed:
-            by = group_tables(parsed)
-            cohort, rows = choose(by)
+            cohort, rows = pick_tables(parsed)
             ocr = any(t['source'] == 'ocr' for t in tables)
             res = decide(cohort, rows_to_subjects(rows), rows, 'pdf-ocr' if ocr else 'pdf')
-            res['cohorts'] = [c for c in by]
+            res['cohorts'] = sorted({p.get('cohort') for p in parsed if p.get('cohort')})
             candidates.append(res)
 
     # 좌표 → 격자 경로: 학기 블록 배치(과목·과목·학점 반복)와 '1-1' 라벨 표를 읽는다.
@@ -283,11 +368,10 @@ def parse_pdf_doc(path):
         curriculum.assign_groups(t['rows'])
         grid_parsed.append(t)
     if grid_parsed:
-        by = group_tables(grid_parsed)
-        cohort, rows = choose(by)
+        cohort, rows = pick_tables(grid_parsed)
         ocr = any(p.get('source', '').startswith('ocr') for p in pages)
         res = decide(cohort, rows_to_subjects(rows), rows, 'pdf-ocr-grid' if ocr else 'pdf-grid')
-        res['cohorts'] = [c for c in by]
+        res['cohorts'] = sorted({t.get('cohort') for t in grid_parsed if t.get('cohort')})
         candidates.append(res)
 
     best = None
@@ -299,6 +383,18 @@ def parse_pdf_doc(path):
         if rank(r) > rank(best):
             best = r
     if best:
+        known = sum(1 for v in best.get('subjects', {}).values() if subjectdict.is_known(v['name']))
+        if known >= 5:
+            return best
+        hs = harvest_grid_subjects([g for g in _pdf_grids(pages)][:40])
+        if hs and len(hs) > known:
+            for v in hs.values():
+                v['grades'] = sorted(v['grades'])
+                v['terms'] = sorted(t for t in v['terms'] if not t.startswith('?'))
+            return {'status': 'partial', 'format': 'pdf-loose', 'cohortYear': None, 'subjects': hs,
+                    'rows': len(hs), 'rowsWithSemester': sum(1 for v in hs.values() if v['terms']),
+                    'reason': '표 구조를 일부만 인식 — 칸에 적힌 과목명만 확인(학년·학기 귀속 일부 미확인)',
+                    'cohorts': []}
         return best
     if any(p.get('source', '').startswith('ocr') for p in pages):
         rows = tbl.headerless_rows(pages)
@@ -326,13 +422,43 @@ def parse_grid_doc(path, ext):
         if not t:
             continue
         parsed.append(t)
-    if not parsed:
-        return None
-    by = group_tables(parsed)
-    cohort, rows = choose(by)
-    res = decide(cohort, rows_to_subjects(rows), rows, ext.lstrip('.'))
-    res['cohorts'] = list(by)
-    return res
+    best = None
+    if parsed:
+        cohort, rows = pick_tables(parsed)
+        res = decide(cohort, rows_to_subjects(rows), rows, ext.lstrip('.'))
+        res['cohorts'] = sorted({t.get('cohort') for t in parsed if t.get('cohort')})
+        best = res
+
+    def score(res):
+        if not res:
+            return (-1, -1)
+        ks = [v for v in res.get('subjects', {}).values() if subjectdict.is_known(v['name'])]
+        return (len(ks) + 2 * sum(1 for v in ks if v.get('terms')), len(ks))
+
+    known = score(best)[1]
+    if known < 5:
+        # ① 그림으로 붙은 편제표 OCR ② 칸 안의 표준 과목명만 모으기 — 둘 중 나은 쪽
+        img = None
+        if ext == '.hwpx':
+            img = parse_hwpx_images(path)
+        elif ext == '.hwp':
+            img = parse_hwp_images(path)
+        loose = None
+        hs = harvest_grid_subjects([g for g, _p in pairs[:60]])
+        if hs and len(hs) > known:
+            for v in hs.values():
+                v['grades'] = sorted(v['grades'])
+                v['terms'] = sorted(t for t in v['terms'] if not t.startswith('?'))
+            rows = [{'subject': v['name'], 'grades': v['grades'], 'terms': v['terms']}
+                    for v in hs.values()]
+            loose = {'status': 'partial', 'format': ext.lstrip('.') + '-loose',
+                     'cohortYear': None, 'subjects': hs, 'rows': len(rows),
+                     'rowsWithSemester': sum(1 for v in hs.values() if v['terms']),
+                     'reason': '표 구조를 일부만 인식 — 칸에 적힌 과목명만 확인(학년·학기 귀속 일부 미확인)'}
+        cands = [x for x in (best, img, loose) if x]
+        if cands:
+            return max(cands, key=score)
+    return best
 
 
 def parse_line_doc(path):
@@ -345,23 +471,103 @@ def parse_line_doc(path):
             'subjects': r['subjects'], 'reason': r.get('reason', ''), 'chars': r.get('chars')}
 
 
-def parse_hwp_images(path):
-    try:
-        pages = tbl.hwp_image_pages(path)
-    except Exception:
-        return None
+def harvest_grid_subjects(grids):
+    """표 구조를 못 읽어도, 칸에 **표준 과목명과 정확히 같은** 글자가 있으면 과목을 모은다.
+
+    평가계획표처럼 학년·학기를 행 머리글로 두고 과목을 세로로 늘어놓은 표를 위한 경로다.
+    학년·학기 표기가 같은 행이나 바로 앞 행에 있으면 귀속을 붙이고, 아니면 비워 둔다.
+    표준 사전에 없는 글자는 과목으로 쓰지 않는다.
+    """
+    best = None
+    for grid in grids:
+        subs = {}
+        cur_grade = cur_sem = None
+        for row in grid:
+            cells = [re.sub(r'\s+', ' ', str(x or '')).strip() for x in row]
+            gl = sl = None
+            for c in cells:
+                k = c.replace(' ', '')
+                m = re.fullmatch(r'([1-3])학년', k)
+                if m:
+                    gl = int(m.group(1))
+                m = re.fullmatch(r'([12])학기', k)
+                if m:
+                    sl = int(m.group(1))
+            found = []
+            for c in cells:
+                if not c or len(c) > 24:
+                    continue
+                if subjectdict.is_known(c):
+                    found.append(subjectdict.DICT_KEYS[subjectdict.key_of(c)])
+                else:
+                    p = subjectdict.split_merged(c)
+                    if p:
+                        found.extend(p)
+            if not found:
+                continue
+            for nm in found:
+                k = subjectdict.key_of(nm)
+                r = subs.setdefault(k, {'name': nm, 'grades': set(), 'terms': set(),
+                                        'conditional': False})
+                # 학년·학기는 **같은 행**에 적혀 있을 때만 붙인다(다른 행 표기를 끌어오면 오귀속)
+                if gl:
+                    r['grades'].add(gl)
+                    if sl:
+                        r['terms'].add(f'{gl}-{sl}')
+                elif sl:
+                    r['terms'].add(f'?-{sl}')
+        if len(subs) >= 5 and (best is None or len(subs) > len(best)):
+            best = subs
+    return best
+
+
+def parse_image_pages(pages, fmt):
+    """그림으로 붙은 편제표 — OCR 좌표에서 표 구조를 먼저 되살리고, 안 되면 과목명만 모은다."""
     if not pages:
         return None
-    tables = tbl.ocr_pages_to_tables(pages)
-    rows = [r for t in tables for r in t['rows']]
+    tables = []
+    for p in pages:
+        try:
+            g = tbl.grid_from_tokens(p['tokens'])
+            t = curriculum.parse_curriculum(g, '') if g else None
+        except Exception:
+            t = None
+        if t and len(t['rows']) >= 5:
+            tables.append(t)
+    if tables:
+        cohort, rows = pick_tables(tables)
+        res = decide(cohort, rows_to_subjects(rows), rows, fmt + '-grid')
+        known = sum(1 for v in res['subjects'].values() if subjectdict.is_known(v['name']))
+        if known >= 5:
+            if res['status'] == 'verified':
+                res['status'] = 'partial'
+                res['reason'] = '편제표를 그림에서 OCR로 읽음 — 입학년도·학기 귀속 일부 미확인'
+            return res
+    rows = [r for t in tbl.ocr_pages_to_tables(pages) for r in t['rows']]
     if len(rows) < 8:
         rows = tbl.headerless_rows(pages)
     subs = rows_to_subjects(rows)
     if len(subs) < 8:
         return None
-    return {'status': 'partial', 'format': 'hwp-image', 'cohortYear': None, 'subjects': subs,
+    return {'status': 'partial', 'format': fmt, 'cohortYear': None, 'subjects': subs,
             'rows': len(rows), 'rowsWithSemester': sum(1 for r in rows if any(r.get('sems') or [])),
-            'reason': 'HWP에 삽입된 스캔 이미지 — OCR로 과목명만 확인(학기 열 구조 미인식)'}
+            'reason': '편제표를 그림에서 OCR로 읽음 — 과목명만 확인(학기 열 구조 미인식)'}
+
+
+def parse_hwp_images(path):
+    try:
+        pages = tbl.hwp_image_pages(path)
+    except Exception:
+        return None
+    return parse_image_pages(pages, 'hwp-image')
+
+
+def parse_hwpx_images(path):
+    try:
+        pages = tbl.hwpx_image_pages(path)
+    except Exception:
+        return None
+    return parse_image_pages(pages, 'hwpx-image')
 
 
 def parse_zip_doc(path):
@@ -405,8 +611,9 @@ def quality(res):
     if not res:
         return (-1, -1)
     subs = res.get('subjects') or {}
+    known = sum(1 for v in subs.values() if subjectdict.is_known(v.get('name', '')))
     core = sum(1 for k in subs if k in CORE)
-    return (core, len(subs))
+    return (known, core, len(subs))
 
 
 def parse_file(path, ext):
@@ -433,7 +640,7 @@ def parse_file(path, ext):
         return alt
     if quality(primary)[0] < 1 and quality(alt)[0] < 1:
         # 표준 과목명이 어느 쪽에도 없으면 과목 수가 많은 쪽을 남긴다
-        return primary if quality(primary)[1] >= quality(alt)[1] else alt
+        return primary if quality(primary)[2] >= quality(alt)[2] else alt
     return primary
 
 

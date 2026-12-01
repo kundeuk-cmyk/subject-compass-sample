@@ -15,7 +15,7 @@ import re
 SEM_TERM = {0: '1-1', 1: '1-2', 2: '2-1', 3: '2-2', 4: '3-1', 5: '3-2'}
 
 RE_DASH = re.compile(r'^([1-3])\s*[-–~]\s*([12])$')
-RE_GRADE = re.compile(r'^([1-3])\s*학년$')
+RE_GRADE = re.compile(r'^([1-3])\s*학년')  # '1학년 (2025적용)' 처럼 꼬리말이 붙어도 인식
 RE_HALF = re.compile(r'^([12])\s*학기$')
 RE_BARE = re.compile(r'^학기$')
 RE_NUM = re.compile(r'^-?\d+(?:\.\d+)?$')
@@ -154,11 +154,13 @@ ROLE_PATTERNS = (
 
 
 def column_roles(grid, label_row, sem_cols):
-    """열 → 역할. 머리글 행과 그 위아래 두 줄을 가까운 순서로 본다.
-    제목이 병합된 행('○○고등학교 교육과정 학점'이 모든 열에 깔린 행)은 역할 판정에서 뺀다."""
+    """열 → 역할. 머리글 행을 가장 먼저 보고, 그다음 위쪽 → 아래쪽 순으로 본다.
+    제목이 병합된 행('○○고등학교 교육과정 학점'이 모든 열에 깔린 행)은 역할 판정에서 뺀다.
+    한 칸이 여러 열에 걸쳐 되풀이된 머리글('과목 유형 및 기준 학점' x4)은 첫 열에만 준다.
+    """
     roles = {}
     order = []
-    for d in (1, -1, 2, -2, 3, -3):
+    for d in (0, -1, -2, 1, 2, -3, 3):
         r = label_row + d
         if 0 <= r < len(grid):
             order.append(r)
@@ -167,8 +169,15 @@ def column_roles(grid, label_row, sem_cols):
         ne = [cell(x) for x in row if cell(x)]
         if ne and len(set(ne)) <= 1 and len(ne) >= 3:
             continue  # 병합 제목 행
+        nums = sum(1 for x in row if re.fullmatch(r'-?\d+(?:\.\d+)?', cell(x)))
+        if ne and nums >= max(2, len(ne) // 3):
+            continue  # 값이 늘어선 집계·자료 행(과목수 34 / 학점수 108 …)
+        prev = None
         for ci, t in enumerate(row):
             s = cell(t).replace(' ', '')
+            if s and s == prev:
+                continue  # 병합되어 되풀이된 머리글
+            prev = s
             if not s or len(s) > 10 or ci in roles:
                 continue
             role = classify_role(s)
@@ -179,6 +188,8 @@ def column_roles(grid, label_row, sem_cols):
 
 def classify_role(s):
     """머리글 한 칸의 역할. '과목 유형'은 유형, '기본 학점'은 학점으로 먼저 가른다."""
+    if '과목수' in s or s in ('과목수', '선택과목수'):
+        return None
     if '유형' in s:
         return 'type'
     if '학점' in s:

@@ -176,6 +176,50 @@ def hwp_image_pages(path, scale=1.6, cache=True):
 
 
 
+def hwpx_image_pages(path, scale=1.4, cache=True):
+    """HWPX 문서에 삽입된 그림(BinData/*.png·jpg)을 페이지처럼 읽어 OCR 좌표를 돌려준다.
+    편제표를 그림으로 붙여 넣은 학교(경인고 등)에서 표 구조를 되살리기 위한 경로다.
+    EMF/WMF 는 래스터화 도구가 없어 건너뛴다."""
+    import zipfile, io
+    from PIL import Image
+    key = hashlib.sha1((os.path.abspath(path) + f'|himg{scale}|v1').encode()).hexdigest()[:16]
+    cp = os.path.join(CACHE, key + '.json')
+    if cache and os.path.exists(cp):
+        try:
+            return json.load(open(cp))
+        except Exception:
+            os.remove(cp)
+    pages = []
+    try:
+        z = zipfile.ZipFile(path)
+    except Exception:
+        return pages
+    names = [n for n in z.namelist()
+             if re.search(r'\.(png|jpe?g|bmp|gif)$', n, re.I) and 'Preview' not in n]
+    n = 0
+    for nm in names:
+        try:
+            img = Image.open(io.BytesIO(z.read(nm))).convert('RGB')
+        except Exception:
+            continue
+        w, h = img.size
+        if w < 500 or h < 400 or w * h < 400000:
+            continue
+        if scale != 1:
+            img = img.resize((int(w * scale), int(h * scale)), Image.LANCZOS)
+        toks = _ocr_tokens(img)
+        if len(toks) < 10:
+            continue
+        n += 1
+        pages.append({'page': n, 'tokens': toks, 'source': 'hwpx-image', 'name': nm,
+                      'width': img.size[0], 'height': img.size[1]})
+    os.makedirs(CACHE, exist_ok=True)
+    tmp = cp + '.tmp'
+    json.dump(pages, open(tmp, 'w'), ensure_ascii=False)
+    os.replace(tmp, cp)
+    return pages
+
+
 def headerless_rows(pages):
     """머리글을 못 찾은 스캔 표에서 '과목 + 숫자 두 개(기준·운영 학점)' 행만으로 과목명을 모은다.
     학기 열 구조는 알 수 없으므로 sems는 비운다(귀속 미확인으로 남긴다)."""

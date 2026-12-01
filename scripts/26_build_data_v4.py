@@ -9,8 +9,11 @@
   data/match_index.json      전국 매칭·역방향 조회용 압축 과목 색인(과목 id + 학년 비트 + 택1 비트)
   data/subjects.json         과목 사전(대학 전용 항목 유지)
 """
-import glob, json, os, re
+import glob, json, os, re, sys
 from collections import Counter, OrderedDict
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import subjectdict
 
 BASE = os.path.dirname(os.path.abspath(__file__)) + '/..'
 BUILD = os.path.join(BASE, 'build')
@@ -105,10 +108,40 @@ def strip_header_prefix(nm):
     return nm
 
 
+STRIP_WORDS = set(subjectdict.TYPE_WORDS) | {'과목', '선택과목', '과목명', '지정', '학교'}
+
+
+def strip_type_artifact(nm):
+    """'과목 공통국어1'·'공통국어1 공통 과목'처럼 표 머리글 단어가 과목명 앞뒤에 붙은 것을 되돌린다.
+    떼어 낸 나머지가 표준 과목명일 때만 떼어 낸다(임의 변형 금지)."""
+    nm = re.sub(r'\s+', ' ', nm or '').strip()
+    for _ in range(3):
+        parts = nm.split()
+        if len(parts) < 2:
+            break
+        done = False
+        for k in (2, 1):
+            if len(parts) > k and all(p in STRIP_WORDS for p in parts[-k:]):
+                cand = ' '.join(parts[:-k])
+                if subjectdict.is_known(cand):
+                    nm, done = cand, True
+                    break
+            if len(parts) > k and all(p in STRIP_WORDS for p in parts[:k]):
+                cand = ' '.join(parts[k:])
+                if subjectdict.is_known(cand):
+                    nm, done = cand, True
+                    break
+        if not done:
+            break
+    return nm
+
+
 def valid_name(nm):
     if not (2 <= len(nm) <= 20):
         return False
-    if re.search(r'[\[\]()（）<>{},;:!?→↔~*"\'`]', nm):
+    if re.search(r'[\[\]()（）<>{},;:!?→↔~*"\'`%$@#^&=\\|]', nm):
+        return False
+    if re.search(r'[^\uAC00-\uD7A3a-zA-Z0-9\u2160-\u217F\s·∙・⋅\-/.]', nm):
         return False
     if re.search(r'(학기|선거|프로그램|학급|학생회|시수|수업|운영|편성|계획|활동|면담|안내|일정|평가|예방|교육청)', nm):
         return False
@@ -125,17 +158,42 @@ def valid_name(nm):
                              '체험', '견학', '수련', '봉사', '동아리', '특강', '간담회', '설명회', '입학식',
                              '졸업식', '개학식', '종업식', '방학식', '시상', '표창', '선거', '투표', '오리엔테이션')):
         return False
-    if nm.replace(' ', '') in ('과학', '국어군', '교과군', '교과영역'):
+    if nm.replace(' ', '') in ('과학', '국어군', '교과군', '교과영역', '예술', '교과',
+                                '공통', '일반', '진로', '융합', '전문', '교양', '기초', '탐구',
+                                '선택', '공통과목', '일반선택', '진로선택', '학교지정', '학생선택'):
         return False
-    if any(w in nm for w in ('개별 학생 선택', '학생 선택', '선택군', '택1', '택 1', '교과목')):
+    if any(w in nm for w in ('한글날', '제헌절', '성탄절', '재량휴업', '개천절', '삼일절', '광복절',
+                             '어린이날', '현충일', '수학여행', '현장학습', '체험학습', '이수시간',
+                             '입학식', '시업식', '종업식', '개학식', '활도', '창체', '학급자치')):
+        return False
+    if any(w in nm for w in ('개별 학생 선택', '학생 선택', '선택군', '택1', '택 1', '교과목',
+                             '소계', '합계', '총계', '이수단위', '이수 학점', '이수학점')):
         return False
     return True
 
 
+def known_count(r):
+    """(학년·학기까지 붙은 표준 과목 수, 표준 과목 수) — 결과 후보를 고르는 기준.
+    같은 과목 수라면 학기 귀속이 살아 있는 결과를 고른다."""
+    n = graded = 0
+    for v in (r.get('subjects') or {}).values():
+        nm = strip_type_artifact(re.sub(r'\s+', ' ', v.get('name', '')).strip())
+        if subjectdict.is_known(nm) or subjectdict.split_merged(nm):
+            n += 1
+            if v.get('terms'):
+                graded += 1
+    return graded, n
+
+
 def load_parsed():
-    rank = lambda r: (1 if r.get('dataStatus') == 'verified' else 0,
-                      len(r.get('subjects') or {}),
-                      1 if r.get('cohortYear') else 0)
+    # 표준 과목명과 일치하는 과목 수를 먼저 본다(잡음이 많은 결과보다 편제표다운 결과를 고른다)
+    def rank(r):
+        graded, known = known_count(r)
+        # 학기 귀속이 있는 과목을 더 높게 본다(같은 과목이면 귀속이 살아 있는 결과가 낫다)
+        return (known + 2 * graded, graded, known,
+                1 if r.get('dataStatus') == 'verified' else 0,
+                len(r.get('subjects') or {}),
+                1 if r.get('cohortYear') else 0)
     best = {}
     # Phase 3 수도권 결과
     p3 = os.path.join(BUILD, 'schools_parsed_v3.json')
@@ -190,7 +248,8 @@ def main():
     def keep_subject(k, nm):
         if not valid_name(nm):
             return False
-        return k in CANON_KEYS or freq.get(k, 0) >= 2
+        # 표준 과목명은 그대로, 그 밖의 이름은 3개 이상 학교에서 확인된 것만 남긴다(한두 학교 OCR 잡음 제거)
+        return subjectdict.is_known(nm) or freq.get(k, 0) >= 2
 
     official = {}
     try:
@@ -211,9 +270,12 @@ def main():
             nm = re.sub(r'[\s★☆※○●◎◇◆*·\-–]+$', '', nm)
             nm = re.sub(r'\s+', ' ', nm).strip()
             nm = strip_header_prefix(nm)
+            nm = strip_type_artifact(nm)
             kk = key_of(nm)
             if kk in CANON_DISPLAY:
                 nm = CANON_DISPLAY[kk]
+            elif subjectdict.is_known(nm):
+                nm = subjectdict.DICT_KEYS.get(subjectdict.key_of(nm), nm)
             if kk in seen or not keep_subject(kk, nm):
                 dropped += 1
                 continue
