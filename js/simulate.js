@@ -1,11 +1,11 @@
 /* S1 — 학생 개인 수강 계획 시뮬레이터 엔진
  *
- * 데이터: 학교 편제표(subjects[])의 terms(1-1~3-2 학기 귀속)와 conditional(택1 표시)
+ * 데이터: 학교 편제표(subjects[])의 terms(1-1~3-2 학기 귀속) · conditional(택1 표시) ·
+ *        credit(과목별 학점, Phase 3에서 표에서 읽은 학교만) · group(택1 그룹 ID, 같은 이유로 일부만)
  * 한계(화면에도 그대로 고지):
- *   - 편제표에는 '택1 그룹 ID'와 '그룹에서 몇 과목을 고르는지'가 없습니다.
- *     그래서 그룹은 같은 학기·같은 교과의 '택1 표시' 과목으로만 묶어 후보로 다룹니다.
- *   - 편제표에는 과목별 학점이 없습니다. 학점은 과목당 4학점 가정으로만 추정하고,
- *     학기 기준 8과목은 192학점 ÷ 6학기 ÷ 4학점에서 온 값입니다.
+ *   - group 이 있는 학교는 같은 그룹에서 2과목을 고르면 경고한다. group 이 없는 학교는
+ *     예전처럼 같은 학기·같은 교과의 '택1 표시' 과목을 후보로 묶어 경고만 한다.
+ *   - credit 이 확인된 과목은 그 값을 쓰고, 확인되지 않은 과목은 과목당 4학점으로 추정한다.
  *   - 이 엔진은 요건 '충족 여부'만 계산합니다. 합격·불합격 판정은 하지 않습니다.
  */
 (function (global) {
@@ -71,6 +71,8 @@
         grades: x.grades || [],
         terms: terms,
         conditional: !!x.conditional,
+        credit: (typeof x.credit === 'number' && x.credit > 0) ? x.credit : null,
+        group: x.group || null,
         term: terms.length === 1 ? terms[0] : (terms.length > 1 ? terms[0] : null),
         multiTerm: terms.length > 1
       });
@@ -135,14 +137,37 @@
       }
     });
 
+    var knownCredit = 0;
+    chosen.forEach(function (s) { if (s.credit) knownCredit++; });
+
     byTerm.forEach(function (b) {
       b.count = b.items.length;
-      b.credits = b.count * CREDITS_PER_SUBJECT;
+      b.credits = b.items.reduce(function (n, s) { return n + (s.credit || CREDITS_PER_SUBJECT); }, 0);
+      b.knownCredits = b.items.filter(function (s) { return !!s.credit; }).length;
       b.target = TERM_TARGET_COUNT;
     });
 
     /* ① 같은 학기·같은 교과의 택1 표시 과목 중복 선택 */
     var dupWarnings = [];
+
+    /* 편제표에서 읽은 그룹 ID는 학기를 넘어서도 같은 묶음이므로 계획 전체에서 센다 */
+    var allByGroup = {};
+    chosen.forEach(function (s) {
+      if (s.group) (allByGroup[s.group] = allByGroup[s.group] || []).push(s);
+    });
+    Object.keys(allByGroup).forEach(function (g) {
+      if (allByGroup[g].length >= 2) {
+        var first = allByGroup[g][0];
+        dupWarnings.push({
+          term: first.term,
+          termLabel: first.term ? TERM_LABEL[first.term] : '학기 미확인',
+          gua: first.gua,
+          group: g,
+          names: allByGroup[g].map(function (s) { return s.name; })
+        });
+      }
+    });
+
     byTerm.forEach(function (b) {
       var byGua = {};
       b.items.forEach(function (s) {
@@ -150,7 +175,7 @@
         (byGua[s.gua] = byGua[s.gua] || []).push(s);
       });
       Object.keys(byGua).forEach(function (g) {
-        if (byGua[g].length >= 2) {
+        if (byGua[g].length >= 2 && !byGua[g].some(function (s) { return !!s.group; })) {
           dupWarnings.push({
             term: b.term,
             termLabel: b.label,
@@ -282,9 +307,14 @@
         prereqMissing: prereqMissing,
         emptyTerms: emptyTerms
       },
+      creditsSource: {
+        known: knownCredit > 0,
+        knownCount: knownCredit,
+        assumed: totalCount - knownCredit
+      },
       counts: {
         subjects: totalCount,
-        credits: totalCount * CREDITS_PER_SUBJECT,
+        credits: chosen.reduce(function (n, s) { return n + (s.credit || CREDITS_PER_SUBJECT); }, 0),
         termsUsed: byTerm.filter(function (b) { return b.count > 0; }).length,
         warnTotal: dupWarnings.length + orderWarnings.length + loadWarnings.length
       },

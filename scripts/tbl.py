@@ -9,11 +9,14 @@
 import hashlib, json, os, re, sys
 import pymupdf
 
+pymupdf.TOOLS.mupdf_display_errors(False)
+
 BASE = os.path.dirname(os.path.abspath(__file__)) + '/..'
 CACHE = os.path.join(BASE, 'build', 'ocr_cache')
 # OCR 모델 경로는 환경변수로 바꿀 수 있다(모델 파일은 저장소에 넣지 않는다).
-OCR_MODEL = os.environ.get('OCR_MODEL', 'tools/ocr/korean_rec.onnx')
-OCR_DICT = os.environ.get('OCR_DICT', 'tools/ocr/korean_dict.txt')
+_DEFAULT_OCR = '/workspace/tools/ocr'
+OCR_MODEL = os.environ.get('OCR_MODEL', os.path.join(_DEFAULT_OCR, 'korean_rec.onnx'))
+OCR_DICT = os.environ.get('OCR_DICT', os.path.join(_DEFAULT_OCR, 'korean_dict.txt'))
 
 _engine = None
 
@@ -44,9 +47,34 @@ def _ocr_tokens(pix):
     return out
 
 
+def table_like_pages(doc, min_lines=4, max_scan=60):
+    """스캔 PDF에서 표가 있는 쪽을 OCR 없이 골라낸다.
+    표는 가로 괘선이 여러 줄 있어서, 저해상도(72dpi) 회색조에서 화면 폭의 절반 이상을
+    차지하는 어두운 가로줄을 세는 것만으로 후보를 추린다(쪽당 수십 ms).
+    """
+    import numpy as np
+    cands = []
+    for i, pg in enumerate(doc):
+        if i >= max_scan:
+            break
+        try:
+            pix = pg.get_pixmap(dpi=72, colorspace=pymupdf.csGRAY)
+            a = np.frombuffer(pix.samples, dtype=np.uint8)
+            if pix.height <= 0 or pix.width <= 0:
+                continue
+            a = a[:pix.height * pix.width].reshape(pix.height, pix.width)
+            dark = a < 140
+            lines = int((dark.sum(axis=1) > pix.width * 0.5).sum())
+            if lines >= min_lines:
+                cands.append(i)
+        except Exception:
+            continue
+    return cands
+
+
 def page_tokens(path, dpi=300, use_cache=True, max_pages=None):
     """[{page, tokens:[[x0,y0,x1,y1,text,score]], source, alt}] — alt는 OCR 보조 좌표(텍스트+이미지 혼합 페이지)"""
-    key = hashlib.sha1((os.path.abspath(path) + f'|{dpi}|v3').encode()).hexdigest()[:16]
+    key = hashlib.sha1((os.path.abspath(path) + f'|{dpi}|v5').encode()).hexdigest()[:16]
     cp = os.path.join(CACHE, key + '.json')
     if use_cache and os.path.exists(cp):
         try:
@@ -55,7 +83,14 @@ def page_tokens(path, dpi=300, use_cache=True, max_pages=None):
             os.remove(cp)
     doc = pymupdf.open(path)
     pages = []
-    ocr_budget = 40
+    # 긴 문서(100쪽 이상)는 OCR 예산을 줄여 전체 수집 시간을 지킨다(표 페이지만 골라 읽는다)
+    ocr_budget = 6 if len(doc) > 80 else 12
+    # 표 페이지만 골라 OCR 한다(Phase 3). 스캔 문서는 앞쪽 목차·서술 페이지를 건너뛴다.
+    try:
+        table_pages = set(table_like_pages(doc))
+    except Exception:
+        table_pages = set()
+    scan_mode = not any(len(pg.get_text().strip()) > 40 for pg in doc)
     for i, pg in enumerate(doc):
         if max_pages and i >= max_pages:
             break
@@ -65,6 +100,15 @@ def page_tokens(path, dpi=300, use_cache=True, max_pages=None):
         imgs = len(pg.get_images())
         text_toks = [[w[0], w[1], w[2], w[3], w[4], 1.0] for w in (words or []) if w[4].strip()]
         need_ocr = chars < 40 or (imgs > 0 and chars < 600)
+        if need_ocr and scan_mode and table_pages:
+            near = any((i + d) in table_pages for d in (-1, 0, 1))
+            if not near:
+                pages.append({'page': i + 1, 'tokens': text_toks, 'source': 'text'})
+                continue
+        if (need_ocr and table_pages and not scan_mode and len(table_pages) >= 3
+                and i not in table_pages and not imgs):
+            # 텍스트가 섞인 문서: 표 후보 페이지가 여럿 잡히면 나머지는 OCR 을 건너뛴다
+            need_ocr = False
         if need_ocr and ocr_budget <= 0:
             pages.append({'page': i + 1, 'tokens': text_toks, 'source': 'text'})
             continue
@@ -80,6 +124,10 @@ def page_tokens(path, dpi=300, use_cache=True, max_pages=None):
     os.makedirs(CACHE, exist_ok=True)
     tmp = cp + '.tmp'
     json.dump(pages, open(tmp, 'w'), ensure_ascii=False)
+    try:
+        doc.close()
+    except Exception:
+        pass
     os.replace(tmp, cp)
     return pages
 
@@ -159,6 +207,42 @@ def headerless_rows(pages):
             rows_out.append({'subject': subj, 'type': typ, 'gua': gua, 'sems': [None] * 6,
                              'conditional': False})
     return rows_out
+
+
+def grid_from_tokens(tokens, tol=24.0):
+    """OCR 좌표 → 격자. 열 위치를 모아 열 경계를 정하고, 행마다 셀을 열에 넣는다.
+    스캔 표에서도 `curriculum.parse_curriculum` 을 그대로 쓸 수 있게 한다."""
+    rows = _rows(tokens)
+    if len(rows) < 5:
+        return None
+    cells = [_join_cells(r) for r in rows]
+    centers = []
+    for cs in cells:
+        if len(cs) >= 3:
+            centers += [(c['x0'] + c['x1']) / 2 for c in cs]
+    if len(centers) < 6:
+        return None
+    centers.sort()
+    clusters = [[centers[0]]]
+    for x in centers[1:]:
+        if x - clusters[-1][-1] <= tol:
+            clusters[-1].append(x)
+        else:
+            clusters.append([x])
+    colx = [sum(c) / len(c) for c in clusters]
+    if len(colx) > 30:
+        return None
+    grid = []
+    for cs in cells:
+        row = [''] * len(colx)
+        for c in cs:
+            xc = (c['x0'] + c['x1']) / 2
+            k = min(range(len(colx)), key=lambda i: abs(colx[i] - xc))
+            if abs(colx[k] - xc) > tol * 1.8:
+                continue
+            row[k] = (row[k] + ' ' + c['text']).strip() if row[k] else c['text']
+        grid.append(row)
+    return grid
 
 
 def ocr_pages_to_tables(pages, verbose=False):
@@ -263,9 +347,10 @@ def _header_info(rows):
                     cols['gua'] = _center(t)
                 if t[4] in ('세부', '교과목', '과목명'):
                     cols.setdefault('subject_spans', []).append((t[0], t[2]))
-                if t[4] in ('기준', '기준학점', '단위', '운영'):
+                if t[4] in ('기준', '기준학점', '단위', '운영', '운영학점', '배당학점') or '학점' in t[4]:
                     cols.setdefault('credit_x', []).append(t[0])
                     cols.setdefault('anchors', []).append(_center(t))
+                    cols.setdefault('credit_cols', []).append(_center(t))
         if 'subject_spans' not in cols and 'type' in cols:
             n_sem = len(cols['sem'])
             half = ((cols['sem'][1] - cols['sem'][0]) / 2) if n_sem >= 2 else 20
@@ -369,6 +454,7 @@ def _table_rows(rows, cols):
                 out_rows.append({'subject': subj, 'type': typ, 'gua': gua or last_gua, 'sems': sems,
                                  'y': row[0][1]})
             continue
+        credit = None
         for c in cells:
             xc = (c['x0'] + c['x1']) / 2
             if 'subject' in cols and cols['subject'][0] - 6 <= xc <= cols['subject'][1]:
@@ -381,12 +467,19 @@ def _table_rows(rows, cols):
                 k = _col_of(xc, cols['sem'], cols.get('anchors', ()), sem_tol)
                 if k is not None and re.fullmatch(r'\d+(\.\d+)?', c['text']):
                     sems[k] = float(c['text'])
+                elif re.fullmatch(r'\d+(\.\d+)?', c['text']):
+                    # 기준·운영 학점 열(Phase 3)
+                    for cc in cols.get('credit_cols', ()):
+                        if abs(xc - cc) <= 22:
+                            credit = float(c['text'])
+                            break
         if gua:
             last_gua = gua
         elif subj:
             gua = last_gua
         if subj:
-            out_rows.append({'subject': subj, 'type': typ, 'gua': gua, 'sems': sems, 'y': row[0][1]})
+            out_rows.append({'subject': subj, 'type': typ, 'gua': gua, 'sems': sems,
+                             'credit': credit, 'y': row[0][1]})
     return out_rows
 
 
@@ -397,8 +490,9 @@ def _title_of(rows, upto):
     return ' '.join(bits)
 
 
-def extract_tables(path, dpi=300, verbose=False):
-    pages = page_tokens(path, dpi=dpi)
+def extract_tables(path, dpi=300, verbose=False, pages=None):
+    if pages is None:
+        pages = page_tokens(path, dpi=dpi)
     tables = []
     prev_text = ''
     for p in pages:

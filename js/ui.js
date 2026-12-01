@@ -98,32 +98,52 @@
   /* ---------- 필터 ---------- */
   UI.renderDistricts = function () {
     var row = document.getElementById('districtRow');
-    var list = global.Data.districts(global.Data.detail.area);
+    var area = global.Data.detail.area;
+    var list = global.Data.districts(area);
     var html = ['<button class="pill' + (global.Data.detail.district === 'all' ? ' is-on' : '') + '" data-district="all" type="button">모든 지역</button>'];
     list.forEach(function (d) {
+      /* 시·도 전체 보기에서는 같은 이름의 구·시가 섞이지 않도록 지역명을 함께 적는다 */
+      var label = (area === 'all' && d.key !== '특목·자사')
+        ? (global.Data.areaOfDistrict(d.key) + ' ' + d.key) : d.key;
       html.push('<button class="pill' + (global.Data.detail.district === d.key ? ' is-on' : '') +
-        '" data-district="' + esc(d.key) + '" type="button">' + esc(d.key) + ' <span class="muted">' + d.count + '</span></button>');
+        '" data-district="' + esc(d.key) + '" type="button">' + esc(label) + ' <span class="muted">' + d.count + '</span></button>');
     });
     row.innerHTML = html.join('');
+    row.className = 'filter-row' + (list.length > 14 ? ' filter-row-scroll' : '');
   };
 
-  UI.renderSchoolList = function () {
+  var LIST_PAGE = 60;
+  UI.listLimit = LIST_PAGE;
+
+  UI.renderSchoolList = function (opts) {
     var list = document.getElementById('schoolList');
     var rows = global.Data.schoolsFiltered();
+    if (!(opts && opts.keep)) UI.listLimit = LIST_PAGE;
+    /* 지금 고른 학교(공유 URL·복원)가 첫 묶음 밖에 있으면 그때까지 펼친다 */
+    var selIdx = -1;
+    for (var i = 0; i < rows.length; i++) { if (rows[i].id === UI.state.schoolId) { selIdx = i; break; } }
+    if (selIdx >= UI.listLimit) UI.listLimit = Math.ceil((selIdx + 1) / LIST_PAGE) * LIST_PAGE;
+    var shown = rows.slice(0, UI.listLimit);
     document.getElementById('listCount').textContent = rows.length + '개 학교' +
-      (rows.length !== global.Data.schools.length ? ' / 전체 ' + global.Data.schools.length + '개' : '');
+      (rows.length !== global.Data.schools.length ? ' / 전체 ' + global.Data.schools.length + '개' : '') +
+      (rows.length > shown.length ? ' · ' + shown.length + '개 표시' : '');
     if (!rows.length) {
       list.innerHTML = '<li class="school-item"><span class="nm muted">조건에 맞는 학교가 없습니다</span></li>';
       return;
     }
-    list.innerHTML = rows.map(function (s) {
+    var html = shown.map(function (s) {
       var cls = 'school-item' + (UI.state.schoolId === s.id ? ' is-on' : '');
       return '<li class="' + cls + '" data-id="' + esc(s.id) + '" role="option" tabindex="0" aria-selected="' +
         (UI.state.schoolId === s.id) + '">' +
         '<span class="nm" title="' + esc(s.name + ' · ' + s.address) + '">' + esc(s.name) + '</span>' +
         statusBadge(s.dataStatus) +
         '</li>';
-    }).join('');
+    });
+    if (rows.length > shown.length) {
+      html.push('<li class="school-more print-hide"><button class="btn btn-line btn-sm" id="btnMoreSchools" type="button">' +
+        '더 보기 (+' + Math.min(LIST_PAGE, rows.length - shown.length) + ' / 남은 ' + (rows.length - shown.length) + '개)</button></li>');
+    }
+    list.innerHTML = html.join('');
   };
 
   /* ---------- 대학 select ---------- */
@@ -822,7 +842,10 @@
     w.dup.forEach(function (d) {
       items.push('<li class="pw pw-dup"><b>택1 그룹 중복 후보</b> — ' + esc(d.termLabel) + ' ' + esc(d.gua) + ': ' +
         d.names.map(esc).join(' · ') +
-        '<div class="pw-note">편제표에는 그룹 ID·필수 선택 수가 없어, 같은 학기·같은 교과의 <b>택1 표시 과목을 후보로</b> 묶었습니다. 실제로 같은 그룹이면 둘 다 이수할 수 없으니 교육과정 담당 교사에게 확인하세요.</div></li>');
+        '<div class="pw-note">' + (d.group
+          ? '편제표에서 읽은 같은 택1 그룹(' + esc(d.group) + ')의 과목을 2개 골랐습니다. 실제로 둘 다 이수할 수 없으니 하나로 줄이세요.'
+          : '이 학교 편제표에는 그룹 ID가 없어, 같은 학기·같은 교과의 <b>택1 표시 과목을 후보로</b> 묶었습니다. 실제로 같은 그룹이면 둘 다 이수할 수 없으니 교육과정 담당 교사에게 확인하세요.') +
+        '</div></li>');
     });
     w.order.forEach(function (o) {
       items.push('<li class="pw pw-order"><b>선수 과목 권장 순서</b> — ' + esc(o.name) + '(' + esc(o.termLabel) + ')는 ' +
@@ -929,7 +952,10 @@
       '<div class="res-sub">학기별 과목을 체크하면 희망 모집단위 권장과목 대비 확보 여부를 계산합니다.</div></div>' +
       '<div class="res-unit">' + (targets.length ? '희망 ' + targets.length + '곳 기준' : '희망 모집단위 미선택') + '</div></div>' +
       '<p class="notice-line"><b>요건 충족 여부만 계산합니다.</b> 당락 판정이 아니며, 편성 ≠ 개설입니다. ' +
-      '<span class="muted">학점은 과목당 ' + sim.assumptions.creditsPerSubject + '학점 가정, 학기 기준 ' + sim.assumptions.termTarget + '과목은 192학점÷6학기÷4학점 기준입니다.</span></p>' +
+      '<span class="muted">' + (sim.creditsSource && sim.creditsSource.known ? '편제표에서 확인된 과목별 학점을 우선 쓰고, 확인되지 않은 과목은 과목당 '
+        + sim.assumptions.creditsPerSubject + '학점으로 추정했습니다.' : '편제표에서 과목별 학점을 확인하지 못해 과목당 '
+        + sim.assumptions.creditsPerSubject + '학점을 가정했습니다.') + ' 학기 기준 ' + sim.assumptions.termTarget +
+      '과목은 192학점÷6학기÷4학점 기준입니다.</span></p>' +
       noTermsNote +
       '<div class="plan-top" id="planTop">' + planTopHtml(sim) + '</div>' +
       '<div class="plan-actions print-hide">' +

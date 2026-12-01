@@ -6,6 +6,7 @@ S1 수강 설계 · S2 보완 경로 · S3 브리핑 검증 · U4 모바일 3스
 (Chromium 이 libnspr4.so 부재로 실패하므로 sysroot 경로를 지정해야 합니다 — UNRESOLVED_ITEMS O-03)
 """
 import functools
+import json
 import http.server
 import os
 import socketserver
@@ -60,8 +61,9 @@ def main():
         page.wait_for_timeout(300)
         check('스크립트 오류 없음', not errors, errors[:2])
         check('콘솔 오류 없음', not console, console[:3])
-        check('학교 262개 목록', page.locator('#schoolList .school-item').count() == 262,
-              page.locator('#schoolList .school-item').count())
+        _sd = json.load(open(os.path.join(BASE, 'data', 'schools.json')))
+        _shown = page.locator('#schoolList .school-item').count()
+        check('학교 %d개 중 첫 묶음 표시' % _sd['meta']['total'], _shown == min(_sd['meta']['total'], 60), _shown)
         check('대학 206개 옵션', page.locator('#uniSelect option').count() == 207,
               page.locator('#uniSelect option').count())
         check('스텝 3개 버튼', page.locator('#stepbar button.step').count() == 3)
@@ -115,8 +117,24 @@ def main():
         check('매칭 결과 카드 숨김', page.locator('#resultCard').is_hidden())
         check('학기 카드 6개', page.locator('#planCard .pl-term').count() >= 6,
               page.locator('#planCard .pl-term').count())
-        check('학점 가정 고지', '과목당 4학점' in page.locator('#planCard').inner_text())
-        check('택1 표시 배지', page.locator('#planCard .pl-subj .mini-tag').count() >= 1)
+        check('학점 고지(과목별 확인 학점 또는 4학점 가정)',
+              ('과목당 4학점' in page.locator('#planCard').inner_text())
+              or ('확인된 과목별 학점' in page.locator('#planCard').inner_text()))
+        # 택1 배지는 편제표에 택1 표시가 있는 학교에서 확인한다(학교 데이터에 따라 있음/없음)
+        has_cond = page.evaluate("() => { var s = Data.bySchoolId[UI.state.schoolId];"
+                                 " return !!(s && (s.subjects || []).some(function (x) { return x.conditional; })); }")
+        if not has_cond:
+            cond_name = page.evaluate("() => { var s = Data.schools.filter(function (x) {"
+                                      " return (x.subjects || []).some(function (y) { return y.conditional; }); })[0];"
+                                      " return s ? s.name : ''; }")
+            page.fill('#q', cond_name)
+            page.wait_for_timeout(300)
+            page.click('#schoolList .school-item')
+            page.wait_for_timeout(350)
+            page.click('#viewTabs [data-view="plan"]')
+            page.wait_for_timeout(350)
+        check('택1 표시 배지', page.locator('#planCard .pl-subj .mini-tag').count() >= 1,
+              page.locator('#planCard .pl-subj .mini-tag').count())
 
         # 학기 카드 펼쳐 과목 체크(기본으로 첫 학기가 펼쳐져 있음)
         if page.locator('#planCard .pl-term[open]').count() == 0:

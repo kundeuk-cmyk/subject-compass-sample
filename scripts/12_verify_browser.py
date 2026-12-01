@@ -59,10 +59,10 @@ def main():
         import json as _json
         _sd = _json.load(open(os.path.join(BASE, 'data', 'schools.json')))
         _total = _sd['meta']['total']
-        check('학교 %d개 목록' % _total, page.locator('#schoolList .school-item').count() == _total,
-              page.locator('#schoolList .school-item').count())
+        _shown = page.locator('#schoolList .school-item').count()
+        check('학교 %d개 중 첫 묶음 표시' % _total, _shown == min(_total, 60), _shown)
         _dist = page.locator('#districtRow .pill').count()
-        check('서울 자치구 25개 + 특목·자사 필터', _dist >= 26, _dist)
+        check('지역 필터(서울 25 + 인천 군·구 11 + 경기 31 + 특목·자사)', _dist >= 60, _dist)
         check('대학 206개 옵션', page.locator('#uniSelect option').count() == 207,
               page.locator('#uniSelect option').count())
 

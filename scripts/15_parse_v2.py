@@ -19,6 +19,7 @@ BASE = os.path.dirname(os.path.abspath(__file__)) + '/..'
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tbl
 import gridparse
+import curriculum
 
 _spec = importlib.util.spec_from_file_location('p03', os.path.dirname(os.path.abspath(__file__)) + '/03_parse_schools.py')
 p03 = importlib.util.module_from_spec(_spec)
@@ -107,8 +108,16 @@ def fix_name(name):
 TYPE_WORDS = ('공통', '일반', '진로', '융합', '전문', '교양')
 
 
+JUNK_NAMES = ('과목', '과목명', '과목유형', '교과목', '구분', '비고', '계', '소계', '합계', '세부교과목')
+
+
 def clean_subject(text, typ=''):
     t = re.sub(r'\s+', ' ', text or '').strip(' .·-–')
+    t = re.sub(r'^\d\)\s*', '', t)                      # '2)과목' 같은 머리글 번호
+    t = re.sub(r'^[★☆※○●◎◇◆*·\-–]+\s*', '', t)         # 표의 강조 기호
+    t = re.sub(r'\s*[★☆※*·]+$', '', t)
+    t = re.sub(r'\s*[O○◦ㅇ✓✔∨V]+\s*$', '', t)          # 표의 체크 표시
+    t = t.strip(' .·-–')
     while True:
         t2 = re.sub(r'\s+\d+(\.\d+)?\s*$', '', t).strip(' .·-–')
         if t2 == t:
@@ -128,7 +137,8 @@ def rows_to_subjects(rows):
         _nm, _typ = clean_subject(r['subject'], r.get('type', ''))
         r = dict(r, subject=_nm, type=_typ)
         nm = fix_name(r['subject'])
-        if not nm or len(nm) < 2 or not p03.looks_like_subject(nm) or re.fullmatch(r'[\d\s.\-]+', nm):
+        if (not nm or len(nm) < 2 or nm.replace(' ', '') in JUNK_NAMES
+                or not p03.looks_like_subject(nm) or re.fullmatch(r'[\d\s.\-]+', nm)):
             continue
         k = p03.key_of(nm)
         grades, terms = set(), set()
@@ -136,16 +146,28 @@ def rows_to_subjects(rows):
             if v:
                 grades.add(SEM_GRADE[i])
                 terms.add(f'{SEM_GRADE[i]}-{SEM_TERM[i]}')
+        credit = r.get('credit')
+        if not credit:
+            cr = [v for v in (r.get('credits') or []) if v]
+            credit = max(cr) if cr else None
         rec = subs.get(k)
         if rec:
             rec['grades'] = sorted(set(rec['grades']) | grades)
             rec['terms'] = sorted(set(rec['terms']) | terms)
             rec['conditional'] = rec['conditional'] or bool(r.get('conditional'))
+            if credit and not rec.get('credit'):
+                rec['credit'] = credit
+            if r.get('group') and not rec.get('group'):
+                rec['group'] = r['group']
         else:
             subs[k] = {'name': nm, 'grades': sorted(grades), 'terms': sorted(terms),
                        'conditional': bool(r.get('conditional')),
                        'type': fix_vocab(r.get('type', ''), TYPE_SET),
                        'gua': fix_vocab(r.get('gua', ''), GUA_SET)}
+            if credit:
+                subs[k]['credit'] = credit
+            if r.get('group'):
+                subs[k]['group'] = r['group']
     return subs
 
 
@@ -202,32 +224,79 @@ def choose(by):
 
 # ---------- 형식별 ----------
 def parse_pdf_doc(path):
+    pages = tbl.page_tokens(path)
     tables = tbl.extract_tables(path)
-    if not tables:
-        pages = tbl.page_tokens(path)
-        if any(p.get('source', '').startswith('ocr') for p in pages):
-            rows = tbl.headerless_rows(pages)
-            subs = rows_to_subjects(rows)
-            if len(subs) >= 8:
-                return {'status': 'partial', 'format': 'pdf-ocr', 'cohortYear': None, 'subjects': subs,
-                        'rows': len(rows), 'rowsWithSemester': 0,
-                        'reason': '스캔 이미지 PDF — OCR로 과목명만 확인(학기 열 구조 미인식)',
-                        'cohorts': []}
-        return None
-    parsed = []
-    for t in tables:
-        rows = [{'subject': r['subject'], 'type': r['type'], 'gua': r['gua'], 'sems': r['sems'],
-                 'conditional': bool(re.search(r'택\s*\d', ' '.join(str(x) for x in (r.get('sems') or []))))}
-                for r in t['rows']]
-        parsed.append({'cohort': t['cohort'], 'rows': rows})
-    if not parsed:
-        return None
-    by = group_tables(parsed)
-    cohort, rows = choose(by)
-    ocr = any(t['source'] == 'ocr' for t in tables)
-    res = decide(cohort, rows_to_subjects(rows), rows, 'pdf-ocr' if ocr else 'pdf')
-    res['cohorts'] = [c for c in by]
-    return res
+    candidates = []
+    if tables:
+        parsed = []
+        for t in tables:
+            rows = [{'subject': r['subject'], 'type': r['type'], 'gua': r['gua'], 'sems': r['sems'],
+                     'credit': r.get('credit'),
+                     'conditional': bool(re.search(r'택\s*\d|↔|또는', r['subject']))}
+                    for r in t['rows']]
+            curriculum.assign_groups(rows)
+            parsed.append({'cohort': t['cohort'], 'rows': rows})
+        if parsed:
+            by = group_tables(parsed)
+            cohort, rows = choose(by)
+            ocr = any(t['source'] == 'ocr' for t in tables)
+            res = decide(cohort, rows_to_subjects(rows), rows, 'pdf-ocr' if ocr else 'pdf')
+            res['cohorts'] = [c for c in by]
+            candidates.append(res)
+
+    # 좌표 → 격자 경로: 학기 블록 배치(과목·과목·학점 반복)와 '1-1' 라벨 표를 읽는다.
+    grid_parsed = []
+    grid_budget = 40
+    prev_text = ''
+    for pg in pages:
+        toks = pg.get('tokens') or []
+        # 편제표 후보 페이지만 격자로 만든다(학기·학점 표기가 있는 쪽)
+        if len(toks) < 20 or not any(('학기' in t[4]) or ('학점' in t[4]) for t in toks):
+            continue
+        if grid_budget <= 0:
+            break
+        grid_budget -= 1
+        try:
+            g = tbl.grid_from_tokens(toks)
+        except Exception:
+            g = None
+        if not g:
+            continue
+        text = ' '.join(t[4] for t in (pg['tokens'] or []))
+        # 표제가 앞 쪽에 있는 경우가 있어 직전 쪽 꼬리 글자를 함께 넘긴다
+        t = curriculum.parse_curriculum(g, text + ' ' + prev_text[-600:])
+        prev_text = text
+        if not t or len(t['rows']) < 5:
+            continue
+        curriculum.assign_groups(t['rows'])
+        grid_parsed.append(t)
+    if grid_parsed:
+        by = group_tables(grid_parsed)
+        cohort, rows = choose(by)
+        ocr = any(p.get('source', '').startswith('ocr') for p in pages)
+        res = decide(cohort, rows_to_subjects(rows), rows, 'pdf-ocr-grid' if ocr else 'pdf-grid')
+        res['cohorts'] = [c for c in by]
+        candidates.append(res)
+
+    best = None
+    for r in candidates:
+        if best is None:
+            best = r
+            continue
+        rank = lambda x: (1 if x['status'] == 'verified' else 0, len(x.get('subjects') or {}))
+        if rank(r) > rank(best):
+            best = r
+    if best:
+        return best
+    if any(p.get('source', '').startswith('ocr') for p in pages):
+        rows = tbl.headerless_rows(pages)
+        subs = rows_to_subjects(rows)
+        if len(subs) >= 8:
+            return {'status': 'partial', 'format': 'pdf-ocr', 'cohortYear': None, 'subjects': subs,
+                    'rows': len(rows), 'rowsWithSemester': 0,
+                    'reason': '스캔 이미지 PDF — OCR로 과목명만 확인(학기 열 구조 미인식)',
+                    'cohorts': []}
+    return None
 
 
 def parse_grid_doc(path, ext):
@@ -236,10 +305,14 @@ def parse_grid_doc(path, ext):
         return None
     parsed = []
     for grid, prelude in pairs:
-        t = gridparse.parse_grid(grid, prelude)
+        t = curriculum.parse_curriculum(grid, prelude)
+        if not t or len(t['rows']) < 5:
+            t = gridparse.parse_grid(grid, prelude)
+            if t:
+                curriculum.assign_groups(t['rows'])
+                t['cohort'] = t.get('cohort') or cohort_from_text(prelude)
         if not t:
             continue
-        t['cohort'] = cohort_from_text(prelude)
         parsed.append(t)
     if not parsed:
         return None
@@ -279,6 +352,42 @@ def parse_hwp_images(path):
             'reason': 'HWP에 삽입된 스캔 이미지 — OCR로 과목명만 확인(학기 열 구조 미인식)'}
 
 
+def parse_zip_doc(path):
+    """첨부가 zip 인 경우 안의 문서를 풀어 가장 좋은 결과를 쓴다."""
+    import zipfile
+    out = None
+    try:
+        with zipfile.ZipFile(path) as z:
+            members = [n for n in z.namelist()
+                       if os.path.splitext(n)[1].lower() in ('.pdf', '.hwp', '.hwpx', '.xlsx', '.xls')
+                       and not n.startswith('__MACOSX') and not os.path.basename(n).startswith('~$')]
+            if not members:
+                return None
+            d = os.path.join(os.path.dirname(path), '_unzip_' + re.sub(r'[^\w.-]', '_', os.path.basename(path))[-50:])
+            os.makedirs(d, exist_ok=True)
+            for n in members[:8]:
+                try:
+                    z.extract(n, d)
+                except Exception:
+                    continue
+                p = os.path.join(d, n)
+                if not os.path.exists(p):
+                    continue
+                try:
+                    r = parse_file(p, os.path.splitext(n)[1].lower())
+                except Exception:
+                    continue
+                if not r:
+                    continue
+                if out is None or (r['status'] == 'verified', len(r.get('subjects') or {})) > \
+                        (out['status'] == 'verified', len(out.get('subjects') or {})):
+                    r['file'] = os.path.basename(n)
+                    out = r
+    except Exception:
+        return None
+    return out
+
+
 def quality(res):
     """줄 단위 파서 결과와 비교할 때 쓰는 점수: 표준 과목명 수, 그다음 과목 수"""
     if not res:
@@ -293,8 +402,10 @@ def parse_file(path, ext):
     primary = None
     if ext == '.pdf':
         primary = parse_pdf_doc(path)
-    elif ext in ('.xlsx', '.hwpx', '.hwp'):
+    elif ext in ('.xlsx', '.xls', '.hwpx', '.hwp'):
         primary = parse_grid_doc(path, ext)
+    elif ext == '.zip':
+        primary = parse_zip_doc(path)
     if ext == '.hwp' and quality(primary)[0] < 3:
         img = parse_hwp_images(path)
         if img and quality(img) > quality(primary):
@@ -315,18 +426,23 @@ def parse_file(path, ext):
 
 
 def main():
-    schools = json.load(open(os.path.join(BASE, 'build', 'schools_base_v2.json')))
-    harvest = json.load(open(os.path.join(BASE, 'build', 'harvest_v2_all.json')))
-    FILES = os.path.join(BASE, 'build', 'files_v2')
     import argparse
     ap = argparse.ArgumentParser()
+    ap.add_argument('--base', default=os.path.join(BASE, 'build', 'schools_base_v2.json'))
+    ap.add_argument('--harvest', default=os.path.join(BASE, 'build', 'harvest_v2_all.json'))
+    ap.add_argument('--files', default=os.path.join(BASE, 'build', 'files_v2'))
     ap.add_argument('names', nargs='*')
+    ap.add_argument('--ids', default=None, help='쉼표로 구분한 학교 ID 목록만 다시 파싱')
     ap.add_argument('--out', default=None)
     ap.add_argument('--worker', type=int, default=0)
     ap.add_argument('--workers', type=int, default=1)
     ap.add_argument('--jsonl', default=None)
     a = ap.parse_args()
+    schools = json.load(open(a.base))
+    harvest = json.load(open(a.harvest))
+    FILES = a.files
     only = set(a.names) or None
+    only_ids = set(x for x in (a.ids or '').split(',') if x) or None
     out = []
     done = set()
     if a.jsonl and os.path.exists(a.jsonl):
@@ -340,6 +456,8 @@ def main():
     for idx, s in enumerate(schools):
         if only and s['name'] not in only:
             continue
+        if only_ids and s['shlIdfCd'] not in only_ids:
+            continue
         if idx % a.workers != a.worker or s['shlIdfCd'] in done:
             continue
         h = harvest.get(s['shlIdfCd'], {})
@@ -348,7 +466,12 @@ def main():
         rec['classes'] = (h.get('counts') or {}).get('classes')
         rec['sourceFiles'] = [{'title': d['title'], 'file': d['file']} for d in h.get('downloaded', [])]
         best, errors = None, []
-        for d in h.get('downloaded', []):
+        # 첨부 제목 점수가 높은 것부터 본다(Phase 3: 목표 학년도 표를 먼저 찾으면 나머지는 건너뛴다)
+        downloads = sorted(h.get('downloaded', []), key=lambda d: d.get('score', 0), reverse=True)
+        for d in downloads:
+            if best and best['status'] == 'verified' and best.get('cohortYear') == TARGET_COHORT \
+                    and len(best.get('subjects') or {}) >= 20:
+                break
             path = os.path.join(FILES, d['file'])
             if not os.path.exists(path):
                 continue
@@ -392,9 +515,9 @@ def main():
     if a.jsonl:
         print(Counter(r['dataStatus'] for r in out))
         return
-    target = a.out or os.path.join(BASE, 'build', 'schools_parsed_v2.json')
+    target = a.out or os.path.join(BASE, 'build', 'schools_parsed_v3.json')
     if only:
-        target = a.out or os.path.join(BASE, 'build', 'schools_parsed_v2_partial.json')
+        target = a.out or os.path.join(BASE, 'build', 'schools_parsed_v3_partial.json')
     json.dump(out, open(target, 'w'), ensure_ascii=False, indent=1)
     print(Counter(r['dataStatus'] for r in out), '→', target)
 

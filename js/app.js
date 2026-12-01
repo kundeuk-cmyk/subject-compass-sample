@@ -276,7 +276,7 @@
   function renderReverseFilters() {
     var areaRow = document.getElementById('revAreaRow');
     if (!areaRow) return;
-    areaRow.innerHTML = [['all', '전체'], ['서울', '서울'], ['경기', '경기']].map(function (p) {
+    areaRow.innerHTML = [['all', '전체'], ['서울', '서울'], ['인천', '인천'], ['경기', '경기']].map(function (p) {
       return '<button class="pill' + (App.state.reverse.area === p[0] ? ' is-on' : '') + '" data-rev-area="' + p[0] + '" type="button">' + p[1] + '</button>';
     }).join('');
 
@@ -427,6 +427,13 @@
   /* ---------- 이벤트 ---------- */
   function bind() {
     /* 검색 */
+    document.getElementById('schoolList').addEventListener('click', function (e) {
+      if (e.target.closest('#btnMoreSchools')) {
+        global.UI.listLimit += 60;
+        global.UI.renderSchoolList({ keep: true });
+      }
+    });
+
     document.getElementById('q').addEventListener('input', global.Util.debounce(function (e) {
       global.Data.detail.q = e.target.value;
       global.UI.renderSchoolList();

@@ -43,13 +43,14 @@ def grids_hwpx(path):
         for n in names:
             xml = z.read(n).decode('utf-8', 'ignore')
             # 표 앞 문단 텍스트(연도 표제 확인용)
-            plain = re.sub(r'<[^>]+>', ' ', xml)
-            plain = htmllib.unescape(re.sub(r'\s+', ' ', plain))
             for m in re.finditer(r'<hp:tbl.*?</hp:tbl>', xml, re.S):
                 block = m.group(0)
                 grid = _hwpx_grid(block)
                 if grid:
-                    out.append({'grid': grid, 'prelude': plain, 'where': n})
+                    # 표 바로 앞 문단(연도 표제)만 남긴다
+                    before = re.sub(r'<[^>]+>', ' ', xml[max(0, m.start() - 20000):m.start()])
+                    before = htmllib.unescape(re.sub(r'\s+', ' ', before))[-1500:]
+                    out.append({'grid': grid, 'prelude': before, 'where': n})
     return out
 
 
@@ -118,10 +119,10 @@ def _hwp_xml_tables(xml):
                 if depth == 0:
                     break
         block = xml[i:j]
-        out.append(block)
+        out.append((block, i))
         pos = j
     tables = []
-    for block in out:
+    for block, _pos in out:
         tb = re.search(r'<TableBody[^>]*>', block)
         nrow = ncol = 0
         if tb:
@@ -135,10 +136,11 @@ def _hwp_xml_tables(xml):
             def g(k, d='1'):
                 mm = re.search(k + r'="(\d+)"', attrs)
                 return int(mm.group(1)) if mm else int(d)
-            r, c = g('col', '0'), g('row', '0')
+            # hwp5proc 는 셀 주소를 row·col 속성으로 준다. (이전 구현은 col 값을 행으로 읽어
+            # 표가 대각선으로 밀리는 오류가 있었다 — Phase 3에서 수정)
+            r = g('row', '0')
+            c = g('col', '0')
             cs, rs = g('colspan'), g('rowspan')
-            if 'col=' in attrs:
-                r = g('row', '0')
             # 셀 본문: 다음 TableCell/TABLE 닫힘 전까지
             body_start = m.end()
             nxt = re.search(r'<TableCell|<\/TableRow|<\/TableBody', block[body_start:])
@@ -160,8 +162,37 @@ def _hwp_xml_tables(xml):
                 for j2 in range(c, min(c + cs, ncol)):
                     if not grid[i2][j2]:
                         grid[i2][j2] = txt
-        tables.append(grid)
+        tables.append((grid, _pos))
     return tables
+
+
+def grids_xls(path):
+    """구형 엑셀(.xls) — xlrd 로 시트별 격자를 읽는다."""
+    import xlrd
+    out = []
+    book = xlrd.open_workbook(path)
+    for sh in book.sheets():
+        grid = []
+        for r in range(sh.nrows):
+            row = []
+            for c in range(sh.ncols):
+                v = sh.cell_value(r, c)
+                if isinstance(v, float) and v == int(v):
+                    v = str(int(v))
+                row.append(re.sub(r'\s+', ' ', str(v)).strip())
+            grid.append(row)
+        # 병합 셀 값 채우기
+        for rlo, rhi, clo, chi in getattr(sh, 'merged_cells', []):
+            v = grid[rlo][clo] if rlo < len(grid) and clo < len(grid[rlo]) else ''
+            if not v:
+                continue
+            for r in range(rlo, min(rhi, len(grid))):
+                for c in range(clo, min(chi, len(grid[r]))):
+                    if not grid[r][c]:
+                        grid[r][c] = v
+        prelude = sh.name + ' || ' + ' '.join(' '.join(r) for r in grid[:6])
+        out.append({'grid': grid, 'prelude': prelude, 'where': sh.name})
+    return out
 
 
 def grids_hwp(path, cache_dir=None):
@@ -178,12 +209,13 @@ def grids_hwp(path, cache_dir=None):
         xml = r.stdout.decode('utf-8', 'replace')
         grids = _hwp_xml_tables(xml) if xml.strip() else []
         if grids:
-            plain = htmllib.unescape(re.sub(r'<[^>]+>', ' ', xml))
-            plain = re.sub(r'\s+', ' ', plain)
-            out = [{'grid': g, 'prelude': '', 'where': 'hwp'} for g in grids]
-            # 표별 앞 텍스트는 문서 전체 텍스트로 대신한다(연도 표제 확인용)
-            for o in out:
-                o['prelude'] = plain
+            out = []
+            for g, pos in grids:
+                # 표 바로 앞 문단 텍스트를 표제(연도) 확인용으로 남긴다
+                before = xml[max(0, pos - 20000):pos]
+                plain = htmllib.unescape(re.sub(r'<[^>]+>', ' ', before))
+                plain = re.sub(r'\s+', ' ', plain)[-1500:]
+                out.append({'grid': g, 'prelude': plain, 'where': 'hwp'})
             json.dump(out, open(cp, 'w'), ensure_ascii=False)
             return out
     except Exception:
@@ -326,8 +358,8 @@ def parse_grid(grid, prelude=''):
 
 def tables_of(path, ext):
     ext = ext.lower()
-    if ext == '.xlsx':
-        return [(g['grid'], g['prelude']) for g in grids_xlsx(path)]
+    if ext in ('.xlsx', '.xls'):
+        return [(g['grid'], g['prelude']) for g in (grids_xlsx(path) if ext == '.xlsx' else grids_xls(path))]
     if ext == '.hwpx':
         return [(g['grid'], g['prelude']) for g in grids_hwpx(path)]
     if ext == '.hwp':
