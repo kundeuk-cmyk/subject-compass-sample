@@ -9,6 +9,7 @@
     subjects: {},
     meta: { schools: {}, universities: {} },
     bySchoolId: {},
+    byUniId: {},
     detail: {
       area: 'all',
       district: 'all',
@@ -59,6 +60,7 @@
       });
 
       Data.universities.forEach(function (uni) {
+        if (uni.id) Data.byUniId[uni.id] = uni;
         uni._unitIndex = {};
         (uni.units || []).forEach(function (unit, i) {
           uni._unitIndex[unit.unit + '|' + i] = unit;
@@ -78,6 +80,17 @@
       if (d.district !== 'all' && s.district !== d.district) return false;
       if (d.kind !== 'all' && s.kind !== d.kind) return false;
       if (q && s._search.indexOf(q) === -1) return false;
+      return true;
+    });
+  };
+
+  /* 역방향(E2) 조회용 — 지역·유형 필터만 적용 */
+  Data.reverseSchools = function (f) {
+    f = f || {};
+    return Data.schools.filter(function (s) {
+      if (f.area && f.area !== 'all' && s.area !== f.area) return false;
+      if (f.district && f.district !== 'all' && s.district !== f.district) return false;
+      if (f.kind && f.kind !== 'all' && s.kind !== f.kind) return false;
       return true;
     });
   };

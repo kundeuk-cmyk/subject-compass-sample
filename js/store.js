@@ -97,6 +97,32 @@
         clearTimeout(t);
         t = setTimeout(function () { fn.apply(self, args); }, wait || 160);
       };
+    },
+    copy: function (text, okMsg) {
+      if (!text) return;
+      var done = function () { Util.toast(okMsg || '복사했습니다'); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { Util.legacyCopy(text, done); });
+      } else {
+        Util.legacyCopy(text, done);
+      }
+    },
+    legacyCopy: function (text, done) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) done();
+        else Util.toast('복사에 실패했습니다 — 주소창의 링크를 직접 복사해 주세요');
+      } catch (e) {
+        Util.toast('복사에 실패했습니다 — 주소창의 링크를 직접 복사해 주세요');
+      }
     }
   };
 

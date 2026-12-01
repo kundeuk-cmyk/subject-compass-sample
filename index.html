@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>과목나침반 — 고교 선택과목 · 2028 대입 권장과목 매칭</title>
 <meta name="description" content="서울·경기 특목고·자사고와 강남·서초·송파·구리 일반고의 2028 대입 대상 교육과정 편제와 대학별 핵심·권장과목을 매칭해 개설 여부를 확인합니다.">
-<link rel="stylesheet" href="css/style.css?v=20261201b">
+<link rel="stylesheet" href="css/style.css?v=20261201c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23314ee0'/%3E%3Cpath d='M16 6l3.2 6.9 7.3.8-5.4 4.9 1.5 7.3L16 22.2 9.4 25.9l1.5-7.3L5.5 13.7l7.3-.8z' fill='%23fff'/%3E%3C/svg%3E">
 </head>
-<body>
+<body data-mode="school">
 <header class="topbar">
   <div class="topbar-in">
     <a class="brand" href="./">
@@ -30,7 +30,7 @@
     <div class="hero-copy">
       <p class="eyebrow">2022 개정 교육과정 · 2028학년도 대입</p>
       <h1>이 학교에서 <span class="hl">이 과목</span>을 들을 수 있을까?</h1>
-      <p class="lede">학교알리미 공시의 <b>2028 대입 대상(2025학년도 입학생)</b> 교육과정 편제와 대교협 <b>대학별 핵심·권장과목</b>을 대조해, 과목별 <b>개설 · 택1 조건부 · 미개설</b>을 보여 줍니다. 미개설 과목은 공동교육과정·온라인학교 보완 경로를 함께 안내합니다.</p>
+      <p class="lede">학교알리미 공시의 <b>2028 대입 대상(2025학년도 입학생)</b> 교육과정 편제와 대교협 <b>대학별 핵심·권장과목</b>을 대조해, 과목별 <b>개설 · 택1 조건부 · 미개설</b>을 보여 줍니다. 미개설 과목은 공동교육과정·온라인학교 보완 경로를 함께 안내합니다.<br><b>희망 모집단위는 최대 5개까지 담아 비교</b>할 수 있고, 반대로 <b>대학·학과에서 학교를 찾을</b> 수도 있습니다.</p>
       <div class="hero-stats" id="heroStats">
         <div class="stat"><span class="stat-n" id="statSchools">–</span><span class="stat-l">학교</span></div>
         <div class="stat"><span class="stat-n" id="statParsed">–</span><span class="stat-l">편제 파싱 완료</span></div>
@@ -49,10 +49,33 @@
   </section>
 
   <section id="match" class="panel">
-    <div class="stepbar">
+    <div class="mode-tabs" role="tablist" aria-label="조회 방식">
+      <button class="mode-tab is-on" type="button" data-mode-tab="school" role="tab" aria-selected="true">
+        <span class="mt-k">①</span> 학교 → 대학
+      </button>
+      <button class="mode-tab" type="button" data-mode-tab="reverse" role="tab" aria-selected="false">
+        <span class="mt-k">②</span> 대학·학과 → 고교 찾기
+      </button>
+      <span class="mode-hint hint">같은 선택을 두 방향으로 봅니다. 2곳 이상 담으면 비교 화면이 열립니다.</span>
+    </div>
+
+    <div class="stepbar" id="stepbar">
       <div class="step" data-step="1"><b>1</b> 학교 선택</div>
       <div class="step" data-step="2"><b>2</b> 대학·모집단위 선택</div>
       <div class="step" data-step="3"><b>3</b> 결과 확인</div>
+    </div>
+
+    <div class="reverse-bar" id="reverseBar" hidden>
+      <div class="rb-head">
+        <b>대학·학과 → 고교 찾기</b>
+        <span class="hint">먼저 ‘대학 · 모집단위’에서 희망 모집단위를 담으세요. 그 과목들을 가장 많이 열어 둔 학교부터 보여 줍니다.</span>
+      </div>
+      <div class="rb-grid">
+        <div class="rb-row"><span class="rb-l">지역</span><div class="filter-row" id="revAreaRow" role="group" aria-label="역방향 지역 필터"></div></div>
+        <div class="rb-row"><span class="rb-l">세부</span><div class="filter-row" id="revDistrictRow" role="group" aria-label="역방향 세부 지역 필터"></div></div>
+        <div class="rb-row"><span class="rb-l">유형</span><div class="filter-row" id="revKindRow" role="group" aria-label="역방향 학교 유형 필터"></div></div>
+        <label class="rb-check"><input type="checkbox" id="revManual"> 직접 확인 필요 학교도 보기 <span class="muted">(순위와 분리해 표시)</span></label>
+      </div>
     </div>
 
     <div class="grid">
@@ -100,6 +123,15 @@
             <input type="search" id="uniSearch" placeholder="대학명 검색">
           </div>
           <div id="unitNote" class="unit-note"></div>
+          <div class="cmp" id="cmpBox">
+            <div class="cmp-head">
+              <b>비교 목록 <span id="compareCount">0</span>/5</b>
+              <button class="btn btn-ghost btn-sm" id="btnCompareClear" type="button">비우기</button>
+            </div>
+            <ul class="cmp-list" id="compareList" aria-label="비교 목록"></ul>
+            <button class="btn btn-line btn-sm cmp-add" id="btnAddTarget" type="button">＋ 현재 선택을 비교에 추가</button>
+            <p class="hint">2곳 이상 담으면 공통 핵심·공통 미개설 과목과 지원처별 충족률을 한 화면에서 비교합니다.</p>
+          </div>
           <div class="card-foot">
             <button class="btn btn-line btn-sm" id="btnCompare" type="button">같은 대학 다른 모집단위 비교</button>
           </div>
@@ -107,7 +139,7 @@
         <div class="card card-tip">
           <h3 class="card-h">권장과목은 필수인가요?</h3>
           <p>대교협 자료집은 “필수 이수 기준”이 아니라 <b>모집단위 이해를 돕는 참고 자료</b>라고 밝힙니다. 판정은 <b>개설 여부</b>만 다루고, 합격 가능성·내신 유불리는 계산하지 않습니다.</p>
-          <p class="hint" style="margin-top:8px">전국 4년제 대학 <b>206개교</b>를 모두 목록에 올렸습니다. 목록 끝의 <b>권장과목 미지정</b>(대학이 공개하지 않음)과 <b>확인 필요·미확인</b>(원문을 아직 확인하지 못함)은 서로 다른 뜻입니다. 미지정은 “이수 제한 없음”이 아닙니다.</p>
+          <p class="hint" style="margin-top:8px">전국 4년제 대학 <b>206개교</b>를 모두 목록에 올렸습니다. 목록 끝의 <b>권장과목 미지정</b><button class="term" type="button" data-term="권장과목 미지정" aria-label="용어 설명: 권장과목 미지정" aria-expanded="false" aria-describedby="termPop">?</button>(대학이 공개하지 않음)과 <b>확인 필요·미확인</b><button class="term" type="button" data-term="미확인" aria-label="용어 설명: 미확인" aria-expanded="false" aria-describedby="termPop">?</button>(원문을 아직 확인하지 못함)은 서로 다른 뜻입니다. 미지정은 “이수 제한 없음”이 아닙니다.</p>
         </div>
       </div>
 
@@ -116,7 +148,7 @@
         <div class="card card-result" id="resultCard">
           <div class="empty" id="resultEmpty">
             <div class="empty-icon">◇</div>
-            <p>왼쪽에서 학교를, 가운데에서 대학·모집단위를 선택하면<br>과목별 개설 여부가 여기에 표시됩니다.</p>
+            <p>왼쪽에서 학교를, 가운데에서 대학·모집단위를 선택하면<br>과목별 개설 여부가 여기에 표시됩니다.<br><span class="muted">모집단위를 2곳 이상 담으면 공통 과목 비교표가 열립니다.</span></p>
           </div>
           <div id="resultBody" hidden></div>
         </div>
@@ -272,13 +304,15 @@
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="term-pop" id="termPop" role="tooltip" hidden></div>
 
-<script src="js/store.js?v=20261201b"></script>
-<script src="js/data.js?v=20261201b"></script>
-<script src="js/match.js?v=20261201b"></script>
-<script src="js/ui.js?v=20261201b"></script>
-<script src="js/pdf-upload.js?v=20261201b"></script>
-<script src="js/ai.js?v=20261201b"></script>
-<script src="js/app.js?v=20261201b"></script>
+<script src="js/store.js?v=20261201c"></script>
+<script src="js/data.js?v=20261201c"></script>
+<script src="js/match.js?v=20261201c"></script>
+<script src="js/compare.js?v=20261201c"></script>
+<script src="js/ui.js?v=20261201c"></script>
+<script src="js/pdf-upload.js?v=20261201c"></script>
+<script src="js/ai.js?v=20261201c"></script>
+<script src="js/app.js?v=20261201c"></script>
 </body>
 </html>
