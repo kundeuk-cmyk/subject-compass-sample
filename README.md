@@ -3,8 +3,16 @@
 전국 고등학교의 **교육과정 편제표(선택과목 개설 현황)** 와 **2028 대학입시(2022 개정 교육과정) 대학별 핵심·권장과목**을 대조해, “이 학교에서 이 과목을 들을 수 있는가 / 없다면 어떻게 보완하는가”를 보여 주는 **서버 없는 정적 웹 서비스**입니다.
 
 - 🔗 **서비스**: https://kundeuk-cmyk.github.io/subject-compass-sample/
-- 📄 **설계 문서**: [DESIGN.md](DESIGN.md)
-- 📊 **수집·파싱 결과 보고서(정직성 기록)**: [PARSE_REPORT.md](PARSE_REPORT.md)
+
+## 문서 안내
+
+| 문서 | 내용 |
+|---|---|
+| 📄 [DESIGN.md](DESIGN.md) | 요구사항 · 개발방향 · 구현방법 설계서 |
+| 📊 [PARSE_REPORT.md](PARSE_REPORT.md) | 수집·파싱 결과 보고서(정직성 기록) |
+| 🧭 [EXPANSION_PLAN.md](EXPANSION_PLAN.md) | **데이터·대상 확장계획서** — 대학 전국 198교 → 고교 서울 → 수도권 → 전국 4단계 |
+| ✨ [ENHANCEMENT_PLAN.md](ENHANCEMENT_PLAN.md) | **기능·UI/UX 고도화계획서** — 다중 비교·역방향 매칭·리포트, 위자드·매트릭스 |
+| 🗺️ [ROADMAP.md](ROADMAP.md) | **통합 추진계획서** — Phase 1~4 마일스톤·동시 추진 항목·완료 기준·리스크 |
 
 ---
 
@@ -45,6 +53,9 @@
 | `data/universities.json` | 대학 45개·모집단위 811개(핵심/권장과목) |
 | `data/subjects.json` | 과목명 사전(정규화·교과 분류) |
 | `PARSE_REPORT.md` | 수집·파싱 결과와 미인식 학교 목록·사유 |
+| `EXPANSION_PLAN.md` | 데이터·대상 확장계획서(대학 198교 → 서울 → 수도권 → 전국) |
+| `ENHANCEMENT_PLAN.md` | 기능·UI/UX 고도화계획서(다중 비교·역방향 매칭·리포트·시뮬레이터) |
+| `ROADMAP.md` | Phase 1~4 통합 추진계획서(마일스톤·완료 기준·리스크) |
 | `scripts/` | 수집·파싱·데이터 생성 재현 스크립트 |
 
 ## 실행
