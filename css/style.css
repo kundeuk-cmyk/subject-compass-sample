@@ -617,3 +617,10 @@ table.matrix tbody tr:hover td{background:#f7f9ff}
   .rem-card,.ri{border-color:#bbb!important}
   .card-plan,.card-path{border:0!important;padding:0!important;margin:0!important}
 }
+
+/* Phase 4 — 3단 드릴다운(시·도 → 시군구 → 유형) */
+.filter-label{margin:10px 0 4px;font-size:11.5px;font-weight:700;color:var(--muted,#6b7280);letter-spacing:.02em}
+.filter-label:first-of-type{margin-top:2px}
+.filter-label .muted{font-weight:500;font-size:11px}
+.drill-empty{display:inline-block;padding:6px 2px;font-size:12px}
+.subj-loading{padding:6px 0}

@@ -117,6 +117,7 @@ def clean_subject(text, typ=''):
     t = re.sub(r'^[★☆※○●◎◇◆*·\-–]+\s*', '', t)         # 표의 강조 기호
     t = re.sub(r'\s*[★☆※*·]+$', '', t)
     t = re.sub(r'\s*[O○◦ㅇ✓✔∨V]+\s*$', '', t)          # 표의 체크 표시
+    t = re.sub(r'\s*(?:지정|선택|택1|필수|선택과목)\s*$', '', t).strip(' .·-–')  # 선택/지정 구분 열
     t = t.strip(' .·-–')
     while True:
         t2 = re.sub(r'\s+\d+(\.\d+)?\s*$', '', t).strip(' .·-–')
@@ -131,11 +132,22 @@ def clean_subject(text, typ=''):
     return t, typ
 
 
+def strip_type_suffix(nm, known):
+    """'공통국어1공통'처럼 뒤에 과목유형이 붙어 온 이름을 공식 과목명으로 되돌린다."""
+    for w in ('공통', '일반', '진로', '융합', '전문', '교양'):
+        if nm.endswith(w) and len(nm) - len(w) >= 2:
+            cand = nm[:-len(w)]
+            if p03.key_of(cand) in known:
+                return cand
+    return nm
+
+
 def rows_to_subjects(rows):
     subs = {}
+    known = official_subjects()
     for r in rows:
         _nm, _typ = clean_subject(r['subject'], r.get('type', ''))
-        r = dict(r, subject=_nm, type=_typ)
+        r = dict(r, subject=strip_type_suffix(_nm, known), type=_typ)
         nm = fix_name(r['subject'])
         if (not nm or len(nm) < 2 or nm.replace(' ', '') in JUNK_NAMES
                 or not p03.looks_like_subject(nm) or re.fullmatch(r'[\d\s.\-]+', nm)):

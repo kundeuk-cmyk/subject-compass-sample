@@ -1,4 +1,6 @@
-"""Phase 3 검증(엔진) — V8(py_mini_racer)에서 실제 js/*.js 를 가짜 DOM 과 함께 실행한다.
+"""Phase 3 이력 검증 — Phase 4에서 data/schools.json 을 data/schools_index.json + data/schools/{sido}.json 으로 나누어 이 스크립트는 과거 기록으로만 남긴다(실행 대상 아님). 최신 검증은 28_verify_phase4.js.py.
+
+Phase 3 검증(엔진) — V8(py_mini_racer)에서 실제 js/*.js 를 가짜 DOM 과 함께 실행한다.
 
 확인 항목
   · data/schools.json 이 수도권 750개교(서울·인천·경기)와 일치하고 지역 키가 meta.districtGroups 와 맞는가

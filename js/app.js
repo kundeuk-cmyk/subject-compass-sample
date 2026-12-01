@@ -4,8 +4,13 @@
 
   var esc = global.Util.esc;
 
-  var AREA_VALUES = ['all', '서울', '경기'];
-  var KIND_VALUES = ['all', '특목', '자사고', '일반고'];
+  /* 지역·유형 값은 데이터(전국 16개 조회 지역)에서 만든다 */
+  function areaValues() {
+    var out = ['all'];
+    (global.Data && global.Data.meta.schools.areaOrder || []).forEach(function (a) { out.push(a); });
+    return out;
+  }
+  var KIND_VALUES = ['all', '특목', '자율고', '일반고'];
   var MAX_TARGETS = 5;
   var MAX_REVERSE_TARGETS = 5;
 
@@ -169,6 +174,14 @@
     App.state.schoolId = id;
     global.UI.renderSchoolList();
     updateResult();
+    /* 시도별 상세(과목 전체·학점·학생 수)는 그때 읽어 다시 그린다 */
+    if (global.Data.ensureSchool) {
+      global.Data.ensureSchool(id).then(function () {
+        if (App.state.schoolId !== id) return;
+        global.UI.renderSchoolList();
+        updateResult();
+      }).catch(function () { /* 상세를 못 받아도 색인 정보로 화면은 유지 */ });
+    }
   };
 
   App.useUploadedSchool = function (school) {
@@ -276,20 +289,27 @@
   function renderReverseFilters() {
     var areaRow = document.getElementById('revAreaRow');
     if (!areaRow) return;
-    areaRow.innerHTML = [['all', '전체'], ['서울', '서울'], ['인천', '인천'], ['경기', '경기']].map(function (p) {
-      return '<button class="pill' + (App.state.reverse.area === p[0] ? ' is-on' : '') + '" data-rev-area="' + p[0] + '" type="button">' + p[1] + '</button>';
+    var areas = [['all', '전체']].concat(global.Data.areas().map(function (a) { return [a.key, a.key + ' ' + a.count]; }));
+    areaRow.innerHTML = areas.map(function (p) {
+      return '<button class="pill' + (App.state.reverse.area === p[0] ? ' is-on' : '') + '" data-rev-area="' + esc(p[0]) + '" type="button">' + esc(p[1]) + '</button>';
     }).join('');
+    areaRow.className = 'filter-row filter-row-scroll';
 
     var dRow = document.getElementById('revDistrictRow');
-    var list = global.Data.districts(App.state.reverse.area);
-    dRow.innerHTML = ['<button class="pill' + (App.state.reverse.district === 'all' ? ' is-on' : '') + '" data-rev-district="all" type="button">모든 지역</button>']
-      .concat(list.map(function (d) {
-        return '<button class="pill' + (App.state.reverse.district === d.key ? ' is-on' : '') + '" data-rev-district="' + esc(d.key) + '" type="button">' +
-          esc(d.key) + ' <span class="muted">' + d.count + '</span></button>';
-      })).join('');
+    if (App.state.reverse.area === 'all') {
+      dRow.innerHTML = '<span class="muted drill-empty">지역을 먼저 선택하면 시군구 목록이 나옵니다</span>';
+    } else {
+      var list = global.Data.districts(App.state.reverse.area);
+      dRow.innerHTML = ['<button class="pill' + (App.state.reverse.district === 'all' ? ' is-on' : '') + '" data-rev-district="all" type="button">' +
+        esc(App.state.reverse.area) + ' 전체</button>']
+        .concat(list.map(function (d) {
+          return '<button class="pill' + (App.state.reverse.district === d.key ? ' is-on' : '') + '" data-rev-district="' + esc(d.key) + '" type="button">' +
+            esc(d.key) + ' <span class="muted">' + d.count + '</span></button>';
+        })).join('');
+    }
 
     var kRow = document.getElementById('revKindRow');
-    kRow.innerHTML = [['all', '모든 유형'], ['특목', '특목고'], ['자사고', '자사고'], ['일반고', '일반고']].map(function (p) {
+    kRow.innerHTML = [['all', '모든 유형'], ['특목', '특목고'], ['자율고', '자율고'], ['일반고', '일반고']].map(function (p) {
       return '<button class="pill' + (App.state.reverse.kind === p[0] ? ' is-on' : '') + '" data-rev-kind="' + p[0] + '" type="button">' + p[1] + '</button>';
     }).join('');
 
@@ -356,7 +376,7 @@
       });
     }
     var a = q.get('a');
-    if (a && AREA_VALUES.indexOf(a) !== -1) out.area = a;
+    if (a && areaValues().indexOf(a) !== -1) out.area = a;
     var pp = q.get('p');
     if (pp) out.plan = global.Sim.parsePlan(pp);
     var vv = q.get('v');
@@ -448,23 +468,30 @@
       global.UI.renderSchoolList();
     });
 
-    document.querySelectorAll('[data-area]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        global.Data.detail.area = b.dataset.area;
+    /* 지역(시·도) — 데이터로 그리므로 위임으로 받는다 */
+    var areaRow = document.getElementById('areaRow');
+    if (areaRow) {
+      areaRow.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-area]');
+        if (!b) return;
+        global.Data.detail.area = b.getAttribute('data-area');
         global.Data.detail.district = 'all';
         syncPills();
         global.UI.renderDistricts();
         global.UI.renderSchoolList();
       });
-    });
+    }
 
-    document.querySelectorAll('[data-kind]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        global.Data.detail.kind = b.dataset.kind;
+    var kindRow = document.getElementById('kindRow');
+    if (kindRow) {
+      kindRow.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-kind]');
+        if (!b) return;
+        global.Data.detail.kind = b.getAttribute('data-kind');
         syncPills();
         global.UI.renderSchoolList();
       });
-    });
+    }
 
     /* 학교 목록 */
     document.getElementById('schoolList').addEventListener('click', function (e) {
@@ -777,6 +804,11 @@
     document.getElementById('footDate').textContent = (global.Data.meta.schools.generatedAt || '2026-12-01') + ' 기준';
   }
 
+  function trimPlan(sc) {
+    var total = (sc.subjects || []).length;
+    App.state.plan = (App.state.plan || []).filter(function (i) { return i >= 0 && i < total; });
+  }
+
   function restore() {
     var errors = applyUrl();
     var hasUrlState = !!(location.search && location.search.length > 1);
@@ -815,10 +847,9 @@
     }
     /* 저장된 계획 인덱스가 이 학교 과목 범위를 벗어나면 버린다 */
     var sc0 = App.currentSchool();
-    if (sc0) {
-      var total0 = (sc0.subjects || []).length;
-      App.state.plan = (App.state.plan || []).filter(function (i) { return i >= 0 && i < total0; });
-    } else {
+    if (sc0 && (sc0._detail || sc0._uploaded)) {
+      trimPlan(sc0);
+    } else if (!sc0) {
       App.state.plan = [];
     }
     setMode(App.state.mode);
@@ -842,16 +873,31 @@
   App.init = function () {
     bind();
     global.Data.load().then(function () {
+      global.UI.renderAreas();
       global.UI.renderDistricts();
       global.UI.renderSchoolList();
       global.UI.renderUniSelect();
       global.UI.renderUnitSelect();
       fillStats();
       if (global.Wizard) global.Wizard.init();
+      /* 매칭 색인(전국 과목)이 준비되면 선택 복원·결과 계산을 한다 */
+      return global.Data.matchReady;
+    }).then(function () {
       restore();
       App.refreshAiButtons();
       if (!global.Store.available) {
         global.Util.toast('이 브라우저에서는 localStorage를 쓸 수 없어 설정이 저장되지 않습니다', 4000);
+      }
+      var sid = App.state.schoolId;
+      if (sid && global.Data.ensureSchool) {
+        global.Data.ensureSchool(sid).then(function () {
+          if (App.state.schoolId !== sid) return;
+          var sc = App.currentSchool();
+          if (sc) trimPlan(sc);
+          global.UI.renderSchoolList();
+          updateResult();
+          if (App.state.view !== 'result') setView(App.state.view);
+        }).catch(function () { /* 상세를 못 받아도 색인 정보로 유지 */ });
       }
     }).catch(function (err) {
       document.getElementById('listCount').innerHTML =

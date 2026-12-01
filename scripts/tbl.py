@@ -345,8 +345,10 @@ def _header_info(rows):
                     cols['type'] = _center(t)
                 if t[4] in ('교과(군)', '교과', '교과영역', '교과군', '교과 영역'):
                     cols['gua'] = _center(t)
-                if t[4] in ('세부', '교과목', '과목명'):
+                if t[4] in ('세부', '교과목', '과목명', '과목', '교과목명'):
                     cols.setdefault('subject_spans', []).append((t[0], t[2]))
+                if t[4] == '선택':
+                    cols['sel'] = _center(t)
                 if t[4] in ('기준', '기준학점', '단위', '운영', '운영학점', '배당학점') or '학점' in t[4]:
                     cols.setdefault('credit_x', []).append(t[0])
                     cols.setdefault('anchors', []).append(_center(t))
@@ -372,6 +374,8 @@ def _header_info(rows):
         right = cols['sem'][0] - half - 4
         if cols.get('credit_x'):
             right = min(right, min(cols['credit_x']) - 8)
+        if cols.get('sel') is not None:
+            right = min(right, cols['sel'] - 12)
         cols['subject'] = (sx0 - 14, right)
         if grade_tokens:
             cols['grades'] = [(_center(t)) for t in sorted(grade_tokens, key=_center)]

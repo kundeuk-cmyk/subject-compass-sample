@@ -77,13 +77,35 @@
   }
 
   /* U2: 학교알리미 원문 원클릭 + 복사 폴백 */
+  /* Phase 4: 데이터 오류 제보 — GitHub Issues 양식으로 미리 채워 보낸다 */
+  var ISSUE_BASE = 'https://github.com/kundeuk-cmyk/subject-compass-sample/issues/new';
+  function reportUrl(school) {
+    var title = '[데이터 오류] ' + (school.name || '') + (school.area ? ' (' + school.area + ' ' + school.district + ')' : '');
+    var body = [
+      '고등학교: ' + (school.name || ''),
+      '지역: ' + (school.area || '') + ' ' + (school.district || ''),
+      '학교 ID: ' + (school.id || ''),
+      '공시 원문: ' + schoolInfoUrl(school),
+      '확인 기준일: ' + (school.cohortYear ? school.cohortYear + '학년도 입학생' : (global.Data.meta.schools.generatedAt || '')),
+      '',
+      '무엇이 다른가요? (과목명·학기·학점·미개설 판정 등)',
+      '',
+      '근거(공시 첨부 파일명·쪽수):',
+      ''
+    ].join('\n');
+    return ISSUE_BASE + '?labels=data-error&title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body);
+  }
+  UI.reportUrl = reportUrl;
+
   function schoolInfoButtons(school, compact) {
     var sm = compact ? ' btn-sm' : '';
     return '<a class="btn btn-line' + sm + '" href="' + esc(schoolInfoUrl(school)) +
       '" target="_blank" rel="noopener noreferrer" title="새 창에서 학교알리미 학교 정보가 열립니다">' +
       '학교알리미 원문 ↗</a>' +
       '<button class="btn btn-ghost' + sm + '" type="button" data-copy="' + esc(copyPayload(school)) +
-      '" title="학교명과 공시 항목명을 복사합니다">학교명 복사</button>';
+      '" title="학교명과 공시 항목명을 복사합니다">학교명 복사</button>' +
+      '<a class="btn btn-ghost' + sm + '" href="' + esc(reportUrl(school)) +
+      '" target="_blank" rel="noopener noreferrer" title="이 학교 데이터의 오류를 GitHub 이슈로 알립니다">오류 제보 ↗</a>';
   }
   UI.schoolInfoButtons = schoolInfoButtons;
 
@@ -96,20 +118,38 @@
   }
 
   /* ---------- 필터 ---------- */
-  UI.renderDistricts = function () {
-    var row = document.getElementById('districtRow');
-    var area = global.Data.detail.area;
-    var list = global.Data.districts(area);
-    var html = ['<button class="pill' + (global.Data.detail.district === 'all' ? ' is-on' : '') + '" data-district="all" type="button">모든 지역</button>'];
-    list.forEach(function (d) {
-      /* 시·도 전체 보기에서는 같은 이름의 구·시가 섞이지 않도록 지역명을 함께 적는다 */
-      var label = (area === 'all' && d.key !== '특목·자사')
-        ? (global.Data.areaOfDistrict(d.key) + ' ' + d.key) : d.key;
-      html.push('<button class="pill' + (global.Data.detail.district === d.key ? ' is-on' : '') +
-        '" data-district="' + esc(d.key) + '" type="button">' + esc(label) + ' <span class="muted">' + d.count + '</span></button>');
+  /* ① 시·도 — 전국 16개 조회 지역(광주·전남은 2026년 행정통합으로 한 지역) */
+  UI.renderAreas = function () {
+    var row = document.getElementById('areaRow');
+    if (!row) return;
+    var cur = global.Data.detail.area;
+    var html = ['<button class="pill' + (cur === 'all' ? ' is-on' : '') + '" data-area="all" type="button">전국 <span class="muted">' +
+      global.Data.schools.length + '</span></button>'];
+    global.Data.areas().forEach(function (a) {
+      html.push('<button class="pill' + (cur === a.key ? ' is-on' : '') + '" data-area="' + esc(a.key) +
+        '" type="button">' + esc(a.key) + ' <span class="muted">' + a.count + '</span></button>');
     });
     row.innerHTML = html.join('');
-    row.className = 'filter-row' + (list.length > 14 ? ' filter-row-scroll' : '');
+  };
+
+  UI.renderDistricts = function () {
+    var row = document.getElementById('districtRow');
+    var hint = document.getElementById('districtHint');
+    var area = global.Data.detail.area;
+    if (area === 'all') {
+      row.innerHTML = '<span class="muted drill-empty">시·도를 먼저 선택하면 시군구 목록이 나옵니다</span>';
+      if (hint) hint.textContent = '(시·도를 먼저 고르세요)';
+      return;
+    }
+    if (hint) hint.textContent = '';
+    var list = global.Data.districts(area);
+    var html = ['<button class="pill' + (global.Data.detail.district === 'all' ? ' is-on' : '') + '" data-district="all" type="button">' +
+      esc(area) + ' 전체</button>'];
+    list.forEach(function (d) {
+      html.push('<button class="pill' + (global.Data.detail.district === d.key ? ' is-on' : '') +
+        '" data-district="' + esc(d.key) + '" type="button">' + esc(d.key) + ' <span class="muted">' + d.count + '</span></button>');
+    });
+    row.innerHTML = html.join('');
   };
 
   var LIST_PAGE = 60;
@@ -316,7 +356,13 @@
 
   function subjectsBlock(school) {
     var list = school.subjects || [];
-    if (!list.length) return '';
+    if (!list.length) {
+      /* 시도별 상세는 학교를 열 때 지연 로드한다 — 아직이면 로딩 안내만 둔다 */
+      if (!school._detail && !school._uploaded) {
+        return '<p class="hint subj-loading">편제 과목 목록을 불러오는 중입니다…</p>';
+      }
+      return '';
+    }
     var guas = {};
     list.forEach(function (x) {
       var g = x.gua || '기타';

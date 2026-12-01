@@ -1,4 +1,6 @@
-"""Phase 3 실제 브라우저 검증 — 로컬 http.server + Playwright(Chromium)
+"""Phase 3 이력 검증 — Phase 4에서 데이터 구조가 분할되어 이 스크립트는 과거 기록으로만 남긴다(실행 대상 아님). 최신 검증은 29_verify_phase4_browser.py.
+
+Phase 3 실제 브라우저 검증 — 로컬 http.server + Playwright(Chromium)
 
 확인 항목
   · 수도권 750개교 로드 · 첫 묶음 60개 + '더 보기' 페이징
