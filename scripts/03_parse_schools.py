@@ -9,8 +9,8 @@
 import json, os, re, sys, zipfile, io
 import pymupdf
 
-BASE = os.path.dirname(os.path.abspath(__file__)) + '/..'
-OUT = os.path.join(BASE, 'build')
+BASE = os.path.dirname(__file__) + '/..'
+OUT = os.path.join(BASE, 'out')
 FILES = os.path.join(OUT, 'files')
 
 ROMAN = {'Ⅰ': '1', 'Ⅱ': '2', 'Ⅲ': '3', 'Ⅳ': '4', 'Ⅴ': '5', 'Ⅵ': '6'}
@@ -187,20 +187,27 @@ def parse_rows(lines, require_type=True):
     return rows
 
 
+def _fnum(t):
+    try:
+        return float(str(t).replace(',', '').strip())
+    except (TypeError, ValueError):
+        return None
+
+
 def cells_to_grade(cells):
     """학기 셀 6개 → (학년, 학기목록, 조건부)"""
     cond = any(re.search(r'택\s*\d', c) for c in cells)
     has_cond_text = [c for c in cells if re.search(r'택\s*\d', c)]
-    val = [c for c in cells if is_number(c) and c not in ('0',)]
+    val = [c for c in cells if _fnum(c) is not None and _fnum(c) > 0]
     if len(cells) < 6:
         return None, None, cond
     grades = []
     for k in range(6):
-        c = cells[k]
-        if is_number(c) and float(c) > 0:
+        v = _fnum(cells[k])
+        if v is not None and v > 0:
             grades.append(k // 2 + 1)
     grades = sorted(set(grades))
-    return (grades or None), [k for k in range(6) if is_number(cells[k]) and float(cells[k]) > 0], cond
+    return (grades or None), [k for k in range(6) if (_fnum(cells[k]) or 0) > 0], cond
 
 
 CREDIT_PAREN = re.compile(r'^(.{2,24}?)\s*[\(（]\s*(\d+(?:\.\d+)?)\s*[\)）]$')

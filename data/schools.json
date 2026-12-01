@@ -4,8 +4,8 @@
   "source": "학교알리미 정보공시 2-가(학교교육과정 편성·운영 및 평가에 관한 사항) · 3-가-1(학교 현황) 2026년 공시",
   "cohortNote": "2028학년도 대입 대상 = 2025학년도 고등학교 입학생(2022 개정 교육과정 적용 2년차)",
   "statusCount": {
-   "partial": 27,
-   "needs_manual": 10,
+   "partial": 28,
+   "needs_manual": 9,
    "verified": 48
   },
   "total": 85
@@ -240,6 +240,16 @@
      "conditional": false
     },
     {
+     "name": "예방교육",
+     "gua": "기타",
+     "grades": [
+      1,
+      2,
+      3
+     ],
+     "conditional": false
+    },
+    {
      "name": "응급처치교육",
      "gua": "기타",
      "grades": [],
@@ -406,7 +416,20 @@
    "parseFormat": "hwpx",
    "sourceFile": "2026학년도 서울삼육고 교육과정 운영계획-수정.hwpx",
    "reason": "입학생 연도 구분 표제 미확인 — 문서 전체에서 과목명만 추출",
-   "subjects": []
+   "subjects": [
+    {
+     "name": "정량",
+     "gua": "기타",
+     "grades": [],
+     "conditional": false
+    },
+    {
+     "name": "정성",
+     "gua": "기타",
+     "grades": [],
+     "conditional": false
+    }
+   ]
   },
   {
    "id": "8552d980-7cda-45c5-90b7-610688eca0c8",
@@ -559,6 +582,12 @@
      "conditional": false
     },
     {
+     "name": "대체공휴일",
+     "gua": "기타",
+     "grades": [],
+     "conditional": false
+    },
+    {
      "name": "독도교육",
      "gua": "기타",
      "grades": [],
@@ -697,6 +726,12 @@
      "conditional": false
     },
     {
+     "name": "재량휴업일",
+     "gua": "기타",
+     "grades": [],
+     "conditional": false
+    },
+    {
      "name": "제헌절",
      "gua": "기타",
      "grades": [],
@@ -823,12 +858,131 @@
     "2학년": 8,
     "3학년": 8
    },
-   "dataStatus": "needs_manual",
+   "dataStatus": "partial",
    "cohortYear": null,
-   "parseFormat": null,
-   "sourceFile": null,
-   "reason": "2-가 공시 첨부파일 없음 또는 내려받기 실패 / 2026학년도 학교교육과정 편성·운영·평가 계획.pdf: ValueError could not convert string to float: '4 16'",
-   "subjects": []
+   "parseFormat": "pdf",
+   "sourceFile": "2026학년도 학교교육과정 편성·운영·평가 계획.pdf",
+   "reason": "입학생 연도 구분 표제 미확인 — 문서 전체에서 과목명만 추출",
+   "subjects": [
+    {
+     "name": "개학식",
+     "gua": "기타",
+     "grades": [],
+     "conditional": false
+    },
+    {
+     "name": "대체공휴일",
+     "gua": "기타",
+     "grades": [],
+     "conditional": false
+    },
+    {
+     "name": "동아리",
+     "gua": "기타",
+     "grades": [],
+     "conditional": false
+    },
+    {
+     "name": "방학식",
+     "gua": "기타",
+     "grades": [
+      1,
+      2,
+      3
+     ],
+     "conditional": false
+    },
+    {
+     "name": "성탄절",
+     "gua": "기타",
+     "grades": [],
+     "conditional": false
+    },
+    {
+     "name": "소 계",
+     "gua": "기타",
+     "grades": [],
+     "conditional": false
+    },
+    {
+     "name": "예방 교육",
+     "gua": "기타",
+     "grades": [],
+     "conditional": false
+    },
+    {
+     "name": "재량휴업일",
+     "gua": "기타",
+     "grades": [],
+     "conditional": false
+    },
+    {
+     "name": "정량",
+     "gua": "기타",
+     "grades": [],
+     "conditional": false
+    },
+    {
+     "name": "정성",
+     "gua": "기타",
+     "grades": [],
+     "conditional": false
+    },
+    {
+     "name": "제헌절",
+     "gua": "기타",
+     "grades": [],
+     "conditional": false
+    },
+    {
+     "name": "추석",
+     "gua": "기타",
+     "grades": [],
+     "conditional": false
+    },
+    {
+     "name": "축제",
+     "gua": "기타",
+     "grades": [],
+     "conditional": false
+    },
+    {
+     "name": "프로그래밍",
+     "gua": "기타",
+     "grades": [],
+     "conditional": true
+    },
+    {
+     "name": "학교폭력예방교육",
+     "gua": "기타",
+     "grades": [],
+     "conditional": false
+    },
+    {
+     "name": "학부모총회",
+     "gua": "기타",
+     "grades": [],
+     "conditional": false
+    },
+    {
+     "name": "한글날",
+     "gua": "기타",
+     "grades": [],
+     "conditional": false
+    },
+    {
+     "name": "합 계",
+     "gua": "기타",
+     "grades": [],
+     "conditional": false
+    },
+    {
+     "name": "환경지속가능한발전교육",
+     "gua": "과학",
+     "grades": [],
+     "conditional": false
+    }
+   ]
   },
   {
    "id": "5e03b1cd-db0f-4849-bd29-ef8fb1ed87c0",
@@ -869,6 +1023,12 @@
     },
     {
      "name": "사 회",
+     "gua": "기타",
+     "grades": [],
+     "conditional": false
+    },
+    {
+     "name": "소 계",
      "gua": "기타",
      "grades": [],
      "conditional": false
@@ -1863,6 +2023,12 @@
      "conditional": false
     },
     {
+     "name": "합 계",
+     "gua": "기타",
+     "grades": [],
+     "conditional": false
+    },
+    {
      "name": "현대사회와 윤리",
      "gua": "사회",
      "grades": [
@@ -2755,6 +2921,12 @@
      "conditional": true
     },
     {
+     "name": "방학식",
+     "gua": "기타",
+     "grades": [],
+     "conditional": false
+    },
+    {
      "name": "봉사",
      "gua": "기타",
      "grades": [],
@@ -2885,6 +3057,12 @@
     {
      "name": "체육2",
      "gua": "체육·예술",
+     "grades": [],
+     "conditional": false
+    },
+    {
+     "name": "축제",
+     "gua": "기타",
      "grades": [],
      "conditional": false
     },
@@ -6984,7 +7162,14 @@
    "parseFormat": "pdf",
    "sourceFile": "2026년도 학사운영계획.pdf",
    "reason": "입학생 연도 구분 표제 미확인 — 문서 전체에서 과목명만 추출",
-   "subjects": []
+   "subjects": [
+    {
+     "name": "학부모총회",
+     "gua": "기타",
+     "grades": [],
+     "conditional": false
+    }
+   ]
   },
   {
    "id": "d2861d20-150a-4d1a-b4a0-3ec823421ffc",
