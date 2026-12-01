@@ -58,7 +58,9 @@
     var curName = (global.App && global.App.state) ? global.App.state.uniName : UI.state.uniName;
     sel.innerHTML = '<option value="">대학을 선택하세요</option>' + list.map(function (u) {
       var n = (u.units || []).length;
-      var tail = n ? ' (' + n + ')' : (u.status === 'unspecified' ? ' · 권장과목 미지정' : ' · 표 미수록');
+      var tail = n ? ' (' + n + ')'
+        : (u.status === 'unspecified' ? ' · 권장과목 미지정'
+        : (u.status === 'not_parsed' ? ' · 표 미수록' : ' · 권장과목 없음'));
       return '<option value="' + esc(u.name) + '"' + (u.name === curName ? ' selected' : '') + '>' +
         esc(u.name) + (u.city ? ' · ' + esc(u.city) : '') + tail + '</option>';
     }).join('');
