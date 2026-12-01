@@ -17,15 +17,18 @@
       unitKey: null,
       targets: [],
       result: null,
+      plan: [],
+      view: 'result',
+      matrix: { filter: 'all', sort: 'default' },
       reverse: { area: 'all', district: 'all', kind: 'all', manual: false, limit: 50, schools: [] }
     },
     uploaded: []
   };
 
   function setStep(n) {
-    document.querySelectorAll('.step').forEach(function (el) {
-      el.classList.toggle('is-done', Number(el.dataset.step) <= n);
-    });
+    if (!global.Wizard) return;
+    if (global.Wizard.isMobile() && n > global.Wizard.step) global.Wizard.setStep(n, { push: true });
+    global.Wizard.markProgress(n);
   }
 
   /* ---------- 상태 → 화면 ---------- */
@@ -37,8 +40,52 @@
     global.UI.state.unitKey = App.state.unitKey;
     global.UI.state.result = App.state.result;
     global.UI.state.reverse = App.state.reverse;
+    global.UI.state.plan = App.state.plan;
+    global.UI.state.matrix = App.state.matrix;
+    global.UI.state.view = App.state.view;
     document.body.setAttribute('data-mode', App.state.mode);
   }
+
+  /* ---------- 결과 영역 보기 전환(매칭 결과 / 수강 설계 / 보완 경로) ---------- */
+  function planTargetRefs() {
+    var refs = (App.state.targets || []).slice();
+    if (!refs.length && App.state.uniName && App.state.unitKey !== null && App.state.unitKey !== '') {
+      refs = [{ uniName: App.state.uniName, unitKey: String(App.state.unitKey) }];
+    }
+    return refs.map(function (t) {
+      var uni = global.Data.findUniversity(t.uniName);
+      var unit = uni && uni.units ? uni.units[Number(t.unitKey)] : null;
+      return uni && unit ? { uni: uni, unit: unit } : null;
+    }).filter(Boolean);
+  }
+
+  function setView(view) {
+    App.state.view = (view === 'plan' || view === 'path') ? view : 'result';
+    global.UI.state.view = App.state.view;
+    document.body.setAttribute('data-view', App.state.view);
+    var tabs = document.getElementById('viewTabs');
+    var hasSchool = !!App.currentSchool();
+    if (tabs) tabs.hidden = !hasSchool || App.state.mode === 'reverse';
+    document.querySelectorAll('#viewTabs [data-view]').forEach(function (b) {
+      var on = b.getAttribute('data-view') === App.state.view;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    var cardResult = document.getElementById('resultCard');
+    var cardPlan = document.getElementById('planCard');
+    var cardPath = document.getElementById('pathCard');
+    if (cardResult) cardResult.hidden = App.state.view !== 'result';
+    if (cardPlan) cardPlan.hidden = App.state.view !== 'plan';
+    if (cardPath) cardPath.hidden = App.state.view !== 'path';
+
+    App.state.planTargets = planTargetRefs();
+    global.UI.state.planTargets = App.state.planTargets;
+    if (App.state.view === 'plan') global.UI.renderPlan();
+    else if (App.state.view === 'path') global.UI.renderPath();
+    if (global.Wizard) global.Wizard.update();
+    store(); writeUrl();
+  }
+  App.setView = setView;
 
   function updateResult() {
     var school = App.currentSchool();
@@ -51,7 +98,7 @@
       global.UI.renderCompareList();
       global.UI.renderNoUnits(uni);
       setStep(school ? 2 : 1);
-      store(); writeUrl();
+      store(); writeUrl(); refreshPanels();
       return;
     }
 
@@ -61,7 +108,7 @@
       global.UI.renderCompareList();
       global.UI.renderReverse();
       setStep(App.state.targets.length ? 3 : 2);
-      store(); writeUrl();
+      store(); writeUrl(); refreshPanels();
       return;
     }
 
@@ -74,7 +121,18 @@
     global.UI.renderCompareList();
     global.UI.renderResult();
     setStep(school ? ((App.state.result || App.state.targets.length > 1) ? 3 : 2) : 1);
-    store(); writeUrl();
+    store(); writeUrl(); refreshPanels();
+  }
+
+  /* 결과를 다시 그린 뒤 수강 설계·보완 경로·모바일 요약 바를 함께 맞춘다 */
+  function refreshPanels() {
+    App.state.planTargets = planTargetRefs();
+    global.UI.state.planTargets = App.state.planTargets;
+    var tabs = document.getElementById('viewTabs');
+    if (tabs) tabs.hidden = !App.currentSchool() || App.state.mode === 'reverse';
+    if (App.state.view === 'plan') global.UI.renderPlan();
+    if (App.state.view === 'path') global.UI.renderPath();
+    if (global.Wizard) global.Wizard.update();
   }
 
   function store() {
@@ -82,6 +140,9 @@
       mode: App.state.mode,
       schoolId: App.state.schoolId,
       targets: App.state.targets,
+      plan: App.state.plan,
+      view: App.state.view,
+      matrix: App.state.matrix,
       reverse: {
         area: App.state.reverse.area,
         district: App.state.reverse.district,
@@ -101,6 +162,10 @@
   };
 
   App.selectSchool = function (id) {
+    if (App.state.schoolId !== id) {
+      App.state.plan = [];   /* 계획은 학교별 과목 인덱스라 학교를 바꾸면 비운다 */
+      if (App.state.view === 'plan') App.state.view = 'result';
+    }
     App.state.schoolId = id;
     global.UI.renderSchoolList();
     updateResult();
@@ -143,6 +208,7 @@
   /* ---------- 모드 ---------- */
   function setMode(mode) {
     App.state.mode = mode === 'reverse' ? 'reverse' : 'school';
+    if (App.state.mode === 'reverse') App.state.view = 'result';  /* 역방향에는 계획·경로 탭이 없다 */
     document.querySelectorAll('[data-mode-tab]').forEach(function (b) {
       var on = b.getAttribute('data-mode-tab') === App.state.mode;
       b.classList.toggle('is-on', on);
@@ -152,6 +218,7 @@
     document.getElementById('stepbar').hidden = App.state.mode === 'reverse';
     App.state.reverse.limit = 50;
     updateResult();
+    setView(App.state.view);
   }
 
   /* ---------- 비교 목록(E1) ---------- */
@@ -243,6 +310,10 @@
     if (App.state.targets.length) {
       p.push('u=' + App.state.targets.map(targetToParam).filter(Boolean).join(','));
     }
+    if (App.state.plan && App.state.plan.length) {
+      p.push('p=' + global.Sim.serializePlan(App.state.plan));
+    }
+    if (App.state.view && App.state.view !== 'result') p.push('v=' + App.state.view);
     if (App.state.mode === 'reverse') {
       var r = App.state.reverse;
       if (r.area !== 'all') p.push('a=' + encodeURIComponent(r.area));
@@ -255,7 +326,8 @@
 
   function writeUrl() {
     if (!global.history || !global.history.replaceState) return;
-    try { history.replaceState(null, '', buildUrl()); } catch (e) { /* 무시 */ }
+    var st = { wstep: global.Wizard ? global.Wizard.step : 1 };
+    try { history.replaceState(st, '', buildUrl()); } catch (e) { /* 무시 */ }
   }
 
   function readUrl() {
@@ -285,6 +357,10 @@
     }
     var a = q.get('a');
     if (a && AREA_VALUES.indexOf(a) !== -1) out.area = a;
+    var pp = q.get('p');
+    if (pp) out.plan = global.Sim.parsePlan(pp);
+    var vv = q.get('v');
+    if (vv === 'plan' || vv === 'path') out.view = vv;
     var d = q.get('d');
     if (d) out.district = d;
     var k = q.get('k');
@@ -298,6 +374,8 @@
     if (u.mode) App.state.mode = u.mode;
     if (u.schoolId) App.state.schoolId = u.schoolId;
     if (u.targets && u.targets.length) App.state.targets = u.targets.slice(0, MAX_TARGETS);
+    if (u.plan) App.state.plan = u.plan;
+    if (u.view) App.state.view = u.view;
     if (u.area) App.state.reverse.area = u.area;
     if (u.district) App.state.reverse.district = u.district;
     if (u.kind) App.state.reverse.kind = u.kind;
@@ -398,6 +476,39 @@
     /* 모드 탭 */
     document.querySelectorAll('[data-mode-tab]').forEach(function (b) {
       b.addEventListener('click', function () { setMode(b.getAttribute('data-mode-tab')); });
+    });
+
+    /* U4: 결과 보기 전환 */
+    var vt = document.getElementById('viewTabs');
+    if (vt) {
+      vt.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-view]');
+        if (!b) return;
+        setView(b.getAttribute('data-view'));
+      });
+    }
+
+    /* S1: 수강 계획 체크 */
+    document.addEventListener('change', function (e) {
+      var t = e.target;
+      if (!t) return;
+      if (t.id === 'mxSort') {
+        App.state.matrix.sort = t.value;
+        global.UI.renderResult();
+        return;
+      }
+      if (!t.getAttribute) return;
+      var idx = t.getAttribute('data-plan-idx');
+      if (idx === null) return;
+      var i = Number(idx);
+      var pos = App.state.plan.indexOf(i);
+      if (t.checked && pos === -1) App.state.plan.push(i);
+      if (!t.checked && pos !== -1) App.state.plan.splice(pos, 1);
+      var lab = t.closest && t.closest('.pl-subj');
+      if (lab) lab.classList.toggle('is-on', !!t.checked);
+      global.UI.state.plan = App.state.plan;
+      global.UI.updatePlan();
+      store(); writeUrl();
     });
 
     /* 대학·모집단위 */
@@ -517,11 +628,62 @@
         return;
       }
 
+      /* U5: 비교 표 필터 */
+      var mf = t.closest && t.closest('[data-mx-filter]');
+      if (mf) {
+        App.state.matrix.filter = mf.getAttribute('data-mx-filter');
+        global.UI.renderResult();
+        return;
+      }
+
+      /* S2: 보완 경로 탭으로 이동 */
+      var vg = t.closest && t.closest('[data-view-go]');
+      if (vg) {
+        setView(vg.getAttribute('data-view-go'));
+        return;
+      }
+
+      /* U4: 스텝 이동 */
+      var wg = t.closest && t.closest('[data-wstep-go]');
+      if (wg) {
+        var n = Number(wg.getAttribute('data-wstep-go')) || 1;
+        if (n > 1 && !App.currentSchool()) {
+          global.Util.toast('학교를 먼저 선택하세요');
+          n = 1;
+        }
+        if (global.Wizard) {
+          global.Wizard.setStep(n, { push: true });
+          if (global.Wizard.isMobile()) setView('result');
+        }
+        return;
+      }
+
+      /* S1: 자동 배치·전체 해제 */
+      var af = t.closest && t.closest('[data-plan-autofill]');
+      if (af) {
+        var school = App.currentSchool();
+        if (!school) return;
+        var filled = global.Sim.autoFill(school, App.state.plan, App.state.planTargets || []);
+        App.state.plan = filled.ids;
+        global.UI.state.plan = App.state.plan;
+        global.UI.renderPlan();
+        store(); writeUrl();
+        global.Util.toast(filled.added.length
+          ? filled.added.length + '과목을 계획에 담았습니다'
+          : '추가할 수 있는 요구 과목이 없습니다');
+        return;
+      }
+      var pcl = t.closest && t.closest('[data-plan-clear]');
+      if (pcl) {
+        App.state.plan = [];
+        global.UI.state.plan = App.state.plan;
+        global.UI.renderPlan();
+        store(); writeUrl();
+        return;
+      }
+
       if (t && t.id === 'btnAi') {
-        document.getElementById('aiBackdrop').hidden = false;
-        document.getElementById('aiModal').hidden = false;
-        document.getElementById('aiOutput').textContent = '브리핑 생성을 누르세요.';
-        App.refreshAiButtons();
+        global.AI.openBriefing();
       }
       if (t && t.id === 'btnCopySummary') global.UI.copySummary();
     });
@@ -591,7 +753,7 @@
     /* 인쇄(E3): 접힌 비교 표를 펼쳐서 출력 */
     window.addEventListener('beforeprint', function () {
       closeTerm();
-      document.querySelectorAll('details.fold').forEach(function (d) { d.open = true; });
+      document.querySelectorAll('details.fold, details.pl-term').forEach(function (d) { d.open = true; });
     });
   }
 
@@ -628,6 +790,10 @@
         }
       }
       if (sel.schoolId && global.Data.bySchoolId[sel.schoolId]) App.state.schoolId = sel.schoolId;
+      if (Array.isArray(sel.plan)) App.state.plan = sel.plan;
+      if (sel.view === 'plan' || sel.view === 'path') App.state.view = sel.view;
+      if (sel.matrix && sel.matrix.filter) App.state.matrix.filter = sel.matrix.filter;
+      if (sel.matrix && sel.matrix.sort) App.state.matrix.sort = sel.matrix.sort;
       if (sel.reverse) {
         if (sel.reverse.area) App.state.reverse.area = sel.reverse.area;
         if (sel.reverse.district) App.state.reverse.district = sel.reverse.district;
@@ -640,12 +806,21 @@
       App.state.uniName = App.state.targets[0].uniName;
       App.state.unitKey = App.state.targets[0].unitKey;
     }
+    /* 저장된 계획 인덱스가 이 학교 과목 범위를 벗어나면 버린다 */
+    var sc0 = App.currentSchool();
+    if (sc0) {
+      var total0 = (sc0.subjects || []).length;
+      App.state.plan = (App.state.plan || []).filter(function (i) { return i >= 0 && i < total0; });
+    } else {
+      App.state.plan = [];
+    }
     setMode(App.state.mode);
     renderReverseFilters();
     global.UI.renderUniSelect();
     global.UI.renderUnitSelect();
     global.UI.renderSchoolList();
     updateResult();
+    setView(App.state.view);
 
     if (errors.length) {
       global.Util.toast('일부 조건을 불러오지 못했습니다 — 불러올 수 있는 조건만 적용했습니다', 4200);
@@ -665,7 +840,9 @@
       global.UI.renderUniSelect();
       global.UI.renderUnitSelect();
       fillStats();
+      if (global.Wizard) global.Wizard.init();
       restore();
+      App.refreshAiButtons();
       if (!global.Store.available) {
         global.Util.toast('이 브라우저에서는 localStorage를 쓸 수 없어 설정이 저장되지 않습니다', 4000);
       }

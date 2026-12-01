@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>과목나침반 — 고교 선택과목 · 2028 대입 권장과목 매칭</title>
 <meta name="description" content="서울·경기 특목고·자사고와 강남·서초·송파·구리 일반고의 2028 대입 대상 교육과정 편제와 대학별 핵심·권장과목을 매칭해 개설 여부를 확인합니다.">
-<link rel="stylesheet" href="css/style.css?v=20261201d">
+<link rel="stylesheet" href="css/style.css?v=20261201e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23314ee0'/%3E%3Cpath d='M16 6l3.2 6.9 7.3.8-5.4 4.9 1.5 7.3L16 22.2 9.4 25.9l1.5-7.3L5.5 13.7l7.3-.8z' fill='%23fff'/%3E%3C/svg%3E">
 </head>
 <body data-mode="school">
@@ -30,7 +30,7 @@
     <div class="hero-copy">
       <p class="eyebrow">2022 개정 교육과정 · 2028학년도 대입</p>
       <h1>이 학교에서 <span class="hl">이 과목</span>을 들을 수 있을까?</h1>
-      <p class="lede">학교알리미 공시의 <b>2028 대입 대상(2025학년도 입학생)</b> 교육과정 편제와 대교협 <b>대학별 핵심·권장과목</b>을 대조해, 과목별 <b>개설 · 택1 조건부 · 미개설</b>을 보여 줍니다. 미개설 과목은 공동교육과정·온라인학교 보완 경로를 함께 안내합니다.<br><b>희망 모집단위는 최대 5개까지 담아 비교</b>할 수 있고, 반대로 <b>대학·학과에서 학교를 찾을</b> 수도 있습니다.</p>
+      <p class="lede">학교알리미 공시의 <b>2028 대입 대상(2025학년도 입학생)</b> 교육과정 편제와 대교협 <b>대학별 핵심·권장과목</b>을 대조해, 과목별 <b>개설 · 택1 조건부 · 미개설</b>을 보여 줍니다. 미개설 과목은 <b>공동교육과정·온라인학교의 실제 신청 경로</b>를 함께 안내합니다.<br><b>희망 모집단위는 최대 5개까지 담아 비교</b>할 수 있고, <b>학기별 수강 계획</b>을 세워 요구 과목을 얼마나 확보하는지 시뮬레이션할 수도 있습니다.</p>
       <div class="hero-stats" id="heroStats">
         <div class="stat"><span class="stat-n" id="statSchools">–</span><span class="stat-l">학교</span></div>
         <div class="stat"><span class="stat-n" id="statParsed">–</span><span class="stat-l">편제 파싱 완료</span></div>
@@ -59,10 +59,10 @@
       <span class="mode-hint hint">같은 선택을 두 방향으로 봅니다. 2곳 이상 담으면 비교 화면이 열립니다.</span>
     </div>
 
-    <div class="stepbar" id="stepbar">
-      <div class="step" data-step="1"><b>1</b> 학교 선택</div>
-      <div class="step" data-step="2"><b>2</b> 대학·모집단위 선택</div>
-      <div class="step" data-step="3"><b>3</b> 결과 확인</div>
+    <div class="stepbar" id="stepbar" role="tablist" aria-label="진행 단계">
+      <button class="step" type="button" data-step="1" role="tab" aria-selected="false"><b>1</b> 학교 선택</button>
+      <button class="step" type="button" data-step="2" role="tab" aria-selected="false"><b>2</b> 대학·모집단위 선택</button>
+      <button class="step" type="button" data-step="3" role="tab" aria-selected="false"><b>3</b> 결과·수강 설계</button>
     </div>
 
     <div class="reverse-bar" id="reverseBar" hidden>
@@ -143,8 +143,13 @@
         </div>
       </div>
 
-      <!-- ③ 결과 -->
+      <!-- ③ 결과 · 수강 설계 · 보완 경로 -->
       <div class="col col-result">
+        <div class="view-tabs" id="viewTabs" role="tablist" aria-label="결과 보기 방식" hidden>
+          <button class="view-tab is-on" type="button" data-view="result" role="tab" aria-selected="true">매칭 결과</button>
+          <button class="view-tab" type="button" data-view="plan" role="tab" aria-selected="false">수강 설계</button>
+          <button class="view-tab" type="button" data-view="path" role="tab" aria-selected="false">보완 경로</button>
+        </div>
         <div class="card card-result" id="resultCard">
           <div class="empty" id="resultEmpty">
             <div class="empty-icon">◇</div>
@@ -152,6 +157,8 @@
           </div>
           <div id="resultBody" hidden></div>
         </div>
+        <div class="card card-plan" id="planCard" hidden></div>
+        <div class="card card-path" id="pathCard" hidden></div>
       </div>
     </div>
   </section>
@@ -281,7 +288,15 @@
       <p><b>PDF를 여기로 끌어다 놓기</b><br><small>또는 클릭해서 파일 선택 (최대 30MB)</small></p>
       <input type="file" id="fileInput" accept="application/pdf,.pdf" hidden>
     </div>
-    <div id="pdfProgress" class="progress" hidden><div class="progress-bar" id="pdfProgressBar"></div></div>
+    <div class="pdf-flow" id="pdfFlow" hidden>
+      <ol class="pdf-steps" id="pdfSteps" aria-label="처리 단계"></ol>
+      <div class="progress"><div class="progress-bar" id="pdfProgressBar"></div></div>
+      <div class="pdf-meta-row">
+        <span class="pdf-meta" id="pdfMeta" role="status" aria-live="polite"></span>
+        <button class="btn btn-ghost btn-sm" id="btnPdfCancel" type="button" hidden>취소</button>
+      </div>
+    </div>
+    <p class="hint pdf-privacy">🔒 이 파일은 브라우저 메모리에서만 읽고 어디에도 저장·전송하지 않습니다.</p>
     <div id="pdfResult" class="pdf-result"></div>
   </div>
 </div>
@@ -294,8 +309,10 @@
     <button class="icon-btn" id="btnAiClose" type="button" aria-label="닫기">✕</button>
   </div>
   <div class="modal-body">
-    <p class="set-desc">매칭 결과를 바탕으로 학생·학부모 상담용 요약을 만듭니다. 입력한 LLM 키로 브라우저에서 직접 요청합니다.</p>
+    <p class="set-desc">매칭 결과를 바탕으로 학생·학부모 상담용 요약을 만듭니다. FACT·RULES·TASK 구조의 프롬프트로 요청하고, 응답의 미등장 과목·수치·판정 어휘를 검증합니다.</p>
+    <div id="aiCheck" class="ai-check-wrap" role="status" aria-live="polite"></div>
     <div id="aiOutput" class="ai-output">결과가 여기에 표시됩니다.</div>
+    <p class="ai-meta" id="aiMeta"></p>
     <div class="btn-row">
       <button class="btn btn-primary btn-sm" id="btnAiRun" type="button">브리핑 생성</button>
       <button class="btn btn-line btn-sm" id="btnAiCopy" type="button">복사</button>
@@ -303,16 +320,30 @@
   </div>
 </div>
 
+<!-- U4: 모바일 하단 고정 요약 바 -->
+<div class="mbar" id="mobileBar" hidden>
+  <div class="mbar-in">
+    <div class="mbar-info">
+      <span class="mbar-school" id="mbarSchool">학교를 선택하세요</span>
+      <span class="mbar-sum" id="mbarSum">희망 0/5 · 핵심 충족 –</span>
+    </div>
+    <button class="btn btn-primary" id="mbarBtn" type="button" data-mbar-step="1">학교를 먼저 선택</button>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="term-pop" id="termPop" role="tooltip" hidden></div>
 
-<script src="js/store.js?v=20261201d"></script>
-<script src="js/data.js?v=20261201d"></script>
-<script src="js/match.js?v=20261201d"></script>
-<script src="js/compare.js?v=20261201d"></script>
-<script src="js/ui.js?v=20261201d"></script>
-<script src="js/pdf-upload.js?v=20261201d"></script>
-<script src="js/ai.js?v=20261201d"></script>
-<script src="js/app.js?v=20261201d"></script>
+<script src="js/store.js?v=20261201e"></script>
+<script src="js/data.js?v=20261201e"></script>
+<script src="js/match.js?v=20261201e"></script>
+<script src="js/compare.js?v=20261201e"></script>
+<script src="js/remediation.js?v=20261201e"></script>
+<script src="js/simulate.js?v=20261201e"></script>
+<script src="js/ui.js?v=20261201e"></script>
+<script src="js/pdf-upload.js?v=20261201e"></script>
+<script src="js/wizard.js?v=20261201e"></script>
+<script src="js/ai.js?v=20261201e"></script>
+<script src="js/app.js?v=20261201e"></script>
 </body>
 </html>

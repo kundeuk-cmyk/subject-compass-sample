@@ -28,7 +28,12 @@
     '모수': '석차등급 산출의 기준이 되는 이수 학생 수입니다. 이 서비스는 공시된 학년별 학생 수만 보여 줍니다.',
     '공통 핵심': '선택한 모든 모집단위가 핵심으로 제시한 과목의 교집합입니다. 어디든 지원하려면 먼저 확보할 과목입니다.',
     '공통 미개설': '모든 모집단위가 요구하는데 이 학교 편제표에 없는 과목입니다. 공동교육과정·온라인학교 등 보완 경로를 먼저 확인할 대상입니다.',
-    '개설 충족': '편제표에 개설(또는 택1 조건부 개설)된 과목 수입니다. 입시 결과·합격 가능성과는 무관합니다.'
+    '개설 충족': '편제표에 개설(또는 택1 조건부 개설)된 과목 수입니다. 입시 결과·합격 가능성과는 무관합니다.',
+    '택1 그룹': '같은 학기·같은 교과에서 1과목(또는 정해진 수)만 고르는 묶음입니다. 편제표에는 택1 표시만 있고 그룹 ID·필수 선택 수가 없어, 이 화면은 같은 학기·교과의 택1 표시 과목을 후보로 묶어 경고만 합니다.',
+    '선수 과목': '심화 과목을 듣기 전에 먼저 이수하는 것이 권장되는 과목입니다(예: 미적분Ⅰ → 미적분Ⅱ). 필수 조건이 아니라 순서 권장입니다.',
+    '추정 학점': '편제표에 과목별 학점이 없어 과목당 4학점을 가정해 곱한 값입니다. 학기 기준 8과목은 192학점 ÷ 6학기 ÷ 4학점에서 온 참고 기준입니다.',
+    '공동교육과정': '소속 학교에 없는 과목을 여러 학교가 함께 개설해 학점으로 인정하는 교육과정입니다. 거점형·연합형, 온라인·오프라인으로 나뉩니다.',
+    '온라인학교': '실시간 쌍방향 원격수업으로 선택 과목을 여는 학교입니다. 교실온닷·서울온라인학교·경기이음온학교 등이 있습니다.'
   };
 
   var UI = {
@@ -36,7 +41,11 @@
       schoolId: null,
       mode: 'school',
       targets: [],
-      result: null
+      result: null,
+      plan: [],
+      planTargets: [],
+      matrix: { filter: 'all', sort: 'default' },
+      view: 'result'
     }
   };
   UI.TERMS = TERMS;
@@ -342,6 +351,12 @@
   /* ---------- 결과: 미개설 보완 안내 ---------- */
   function supplementBlock(labels, school) {
     if (!labels.length) return '';
+    if (global.Remediation && global.Remediation.data) {
+      return '<h3 class="card-h">부족 과목과 보완 경로 <span class="muted small">(기관·신청 시기)</span></h3>' +
+        global.Remediation.briefHtml(labels, school) +
+        '<details class="fold rem-fold"><summary>기관별 신청 시기·경로 펼쳐 보기</summary>' +
+        global.Remediation.cardsHtml(labels.slice(0, 4), school, { max: 4, perSubject: 2 }) + '</details>';
+    }
     var items = labels.slice(0, 6).map(function (lb) {
       var s = global.Match.supplementFor(lb, school);
       return '<li><b>' + esc(s.title) + '</b><ul class="supp-lines">' +
@@ -486,6 +501,52 @@
       '<span aria-hidden="true">' + mark + '</span><span class="sr">' + kind + ' · ' + label + '</span></span></td>';
   }
 
+  /* ---------- U5: 매트릭스 필터·정렬 ---------- */
+  function sortRows(list) {
+    var s = (UI.state.matrix || {}).sort || 'default';
+    if (s === 'name') {
+      return list.slice().sort(function (a, b) { return a.label.localeCompare(b.label, 'ko'); });
+    }
+    if (s === 'unmet') {
+      return list.slice().sort(function (a, b) {
+        return (b.unmet - a.unmet) || (b.needCount - a.needCount) || a.label.localeCompare(b.label, 'ko');
+      });
+    }
+    if (s === 'need') {
+      return list.slice().sort(function (a, b) {
+        return (b.needCount - a.needCount) || (b.unmet - a.unmet) || a.label.localeCompare(b.label, 'ko');
+      });
+    }
+    return list.slice();
+  }
+
+  function matrixRows(rows) {
+    var f = (UI.state.matrix || {}).filter || 'all';
+    var list = rows || [];
+    if (f === 'missing') list = list.filter(function (r) { return r.unmet > 0; });
+    else if (f === 'core') list = list.filter(function (r) { return r.allCore; });
+    return sortRows(list);
+  }
+  UI.matrixRows = matrixRows;
+
+  function matrixControls(total, shown) {
+    var st = UI.state.matrix || { filter: 'all', sort: 'default' };
+    var fbtn = [['all', '전체'], ['missing', '미개설만 보기'], ['core', '공통 핵심만 보기']].map(function (p) {
+      return '<button class="pill' + (st.filter === p[0] ? ' is-on' : '') + '" type="button" data-mx-filter="' + p[0] +
+        '" aria-pressed="' + (st.filter === p[0]) + '">' + p[1] + '</button>';
+    }).join('');
+    var sortOpt = [['default', '기본 (공통 미개설 → 공통 핵심 → 공통 권장)'], ['name', '과목명 가나다순'],
+      ['unmet', '미개설 많은 순'], ['need', '요구 지원처 많은 순']].map(function (p) {
+      return '<option value="' + p[0] + '"' + (st.sort === p[0] ? ' selected' : '') + '>' + esc(p[1]) + '</option>';
+    }).join('');
+    return '<div class="mx-controls print-hide">' +
+      '<span class="mx-c-l">보기</span><div class="filter-row mx-filters" role="group" aria-label="비교 표 필터">' + fbtn + '</div>' +
+      '<label class="mx-sort"><span>정렬</span><select id="mxSort" aria-label="비교 표 정렬">' + sortOpt + '</select></label>' +
+      (shown !== total ? '<span class="hint">전체 ' + total + '과목 중 ' + shown + '과목 표시</span>' : '<span class="hint">' + total + '과목</span>') +
+      '</div>';
+  }
+  UI.matrixControls = matrixControls;
+
   function matrixTable(school, rows, targets) {
     var head = '<tr><th class="mx-first">과목</th>' + targets.map(function (t) {
       var uni = t.uni || global.Data.findUniversity(t.uniName);
@@ -503,13 +564,30 @@
         (tags.length ? '<div class="mini-tags">' + tags.join('') + '</div>' : '') + '</td>' +
         targets.map(function (t, ti) { return mxCell(row, ti); }).join('') + '</tr>';
     }).join('');
-    return '<div class="table-wrap mx-wrap"><table class="subj matrix"><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>' +
-      '<p class="legend"><span class="mx-dot st-open" aria-hidden="true">●</span> 개설 · <span class="mx-dot st-cond" aria-hidden="true">◐</span> 택1 조건부 · <span class="mx-dot st-none" aria-hidden="true">○</span> 미개설 · – 요구하지 않음</p>';
+    /* 열별 요약 행: 이 표 안에서 지원처가 요구한 과목 중 개설·택1로 확보되는 수 */
+    var foot = '<tr class="mx-sum-row"><td class="mx-first"><span class="muted">열별 확보</span></td>' +
+      targets.map(function (t, ti) {
+        var need = 0, met = 0;
+        rows.forEach(function (row) {
+          if (!row.need[ti]) return;
+          need++;
+          if (row.status[ti] && row.status[ti].status !== 'none') met++;
+        });
+        return '<td class="mx-sum">' + (need ? met + '/' + need : '–') + '</td>';
+      }).join('') + '</tr>';
+    return '<div class="table-wrap mx-wrap"><table class="subj matrix"><caption class="sr">과목별 지원처 개설 여부 매트릭스</caption><thead>' + head + '</thead><tbody>' + body +
+      '</tbody><tfoot>' + foot + '</tfoot></table></div>' +
+      '<p class="legend"><span class="mx-dot st-open" aria-hidden="true">●</span> 개설 · <span class="mx-dot st-cond" aria-hidden="true">◐</span> 택1 조건부 · <span class="mx-dot st-none" aria-hidden="true">○</span> 미개설 · – 요구하지 않음 · 아래 행은 열별 확보 수</p>';
   }
 
   function renderCompareBody(school, targets) {
     var cmp = global.Compare.build(school, targets);
     var sm = cmp.summary;
+    var coreRows = matrixRows(cmp.commonCore);
+    var recRows = matrixRows(cmp.commonRec);
+    var partRows = matrixRows(cmp.partial);
+    var singleRows = matrixRows(cmp.singleMissing);
+    var shownRows = coreRows.length + recRows.length + partRows.length + singleRows.length;
     var targetRows = cmp.targets.map(function (t, i) {
       return '<tr><td><span class="cmp-no">' + (i + 1) + '</span> <b>' + esc(t.uniName) + '</b><div class="muted small">' + esc(t.unitName) + '</div></td>' +
         '<td>' + t.coreSum.met + '<small class="muted"> / ' + t.coreSum.total + '</small></td>' +
@@ -564,23 +642,24 @@
         targetRows + '</tbody></table></div>' +
       mergedNote +
       '<h3 class="card-h">공통 핵심 과목 <span class="cnt">' + sm.commonCoreTotal + '과목</span> ' + termBtn('공통 핵심') + '</h3>' +
-      (cmp.commonCore.length ? matrixTable(school, cmp.commonCore, targets)
-        : '<p class="hint">모든 모집단위가 함께 핵심으로 제시한 과목이 없습니다. 아래 공통 권장·부분 요구를 보세요.</p>') +
+      matrixControls(cmp.rows.length, shownRows) +
+      (coreRows.length ? matrixTable(school, coreRows, targets)
+        : '<p class="hint">' + (cmp.commonCore.length ? '필터에 맞는 과목이 없습니다.' : '모든 모집단위가 함께 핵심으로 제시한 과목이 없습니다. 아래 공통 권장·부분 요구를 보세요.') + '</p>') +
       '<h3 class="card-h">공통 권장 과목 <span class="cnt">' + sm.commonRecTotal + '과목</span></h3>' +
-      (cmp.commonRec.length ? matrixTable(school, cmp.commonRec, targets)
-        : '<p class="hint">모든 모집단위가 함께 권장한 과목이 없습니다.</p>') +
+      (recRows.length ? matrixTable(school, recRows, targets)
+        : '<p class="hint">' + (cmp.commonRec.length ? '필터에 맞는 과목이 없습니다.' : '모든 모집단위가 함께 권장한 과목이 없습니다.') + '</p>') +
       '<details class="fold"' + (cmp.partial.length ? '' : ' hidden') + '><summary>부분 요구 과목 ' + sm.partialCount + '개 — 일부 지원처만 요구</summary>' +
-        (cmp.partial.length ? matrixTable(school, cmp.partial, targets) : '') + '</details>' +
+        (partRows.length ? matrixTable(school, partRows, targets) : '<p class="hint">필터에 맞는 과목이 없습니다.</p>') + '</details>' +
       '<details class="fold"><summary>단일 요구 · 미개설 과목 ' + sm.singleMissingCount + '개 — 그 지원처를 포기할지 판단할 지점</summary>' +
-        (cmp.singleMissing.length ? matrixTable(school, cmp.singleMissing, targets)
-          : '<p class="hint">한 곳만 요구하면서 미개설인 과목은 없습니다.</p>') + '</details>' +
+        (singleRows.length ? matrixTable(school, singleRows, targets)
+          : '<p class="hint">' + (cmp.singleMissing.length ? '필터에 맞는 과목이 없습니다.' : '한 곳만 요구하면서 미개설인 과목은 없습니다.') + '</p>') + '</details>' +
       supplementBlock(cmp.commonMissing.map(function (r) { return r.label; }), school) +
       (conditions ? '<h3 class="card-h" id="condBlock">모집단위별 이수 조건 <span class="muted small">(과목 표와 별도)</span></h3>' +
         '<div class="table-wrap"><table class="subj compact"><thead><tr><th>모집단위</th><th>핵심 조건 원문</th><th>권장 조건 원문</th><th>비고</th></tr></thead><tbody>' +
         conditions + '</tbody></table></div>' : '') +
       '<h3 class="card-h">학년별 모수 · 1등급 예상</h3>' + studentsBlock(school) +
       subjectsBlock(school) +
-      renderFoot({ copy: true }) +
+      renderFoot({ ai: true, copy: true }) +
       '<p class="src">출처: ' + (school.sourceFile ? '학교알리미 공시 2-가 「' + esc(school.sourceFile) + '」 · ' : '') +
         (school.cohortYear ? esc(school.cohortYear) + '학년도 입학생 편제 기준 · ' : '') +
         '대교협 2028 자료집 및 대학 입학처 원문 · 학교알리미 원문 ' + esc(schoolInfoUrl(school)) +
@@ -693,6 +772,305 @@
     var text = UI.summaryText();
     if (!text) return;
     global.Util.copy(text, '요약을 복사했습니다');
+  };
+
+  /* ---------- S1: 수강 계획 시뮬레이터 ---------- */
+  function planSchool() {
+    if (global.App && global.App.currentSchool) return global.App.currentSchool();
+    return global.Data.bySchoolId[UI.state.schoolId] || null;
+  }
+
+  function termSubjects(school, term) {
+    var out = [];
+    (school.subjects || []).forEach(function (x, i) {
+      if ((x.terms || []).indexOf(term) !== -1) out.push({ idx: i, x: x });
+    });
+    out.sort(function (a, b) {
+      var g = String(a.x.gua || '').localeCompare(String(b.x.gua || ''), 'ko');
+      if (g) return g;
+      return String(a.x.name).localeCompare(String(b.x.name), 'ko');
+    });
+    return out;
+  }
+
+  function planChip(o, chosen) {
+    var x = o.x;
+    var on = chosen.indexOf(o.idx) !== -1;
+    return '<label class="pl-subj' + (on ? ' is-on' : '') + '">' +
+      '<input type="checkbox" data-plan-idx="' + o.idx + '"' + (on ? ' checked' : '') + '>' +
+      '<span class="pl-nm">' + esc(x.name) + '</span>' +
+      (x.conditional ? '<span class="mini-tag">택1</span>' : '') +
+      '</label>';
+  }
+
+  function guaGroups(list, chosen) {
+    var groups = {}, order = [];
+    list.forEach(function (o) {
+      var g = o.x.gua || '기타';
+      if (!groups[g]) { groups[g] = []; order.push(g); }
+      groups[g].push(o);
+    });
+    return order.map(function (g) {
+      return '<div class="pl-gua-block"><b class="pl-gua">' + esc(g) + '</b><div class="pl-chips">' +
+        groups[g].map(function (o) { return planChip(o, chosen); }).join('') + '</div></div>';
+    }).join('');
+  }
+
+  function planWarningsHtml(sim) {
+    var w = sim.warnings;
+    var items = [];
+    w.dup.forEach(function (d) {
+      items.push('<li class="pw pw-dup"><b>택1 그룹 중복 후보</b> — ' + esc(d.termLabel) + ' ' + esc(d.gua) + ': ' +
+        d.names.map(esc).join(' · ') +
+        '<div class="pw-note">편제표에는 그룹 ID·필수 선택 수가 없어, 같은 학기·같은 교과의 <b>택1 표시 과목을 후보로</b> 묶었습니다. 실제로 같은 그룹이면 둘 다 이수할 수 없으니 교육과정 담당 교사에게 확인하세요.</div></li>');
+    });
+    w.order.forEach(function (o) {
+      items.push('<li class="pw pw-order"><b>선수 과목 권장 순서</b> — ' + esc(o.name) + '(' + esc(o.termLabel) + ')는 ' +
+        esc(o.preName) + '(' + esc(o.preTermLabel) + ')보다 뒤에 두는 것이 권장됩니다. 필수 조건은 아닙니다.</li>');
+    });
+    w.load.forEach(function (l) {
+      items.push('<li class="pw pw-load ' + (l.kind === 'over' ? 'is-over' : 'is-low') + '">' +
+        '<b>' + (l.kind === 'over' ? '학기 부담 과다' : '학기 이수 과목 적음') + '</b> — ' + esc(l.text) + '</li>');
+    });
+    if (!items.length) {
+      return '<div class="plan-warn is-clear"><b>확인할 점</b><p>지금 계획에서 확인된 택1 중복·선수 순서·학기 부담 경고가 없습니다.</p></div>';
+    }
+    return '<div class="plan-warn"><b>확인할 점 ' + items.length + '건</b><ul class="pw-list">' + items.join('') + '</ul>' +
+      '<p class="pw-note">경고는 선택을 막지 않습니다. 판단은 교육과정 담당 교사·진로 상담과 함께 하세요.</p></div>';
+  }
+
+  function coverageHtml(sim, targets) {
+    if (!targets.length) {
+      return '<div class="info-box">② 단계에서 희망 모집단위를 담으면, 이 계획으로 <b>핵심·권장과목을 얼마나 확보하는지</b> 계산해 보여 줍니다.' +
+        ' <button class="btn btn-line btn-sm" type="button" data-wstep-go="2">대학·모집단위 고르기</button></div>';
+    }
+    var rows = sim.coverage.map(function (c) {
+      var addable = c.coreSum.addable + c.recSum.addable;
+      var path = c.coreSum.path + c.recSum.path;
+      return '<tr><td><b>' + esc(c.uniName) + '</b><div class="muted small">' + esc(c.unitName) + '</div></td>' +
+        '<td>' + c.coreSum.met + '<small class="muted"> / ' + c.coreSum.total + '</small></td>' +
+        '<td>' + c.recSum.met + '<small class="muted"> / ' + c.recSum.total + '</small></td>' +
+        '<td>' + addable + '</td><td>' + path + '</td></tr>';
+    }).join('');
+
+    var detail = sim.coverage.map(function (c) {
+      function badges(list) {
+        return list.map(function (x) {
+          var cls = x.state === 'met' ? 'st st-open' : x.state === 'addable' ? 'st st-cond' : 'st st-none';
+          var lb = x.state === 'met' ? '계획에 있음' : x.state === 'addable' ? '추가 가능' : '보완 필요';
+          return '<span class="' + cls + '" title="' + esc(x.label) + ' · ' + esc(lb) + '">' +
+            esc(x.label) + ' · ' + lb + '</span>';
+        }).join(' ');
+      }
+      return '<details class="fold"><summary>' + esc(c.uniName) + ' ' + esc(c.unitName) +
+        ' <span class="muted small">핵심 ' + c.coreSum.met + '/' + c.coreSum.total + ' · 권장 ' + c.recSum.met + '/' + c.recSum.total + '</span></summary>' +
+        (c.core.length ? '<div class="cov-line"><b>핵심</b> ' + badges(c.core) + '</div>' : '') +
+        (c.rec.length ? '<div class="cov-line"><b>권장</b> ' + badges(c.rec) + '</div>' : '') +
+        '</details>';
+    }).join('');
+
+    return '<h3 class="card-h">희망 모집단위 대비 확보 시뮬레이션</h3>' +
+      '<div class="table-wrap"><table class="subj compact plan-cov"><thead><tr><th>희망 모집단위</th><th>핵심 확보</th><th>권장 확보</th>' +
+      '<th>추가하면 확보</th><th>보완 경로 필요</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '<p class="hint">‘추가 가능’은 이 학교에 개설되어 있고 계획에만 없는 과목입니다. ‘보완 경로 필요’는 학교에 없어 공동교육과정·온라인학교로 확인할 과목입니다.</p>' +
+      detail;
+  }
+
+  function planTopHtml(sim) {
+    return '<div class="plan-stat"><span class="k">선택 과목</span><span class="v">' + sim.counts.subjects + '<small>과목</small></span></div>' +
+      '<div class="plan-stat"><span class="k">추정 학점 ' + termBtn('추정 학점') + '</span><span class="v">' + sim.counts.credits + '<small>학점</small></span></div>' +
+      '<div class="plan-stat"><span class="k">학기 사용</span><span class="v">' + sim.counts.termsUsed + '<small> / 6</small></span></div>' +
+      '<div class="plan-stat"><span class="k">경고</span><span class="v">' + sim.counts.warnTotal + '<small>건</small></span></div>';
+  }
+
+  UI.renderPlan = function () {
+    var box = document.getElementById('planCard');
+    if (!box) return;
+    var school = planSchool();
+    var targets = UI.state.planTargets || [];
+    if (!school) {
+      box.innerHTML = '<div class="empty"><div class="empty-icon">◇</div><p>학교를 먼저 선택하면 수강 계획을 설계할 수 있습니다.</p>' +
+        '<button class="btn btn-line btn-sm" type="button" data-wstep-go="1">학교 고르기</button></div>';
+      return;
+    }
+    var sim = global.Sim.build(school, UI.state.plan || [], targets);
+    var chosen = UI.state.plan || [];
+    var firstOpen = -1;
+    for (var fi = 0; fi < sim.terms.length && firstOpen === -1; fi++) {
+      if (termSubjects(school, sim.terms[fi]).length) firstOpen = fi;
+    }
+
+    var termBlocks = sim.terms.map(function (t, i) {
+      var list = termSubjects(school, t);
+      var b = sim.byTerm[i];
+      var cls = b.count === 0 ? ' is-empty' : b.over ? ' is-over' : b.low ? ' is-low' : '';
+      return '<details class="pl-term' + cls + '" data-term="' + t + '"' + ((b.count || i === firstOpen) ? ' open' : '') + '>' +
+        '<summary><b>' + esc(b.label) + '</b> <span class="pl-cnt">' + b.count + '과목 선택</span>' +
+        ' <span class="muted small">추정 ' + b.credits + '학점 / 기준 ' + b.target + '과목</span>' +
+        (list.length ? '' : ' <span class="muted small">개설 과목 미확인</span>') + '</summary>' +
+        (list.length ? guaGroups(list, chosen) : '<p class="hint">이 학기의 개설 과목이 편제표에서 확인되지 않았습니다.</p>') +
+        '</details>';
+    }).join('');
+
+    var orphan = '';
+    if (sim.noTerm.length) {
+      orphan = '<details class="pl-term is-unknown"><summary><b>학기 귀속 미확인</b> <span class="pl-cnt">' + sim.noTerm.length + '과목 선택</span></summary>' +
+        '<p class="hint">편제표에서 학기 열을 복원하지 못한 과목입니다. 학년만 확인됩니다.</p>' +
+        '<div class="pl-chips">' + sim.noTerm.map(function (s) {
+          return planChip({ idx: s.idx, x: { name: s.name, gua: s.gua, conditional: s.conditional } }, chosen);
+        }).join('') + '</div></details>';
+    }
+
+    var noTermsNote = sim.hasTerms ? '' :
+      '<div class="warn-box"><b>이 학교는 학기 귀속이 확인되지 않았습니다.</b> 편제표에서 과목명만 읽혔기 때문에 학기별 배치는 할 수 없고, 학년 단위 목록으로만 계획을 세웁니다. 정확한 학기는 학교알리미 원문을 확인하세요.</div>';
+
+    box.innerHTML =
+      '<div class="res-head"><div><div class="res-title">수강 계획 설계 — ' + esc(school.name) + ' ' + statusBadge(school.dataStatus) + '</div>' +
+      '<div class="res-sub">학기별 과목을 체크하면 희망 모집단위 권장과목 대비 확보 여부를 계산합니다.</div></div>' +
+      '<div class="res-unit">' + (targets.length ? '희망 ' + targets.length + '곳 기준' : '희망 모집단위 미선택') + '</div></div>' +
+      '<p class="notice-line"><b>요건 충족 여부만 계산합니다.</b> 합격·불합격 판정이 아니며, 편성 ≠ 개설입니다. ' +
+      '<span class="muted">학점은 과목당 ' + sim.assumptions.creditsPerSubject + '학점 가정, 학기 기준 ' + sim.assumptions.termTarget + '과목은 192학점÷6학기÷4학점 기준입니다.</span></p>' +
+      noTermsNote +
+      '<div class="plan-top" id="planTop">' + planTopHtml(sim) + '</div>' +
+      '<div class="plan-actions print-hide">' +
+        '<button class="btn btn-primary btn-sm" type="button" data-plan-autofill' + (targets.length ? '' : ' disabled') + '>희망 모집단위 요구 과목 자동 배치</button>' +
+        '<button class="btn btn-line btn-sm" type="button" data-plan-clear>선택 모두 해제</button>' +
+        '<button class="btn btn-line btn-sm" type="button" data-copy-link>계획 링크 복사</button>' +
+        '<button class="btn btn-primary btn-sm" type="button" data-print>계획 인쇄/PDF</button>' +
+      '</div>' +
+      '<div id="planWarn">' + planWarningsHtml(sim) + '</div>' +
+      '<div id="planCov">' + coverageHtml(sim, targets) + '</div>' +
+      '<h3 class="card-h">학기별 과목 선택 ' + termBtn('택1 그룹') + '</h3>' +
+      '<p class="hint print-hide">학기 카드를 눌러 펼치세요. 택1 표시는 편제표의 표기를 그대로 옮겼습니다.</p>' +
+      '<div class="pl-terms" id="planTerms">' + termBlocks + orphan + '</div>' +
+      '<p class="src">기준: ' + esc(school.name) + ' 편제표(' + (school.cohortYear ? esc(school.cohortYear) + '학년도 입학생' : '연도 미확인') + ') · ' +
+      '학점·과목 수 기준은 참고 가정값입니다. 실제 학점 배당과 택1 그룹은 학교 교육과정 편성표 원문을 확인하세요.</p>';
+  };
+
+  /* 체크 한 건마다 전체를 다시 그리지 않고, 파생 영역만 갱신한다(포커스·펼침 유지). */
+  UI.updatePlan = function () {
+    var box = document.getElementById('planCard');
+    var school = planSchool();
+    if (!box || !school || box.hidden) return;
+    var targets = UI.state.planTargets || [];
+    var sim = global.Sim.build(school, UI.state.plan || [], targets);
+    var top = document.getElementById('planTop');
+    if (top) top.innerHTML = planTopHtml(sim);
+    var warn = document.getElementById('planWarn');
+    if (warn) warn.innerHTML = planWarningsHtml(sim);
+    var cov = document.getElementById('planCov');
+    if (cov) cov.innerHTML = coverageHtml(sim, targets);
+    var terms = document.getElementById('planTerms');
+    if (terms) {
+      sim.terms.forEach(function (b) {
+        var d = terms.querySelector('.pl-term[data-term="' + b.term + '"]');
+        if (!d) return;
+        d.classList.toggle('is-empty', b.count === 0);
+        d.classList.toggle('is-over', !!b.over);
+        d.classList.toggle('is-low', !!b.low);
+        var cnt = d.querySelector('.pl-cnt');
+        if (cnt) cnt.textContent = b.count + '과목 선택';
+        var sm = d.querySelector('summary .muted');
+        if (sm) sm.textContent = '추정 ' + b.credits + '학점 / 기준 ' + b.target + '과목';
+      });
+    }
+    if (global.Wizard) global.Wizard.update();
+  };
+
+  /* ---------- S2: 보완 경로 탭 ---------- */
+  UI.currentMissing = function () {
+    var targets = resolvedTargets();
+    var school = planSchool();
+    if (!school) return [];
+    if (targets.length > 1) {
+      var cmp = global.Compare.build(school, targets);
+      if (cmp.commonMissing.length) return cmp.commonMissing.map(function (r) { return r.label; });
+    }
+    var one = targets[0] || null;
+    if (!one && UI.state.uniName && UI.state.unitKey !== null && UI.state.unitKey !== '') {
+      var uni = global.Data.findUniversity(UI.state.uniName);
+      var unit = uni && uni.units ? uni.units[Number(UI.state.unitKey)] : null;
+      if (uni && unit) one = { uni: uni, unit: unit };
+    }
+    if (one) {
+      var m = global.Match.match(school, one.unit);
+      return m.core.concat(m.rec)
+        .filter(function (x) { return x.status === 'none'; })
+        .map(function (x) { return x.label; });
+    }
+    return [];
+  };
+
+  UI.renderPath = function () {
+    var box = document.getElementById('pathCard');
+    if (!box) return;
+    var school = planSchool();
+    if (!school) {
+      box.innerHTML = '<div class="empty"><div class="empty-icon">◇</div><p>학교와 희망 모집단위를 고르면, 이 학교에 없는 과목의 실제 신청 경로를 보여 줍니다.</p></div>';
+      return;
+    }
+    var miss = UI.currentMissing();
+    if (!miss.length) {
+      var sub = school.area === '경기' ? '경기' : school.area === '서울' ? '서울' : '전국';
+      box.innerHTML = '<div class="res-head"><div><div class="res-title">보완 경로 — ' + esc(school.name) + '</div>' +
+        '<div class="res-sub">' + esc(sub) + ' 기준 기관 안내</div></div></div>' +
+        '<div class="info-box">지금 선택한 희망 모집단위에 <b>미개설 과목이 없습니다.</b> 다른 모집단위를 담으면 그 과목의 보완 경로가 여기에 나옵니다.</div>' +
+        (global.Remediation
+          ? global.Remediation.metaNote(school) + global.Remediation.institutionListHtml(school)
+          : '<p class="hint">보완 경로 데이터를 불러오지 못했습니다.</p>');
+      return;
+    }
+    box.innerHTML = '<div class="res-head"><div><div class="res-title">보완 경로 — ' + esc(school.name) + '</div>' +
+      '<div class="res-sub">미개설 과목 ' + miss.length + '개의 실제 신청 경로 · ' + esc(global.Remediation ? global.Remediation.forSchool(school).region : '전국') + ' 기준</div></div>' +
+      '<div class="res-unit">' + termBtn('공동교육과정') + termBtn('온라인학교') + '</div></div>' +
+      (global.Remediation ? global.Remediation.cardsHtml(miss, school, { max: 12, perSubject: 4 }) : '<p class="hint">보완 경로 데이터를 불러오지 못했습니다.</p>');
+  };
+
+  /* ---------- S3: 브리핑용 사실 묶음 ---------- */
+  UI.briefFacts = function () {
+    var school = planSchool();
+    var targets = resolvedTargets();
+    if (!targets.length && UI.state.uniName && UI.state.unitKey !== null && UI.state.unitKey !== '') {
+      var uni0 = global.Data.findUniversity(UI.state.uniName);
+      var unit0 = uni0 && uni0.units ? uni0.units[Number(UI.state.unitKey)] : null;
+      if (uni0 && unit0) targets = [{ uni: uni0, unit: unit0 }];
+    }
+    if (!school || !targets.length) return null;
+    var facts = {
+      school: {
+        name: school.name, area: school.area, district: school.district,
+        kind: school.subkind || school.kind, dataStatus: school.dataStatus,
+        cohortYear: school.cohortYear || '', source: school.sourceFile || '',
+        students: school.students || {}
+      },
+      targets: [],
+      common: null
+    };
+    if (targets.length > 1) {
+      var cmp = global.Compare.build(school, targets);
+      facts.targets = cmp.targets.map(function (t) {
+        return {
+          university: t.uniName, unit: t.unitName,
+          core: t.coreSum, recommended: t.recSum, missingCount: t.totalSum.none,
+          source: t.sourceRef || ''
+        };
+      });
+      facts.common = {
+        coreTotal: cmp.summary.commonCoreTotal, coreMet: cmp.summary.commonCoreMet,
+        recTotal: cmp.summary.commonRecTotal, recMet: cmp.summary.commonRecMet,
+        missing: cmp.commonMissing.map(function (r) { return r.label; })
+      };
+    } else {
+      var m = global.Match.match(school, targets[0].unit);
+      facts.targets = [{
+        university: targets[0].uni.name,
+        unit: targets[0].unit.unit || '',
+        core: m.coreSum, recommended: m.recSum, missingCount: m.totalSum.none,
+        subjects: m.core.map(function (x) { return { name: x.label, status: x.status }; })
+          .concat(m.rec.map(function (x) { return { name: x.label, status: x.status }; }))
+      }];
+    }
+    return facts;
   };
 
   global.UI = UI;

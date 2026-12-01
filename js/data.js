@@ -15,7 +15,8 @@
       district: 'all',
       kind: 'all',
       q: ''
-    }
+    },
+    remediation: null
   };
 
   function fetchJson(url) {
@@ -29,10 +30,13 @@
     return Promise.all([
       fetchJson('data/schools.json'),
       fetchJson('data/universities.json'),
-      fetchJson('data/subjects.json').catch(function () { return { subjects: [] }; })
+      fetchJson('data/subjects.json').catch(function () { return { subjects: [] }; }),
+      fetchJson('data/remediation.json').catch(function () { return { institutions: [], meta: {} }; })
     ]).then(function (res) {
       var s = res[0], u = res[1];
       Data.subjects = res[2] || { subjects: [] };
+      Data.remediation = res[3] || { institutions: [], meta: {} };
+      if (global.Remediation) global.Remediation.set(Data.remediation);
       Data.schools = s.schools || [];
       Data.meta.schools = s.meta || {};
       Data.universities = u.universities || [];
