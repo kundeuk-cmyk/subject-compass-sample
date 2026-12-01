@@ -928,7 +928,7 @@
       '<div class="res-head"><div><div class="res-title">수강 계획 설계 — ' + esc(school.name) + ' ' + statusBadge(school.dataStatus) + '</div>' +
       '<div class="res-sub">학기별 과목을 체크하면 희망 모집단위 권장과목 대비 확보 여부를 계산합니다.</div></div>' +
       '<div class="res-unit">' + (targets.length ? '희망 ' + targets.length + '곳 기준' : '희망 모집단위 미선택') + '</div></div>' +
-      '<p class="notice-line"><b>요건 충족 여부만 계산합니다.</b> 합격·불합격 판정이 아니며, 편성 ≠ 개설입니다. ' +
+      '<p class="notice-line"><b>요건 충족 여부만 계산합니다.</b> 당락 판정이 아니며, 편성 ≠ 개설입니다. ' +
       '<span class="muted">학점은 과목당 ' + sim.assumptions.creditsPerSubject + '학점 가정, 학기 기준 ' + sim.assumptions.termTarget + '과목은 192학점÷6학기÷4학점 기준입니다.</span></p>' +
       noTermsNote +
       '<div class="plan-top" id="planTop">' + planTopHtml(sim) + '</div>' +

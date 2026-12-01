@@ -145,8 +145,8 @@ def main():
         check('새로고침 후 보기 탭 유지(수강 설계)', page.locator('#planCard').is_visible())
 
         # 판정 어휘 0건(수강 설계 화면)
-        plan_text = page.locator('#planCard').inner_text().replace('합격·불합격 판정이 아니며', '')
-        banned = [w for w in ['추천', '적합', '우수', '유리', '불리', '불합격'] if w in plan_text]
+        plan_text = page.locator('#planCard').inner_text()
+        banned = [w for w in ['추천', '적합', '우수', '유리', '불리', '합격', '불합격'] if w in plan_text]
         check('판정 어휘 0건(수강 설계)', not banned, banned)
         page.screenshot(path=os.path.join(SHOT, '7-plan.png'), full_page=False)
 
