@@ -97,10 +97,10 @@ def main():
 
     ctx = py_mini_racer.MiniRacer()
     ctx.eval(HARNESS)
-    for name in ('store.js', 'match.js', 'data.js', 'compare.js', 'simulate.js'):
+    for name in ('store.js', 'match.js', 'conditions.js', 'data.js', 'compare.js', 'simulate.js'):
         ctx.eval(js(name))
     ctx.eval("""
-      window.Store = Store; window.Match = Match; window.Data = Data; window.Compare = Compare; window.Sim = Sim;
+      window.Store = Store; window.Match = Match; window.Condition = Condition; window.Data = Data; window.Compare = Compare; window.Sim = Sim;
       window.UI = { state: { schoolId: null } };
       window.App = { state: { schoolId: null, uniName: null, unitKey: null } };
     """)
@@ -328,6 +328,154 @@ def main():
     check('원본 학교 객체는 그대로', outC['originalN'] == outC['before'], outC)
     check('미공시 연도는 대체 조회(missing)', outC['missKind'] == 'missing' and outC['missShown'], outC)
     check('대체 연도에 확인 연도 목록 제공', isinstance(outC['missAlt'], list) and len(outC['missAlt']) >= 1, outC['missAlt'])
+
+    print('[교실온닷 제거 · 보완 경로 링크]')
+    dep_text = ''
+    for rel in ('index.html', 'css/style.css', 'README.md', 'UNRESOLVED_ITEMS.md', 'ENHANCEMENT_PLAN.md',
+                'DESIGN.md', 'ROADMAP.md', 'EXPANSION_PLAN.md'):
+        p = os.path.join(BASE, rel)
+        if os.path.exists(p):
+            dep_text += open(p, encoding='utf-8').read()
+    for name in os.listdir(os.path.join(BASE, 'js')):
+        if name.endswith('.js'):
+            dep_text += open(os.path.join(BASE, 'js', name), encoding='utf-8').read()
+    for name in os.listdir(os.path.join(BASE, 'data')):
+        if name.endswith('.json'):
+            dep_text += open(os.path.join(BASE, 'data', name), encoding='utf-8').read()
+    check('교실온닷·classon 언급 0건', ('교실온닷' not in dep_text) and ('classon' not in dep_text.lower()),
+          [w for w in ('교실온닷', 'classon') if w in dep_text.lower()])
+    rem = json.load(open(os.path.join(BASE, 'data', 'remediation.json'), encoding='utf-8'))
+    insts = rem['institutions']
+    check('보완 기관 %d곳 모두 접속 확인(linkStatus ok)' % len(insts),
+          len(insts) >= 8 and all(i['linkStatus'] == 'ok' and i['url'].startswith('https://') for i in insts),
+          [i['id'] for i in insts if i['linkStatus'] != 'ok'])
+    check('전국 포털(고교학점제 공식 홈페이지) 수록',
+          any(i['url'] == 'https://www.hscredit.kr/sido' for i in insts) and
+          all(any(i['url'].startswith(u) for i in insts) for u in
+              ('https://www.hscredit.kr/online/', 'https://www.hscredit.kr/outSchool')))
+    reg = rem.get('regions') or {}
+    check('지역 바로가기 %d개 시·도' % len(reg), len(reg) == 13, list(reg))
+    check('지역 링크 모두 http(s) 주소', all(l['url'].startswith('http') and l['linkStatus'] == 'ok'
+          for v in reg.values() for l in v))
+    check('지역 링크에 미확인 주소 없음', not any('unverified' in json.dumps(v) for v in reg.values()))
+    check('링크 확인일 명시', rem['meta'].get('linkCheckedAt') == '2026-12-02', rem['meta'].get('linkCheckedAt'))
+
+    print('[사용설명서 팝업 · 금지 어휘]')
+    html = open(os.path.join(BASE, 'index.html'), encoding='utf-8').read()
+    for label, needle in (
+            ('헤더 사용설명서 버튼', 'id="btnGuide"'),
+            ('히어로 안내 버튼', 'id="btnGuideHero"'),
+            ('팝업 마크업', 'id="guideModal"'),
+            ('왜 만들었나요 섹션', '왜 만들었나요?'),
+            ('2022 개정·고교학점제 문제 배경', '2022 개정 교육과정과 고교학점제'),
+            ('자료 대조 어려움 설명', '일일이 대조'),
+            ('무엇을 하는 곳인가요', '무엇을 하는 곳인가요?'),
+            ('3단계 안내', '어떻게 보나요?'),
+            ('배지 5종 설명', '직접 확인 필요'),
+            ('미지정 설명', '권장과목 미지정'),
+            ('미확인 설명', '미확인'),
+            ('이수 조건 안내', '이수 조건 2/3과목'),
+            ('모바일 대응 클래스', 'modal-guide')):
+        check(label, needle in html, needle)
+    import re as _re2
+    def banned_hits(text):
+        hits, blob2 = [], text
+        for w in ('당락', '합격 판정', '합격 예측', '합격 가능성', '진학 유리'):
+            for m in _re2.finditer(_re2.escape(w), blob2):
+                around = blob2[max(0, m.start() - 40):m.end() + 40]
+                if any(n in around for n in ('아니', '무관', '하지 않', '금지', '오해', '않습니다')):
+                    continue
+                hits.append(w)
+                break
+        return sorted(set(hits))
+    hits_html = banned_hits(html)
+    check('화면에 판정 단정 어휘 0건', not hits_html, hits_html)
+    data_blob2 = ''.join(open(os.path.join(BASE, 'data', n), encoding='utf-8').read()
+                         for n in os.listdir(os.path.join(BASE, 'data')) if n.endswith('.json'))
+    check('배포 데이터에 판정 단정 어휘 0건', not banned_hits(data_blob2), banned_hits(data_blob2))
+    import re as _re
+    check('이메일·전화번호 노출 0건', not _re.search(r'[\w.+-]+@[\w-]+\.[\w.]+', html.replace('kundeuk-cmyk', '')) and
+          not _re.search(r'01[016789]-?\d{3,4}-?\d{4}', html))
+
+    print('[B-05 이수 조건 개수 판정]')
+    ctx.eval(r"""
+      var cath = Data.universities.filter(function (u) { return u.name === '가톨릭대학교'; })[0];
+      var unit = cath.units.filter(function (x) {
+        return Condition.parseUnit(x).some(function (c) { return c.mode === 'group' && c.group === '수학'; });
+      })[0];
+      function mk(names, gua) { return names.map(function (n) { return { name: n, gua: gua || '' }; }); }
+      var full = mk(['공통수학1', '대수', '미적분Ⅰ', '기하', '물리학', '역학과 에너지']);
+      var short = mk(['공통수학1', '대수', '미적분Ⅰ', '물리학']);
+      var conds = Condition.parseUnit(unit);
+      var jFull = Condition.judgeUnit(unit, full);
+      var jShort = Condition.judgeUnit(unit, short);
+      var mathFull = jFull.filter(function (r) { return r.cond.group === '수학'; })[0];
+      var mathShort = jShort.filter(function (r) { return r.cond.group === '수학'; })[0];
+      var outCond = {
+        n: conds.length,
+        labels: conds.map(function (c) { return c.label; }),
+        fullStatus: mathFull.status, fullHave: mathFull.have, fullNeed: mathFull.need,
+        shortStatus: mathShort.status, shortHave: mathShort.have, shortNeed: mathShort.need,
+        shortChip: Condition.chipText(mathShort), fullChip: Condition.chipText(mathFull),
+        sum: Condition.summary(jShort)
+      };
+    """)
+    oc = json.loads(ctx.eval('JSON.stringify(outCond)'))
+    check('가톨릭대 모집단위에서 정형 조건 파싱', oc['n'] >= 2, oc['labels'])
+    check('충족 판정(수학 3과목 ≥ 3)', oc['fullStatus'] == 'met' and oc['fullHave'] >= 3, oc)
+    check('부족 판정(수학 2과목 < 3)', oc['shortStatus'] == 'short' and oc['shortHave'] == 2, oc)
+    check('부족 표기 "2/3과목 · 1과목 부족"', oc['shortChip'].startswith('2/3과목') and '부족' in oc['shortChip'], oc['shortChip'])
+    check('충족 표기 "3/3과목 충족"', '충족' in oc['fullChip'], oc['fullChip'])
+
+    ctx.eval(r"""
+      var manualUnit = null;
+      Data.universities.forEach(function (u) {
+        (u.units || []).forEach(function (x) {
+          if (!manualUnit && /포함/.test((x.note || '') + (x.core || '')) && /과목\s*이상/.test((x.note || '') + (x.core || ''))) manualUnit = x;
+        });
+      });
+      var mres = Condition.judgeUnit(manualUnit, full);
+      var man = mres.filter(function (r) { return r.status === 'manual'; })[0];
+      var creditUnit = { coreSubjects: [], recSubjects: [], core: '-', recommended: '-', note: '교과 총 12학점 이상 이수' };
+      var cres = Condition.judgeUnit(creditUnit, full);
+      var outMan = {
+        unit: manualUnit.unit, hasManual: !!man, raw: man ? man.cond.raw : null,
+        chip: man ? Condition.chipText(man) : null,
+        creditKind: cres[0] ? cres[0].cond.kind : null, creditChip: cres[0] ? Condition.chipText(cres[0]) : null
+      };
+    """)
+    om = json.loads(ctx.eval('JSON.stringify(outMan)'))
+    check('비정형 “포함” 조건은 개별 확인', om['hasManual'] and om['chip'] == '개별 확인', om)
+    check('비정형 조건 원문 보존', bool(om['raw']) and '포함' in om['raw'], om['raw'])
+    check('학점 기준은 개별 확인으로 분리', om['creditKind'] == 'credits' and '개별 확인' in (om['creditChip'] or ''), om)
+
+    ctx.eval(r"""
+      var uniC = Data.universities.filter(function (u) { return u.name === '가톨릭대학교'; })[0];
+      var unitC = uniC.units.filter(function (x) {
+        return Condition.parseUnit(x).some(function (c) { return c.mode === 'group' && c.group === '수학'; });
+      })[0];
+      var fakeSubs = [
+        { name: '대수', gua: '수학' }, { name: '미적분Ⅰ', gua: '수학' }, { name: '기하', gua: '수학' },
+        { name: '물리학', gua: '과학' }];
+      var fakeKeys = {};
+      fakeSubs.forEach(function (x) { fakeKeys[Match.keyOf(x.name)] = { name: x.name, grades: [], conditional: false }; });
+      var fakeSchool = { name: '검증고', subjects: fakeSubs, _subjKeys: fakeKeys };
+      var simEmpty = Sim.build(fakeSchool, [], [{ uni: uniC, unit: unitC }]);
+      var simFilled = Sim.build(fakeSchool, [0, 1, 2], [{ uni: uniC, unit: unitC }]);
+      var m = Match.match(fakeSchool, unitC);
+      function firstMath(sim) {
+        var rs = sim.coverage[0].conds.filter(function (r) { return r.cond.group === '수학'; });
+        return rs[0] ? { status: rs[0].status, have: rs[0].have, need: rs[0].need } : null;
+      }
+      var outPlan = { empty: firstMath(simEmpty), filled: firstMath(simFilled),
+                      matchConds: (m.conds || []).length, condSum: m.condSum,
+                      covHasConds: !!(simFilled.coverage[0].conds && simFilled.coverage[0].conds.length) };
+    """)
+    op = json.loads(ctx.eval('JSON.stringify(outPlan)'))
+    check('계획이 비면 조건 부족(0/3)', op['empty'] and op['empty']['status'] == 'short' and op['empty']['have'] == 0, op['empty'])
+    check('계획에 3과목을 담으면 충족(3/3)', op['filled'] and op['filled']['status'] == 'met' and op['filled']['have'] == 3, op['filled'])
+    check('Match.match 가 조건 판정을 함께 반환', op['matchConds'] >= 2 and op['condSum']['total'] >= 2, op['matchConds'])
+    check('Sim.build coverage 에 계획 기준 조건 포함', op['covHasConds'] is True, op)
 
     print('[금지 어휘 · 근거]')
     blob = open(os.path.join(BASE, 'data', 'schools_index.json'), encoding='utf-8').read()

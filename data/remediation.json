@@ -1,9 +1,11 @@
 {
   "meta": {
-    "version": "2026-12-01",
-    "baseTerm": "2026학년도 1학기",
-    "baseTermNote": "이 파일의 신청 시기·경로는 2026년 12월 1일 확인 기준입니다. 학기마다 공고가 바뀌므로 신청 전에 기관 공고를 다시 확인하세요.",
-    "checkedAt": "2026-12-01",
+    "version": "2026-12-02",
+    "baseTerm": "2026학년도 2학기",
+    "checkedAt": "2026-12-02",
+    "linkCheckedAt": "2026-12-02",
+    "baseTermNote": "이 파일의 신청 시기·경로는 2026년 12월 2일 확인 기준입니다. 학기마다 공고가 바뀌므로 신청 전에 기관 공고를 다시 확인하세요.",
+    "linkPolicy": "수록한 모든 기관 링크는 2026-12-02에 직접 접속해 HTTP 200 응답을 확인한 공식 사이트만 담았습니다. 접속되지 않는 주소는 넣지 않았고, 지역 사이트 주소가 바뀌면 고교학점제 공식 홈페이지의 시·도 바로가기에서 다시 찾을 수 있습니다.",
     "disclaimer": "개설 과목과 신청 결과는 기관 공고와 소속 학교 승인에 따릅니다. 이 서비스는 경로만 안내하며 개설·배정을 보장하지 않습니다.",
     "commonRules": [
       "공동교육과정·온라인학교 과목을 합쳐 학기당 2과목 이내로 이수할 수 있습니다(시·도 지침에 따름).",
@@ -13,44 +15,60 @@
     ],
     "updateChecklist": [
       "학기 시작 8주 전: 시·도교육청 공동교육과정 공고 확인",
-      "학기 시작 6주 전: 교실온닷·시·도 온라인학교 개설 강좌 목록 갱신",
+      "학기 시작 6주 전: 시·도 온라인학교 개설 강좌 목록 갱신",
       "학기 시작 4주 전: 이 파일의 applyWindow·baseTerm 갱신",
-      "월 1회: linkStatus 점검(실패 시 fallbackQuery로 대체 안내)"
+      "월 1회: 링크 접속 점검(실패한 주소는 삭제하고 고교학점제 공식 홈페이지 시·도 바로가기로 대체 안내)"
     ]
   },
   "institutions": [
     {
-      "id": "classon",
-      "name": "교실온닷 (온라인 공동교육과정)",
-      "region": "전국",
-      "kind": "온라인학교 플랫폼",
-      "url": "https://edu.classon.kr/",
-      "linkStatus": "unverified",
-      "linkNote": "2026-12-01 확인 시 이 환경에서 접속이 되지 않아 링크 상태를 확인하지 못했습니다. 검색으로 대체 경로를 확인하세요.",
-      "fallbackQuery": "교실온닷 온라인 공동교육과정 수강신청",
-      "applyWindow": "학기 시작 전 시·도교육청·거점학교 일정에 따라 신청(학기별 공고)",
-      "scope": "진로선택·일반선택 과목 다수. 소속 지역·학교·학년에 따라 신청 가능한 강좌가 제한됩니다.",
-      "howTo": [
-        "교실온닷에 학생으로 가입한 뒤 ‘수업신청’에서 우리 지역 개설 강좌를 확인합니다.",
-        "신청 후 소속 학교 관리 교사와 수업 담당 교사의 승인을 받아야 수강할 수 있습니다."
-      ],
-      "notes": "17개 시·도교육청이 함께 쓰는 온라인 공동교육과정 운영 시스템입니다."
-    },
-    {
-      "id": "hscredit",
-      "name": "고교학점제 공식 홈페이지 — 시·도별 공동교육과정 바로가기",
+      "id": "hscredit-sido",
+      "name": "고교학점제 공식 홈페이지 — 시·도별 지원센터·온라인학교·공동교육과정 바로가기",
       "region": "전국",
       "kind": "안내 포털",
       "url": "https://www.hscredit.kr/sido",
       "linkStatus": "ok",
       "linkNote": "",
       "fallbackQuery": "고교학점제 공동교육과정 시도별 지원센터",
-      "applyWindow": "지역 사이트별 상이(각 시·도 공고)",
-      "scope": "시·도 고교학점제 지원센터·온라인학교·공동교육과정 사이트로 이동합니다.",
+      "applyWindow": "상시 — 각 시·도 사이트의 학기별 공고에 따라 신청",
+      "scope": "17개 시·도의 고교학점제 지원센터·온라인학교·공동교육과정 공식 사이트로 이동합니다. 소속 지역을 골라 개설 강좌와 신청 일정을 확인하세요.",
       "howTo": [
-        "분야(지원센터·온라인학교·공동교육과정)와 지역을 고르면 해당 시·도 사이트로 이동합니다."
+        "‘지원센터 / 온라인학교 / 공동교육과정’ 분야와 지역을 고르면 해당 시·도 공식 사이트가 열립니다.",
+        "학교에 없는 과목은 먼저 소속 학교 교육과정 담당 교사에게 공동교육과정 신청 절차를 문의하세요."
       ],
-      "notes": "주소가 바뀐 경우 각 시·도교육청 누리집의 ‘고교학점제’ 메뉴에서도 접속할 수 있습니다."
+      "notes": "교육부·한국교육과정평가원이 운영하는 고교학점제 공식 홈페이지입니다. 지역 사이트 주소가 바뀌어도 여기서 최신 주소를 찾을 수 있습니다."
+    },
+    {
+      "id": "hscredit-online",
+      "name": "고교학점제 공식 홈페이지 — 온라인학교 안내",
+      "region": "전국",
+      "kind": "안내 포털",
+      "url": "https://www.hscredit.kr/online/intro",
+      "linkStatus": "ok",
+      "linkNote": "",
+      "fallbackQuery": "고교학점제 온라인학교 안내",
+      "applyWindow": "상시 안내 — 수강 신청은 각 시·도 온라인학교 공고",
+      "scope": "온라인학교가 무엇인지, 어떤 과목을 원격으로 여는지, 이수 학점이 어떻게 인정되는지 정리돼 있습니다.",
+      "howTo": [
+        "온라인학교의 운영 방식과 이수 기준을 읽고, 아래 지역 바로가기에서 내 지역 온라인학교 개설 강좌를 확인하세요."
+      ],
+      "notes": "온라인학교는 단위학교에서 개설하기 어려운 과목을 실시간 쌍방향 원격수업으로 운영하는 학교입니다."
+    },
+    {
+      "id": "hscredit-outschool",
+      "name": "고교학점제 공식 홈페이지 — 학교 밖 교육(고교-대학 연계)",
+      "region": "전국",
+      "kind": "안내 포털",
+      "url": "https://www.hscredit.kr/outSchool",
+      "linkStatus": "ok",
+      "linkNote": "",
+      "fallbackQuery": "고교학점제 학교 밖 교육 고교 대학 연계",
+      "applyWindow": "학기별 모집(각 시·도·대학 공고)",
+      "scope": "대학·공공기관과 연계해 학교 밖에서 이수하고 학점으로 인정받는 과정을 안내합니다(3년간 최대 8학점 범위 등 시·도 지침에 따름).",
+      "howTo": [
+        "학교장이 학교 내 개설이 어렵다고 판단한 과목·활동에 한해 인정되므로, 담당 교사와 먼저 상의하세요."
+      ],
+      "notes": "고교-대학 연계 프로그램은 지역과 대학에 따라 참여 방식이 다릅니다."
     },
     {
       "id": "sen-collacampus",
@@ -74,7 +92,7 @@
       "name": "서울온라인학교",
       "region": "서울",
       "kind": "온라인학교",
-      "url": "https://seoulhsc.sen.go.kr",
+      "url": "https://seoulonline.sen.hs.kr/",
       "linkStatus": "ok",
       "linkNote": "",
       "fallbackQuery": "서울온라인학교 개설 강좌 수강신청",
@@ -103,11 +121,11 @@
       "notes": "학교장이 학교 내 개설이 어렵다고 판단한 과목·창의적 체험활동에 한해 인정됩니다."
     },
     {
-      "id": "goe-hagjeomje",
-      "name": "경기고교학점제 지원센터 — 공동교육과정",
+      "id": "goe-coCurr",
+      "name": "경기고교학점제 지원센터 — 공동교육과정 개설 현황",
       "region": "경기",
       "kind": "거점형·연합형 공동교육과정",
-      "url": "https://more.goe.go.kr/hagjeomje/subList/30300002423",
+      "url": "https://more.goe.go.kr/hagjeomje/subList/30300001175",
       "linkStatus": "ok",
       "linkNote": "",
       "fallbackQuery": "경기고교학점제 지원센터 공동교육과정 개설현황 수강신청",
@@ -124,17 +142,243 @@
       "name": "경기이음온학교 (경기온라인학교)",
       "region": "경기",
       "kind": "온라인학교",
-      "url": "https://online.goe.go.kr/goecr",
+      "url": "https://gg-ieumon.goesw.kr/",
       "linkStatus": "ok",
       "linkNote": "",
       "fallbackQuery": "경기이음온학교 온라인 공동교육과정 수강신청",
       "applyWindow": "학기별 수강 신청(예: 2026학년도 2학기 추가·2027학년도 신청 5.27~6.12)",
       "scope": "인공지능 융합, 국제 경제, 보건 간호, 스페인어 회화 등 9개 교과(군) 과목을 실시간 온라인으로 운영합니다.",
       "howTo": [
-        "경기이음온학교(경기온라인학교) 플랫폼에서 개설 강좌와 모집 상태를 확인합니다.",
+        "경기이음온학교 플랫폼에서 개설 강좌와 모집 상태를 확인합니다.",
         "수강 신청은 재학 중인 학교에 희망 과목이 없는 학생을 대상으로 소속 학교 확인 절차를 거칩니다."
       ],
       "notes": "2025년 개교. 일부 과목(인공지능 화학, 보건 간호 등)은 전국 단위 수강 대상으로 확대되었습니다."
     }
-  ]
+  ],
+  "regions": {
+    "부산": [
+      {
+        "kind": "지원센터",
+        "name": "부산 고교학점제 지원센터",
+        "url": "https://home.pen.go.kr/hscredit",
+        "linkStatus": "ok"
+      },
+      {
+        "kind": "온라인학교",
+        "name": "부산온라인학교",
+        "url": "https://school.busanedu.net/busanonline-h/",
+        "linkStatus": "ok"
+      },
+      {
+        "kind": "공동교육과정",
+        "name": "부산 공동교육과정(공동교육과정센터)",
+        "url": "https://co-school.pen.go.kr/comEdu/main/index.do",
+        "linkStatus": "ok"
+      }
+    ],
+    "대구": [
+      {
+        "kind": "지원센터",
+        "name": "대구 고교학점제 지원센터",
+        "url": "https://www.dge.go.kr/hakjeom/main.do",
+        "linkStatus": "ok"
+      },
+      {
+        "kind": "온라인학교",
+        "name": "대구온라인학교",
+        "url": "https://online.dge.sc.kr/",
+        "linkStatus": "ok"
+      },
+      {
+        "kind": "공동교육과정",
+        "name": "대구 공동교육과정",
+        "url": "https://www.dge.go.kr/gongdong/",
+        "linkStatus": "ok"
+      }
+    ],
+    "인천": [
+      {
+        "kind": "지원센터",
+        "name": "인천 고교학점제 지원센터",
+        "url": "https://gotoschool.ice.go.kr/hakjeom/main.do",
+        "linkStatus": "ok"
+      },
+      {
+        "kind": "온라인학교",
+        "name": "인천온라인학교",
+        "url": "https://iconline.icehs.kr/",
+        "linkStatus": "ok"
+      },
+      {
+        "kind": "공동교육과정",
+        "name": "인천 꿈두레 공동교육과정",
+        "url": "https://www.ice.go.kr/hakjeom/na/ntt/selectNttList.do?mi=10626&bbsId=1570",
+        "linkStatus": "ok"
+      }
+    ],
+    "전남광주": [
+      {
+        "kind": "온라인학교",
+        "name": "전남온라인학교",
+        "url": "https://jnonline.hs.jne.kr/jnonline_hs/",
+        "linkStatus": "ok"
+      },
+      {
+        "kind": "온라인학교",
+        "name": "광주 빛고을온학교",
+        "url": "https://onschool.jge.hs.kr/",
+        "linkStatus": "ok"
+      }
+    ],
+    "대전": [
+      {
+        "kind": "지원센터",
+        "name": "대전 고교학점제 지원센터",
+        "url": "https://www.djehcredit.com",
+        "linkStatus": "ok"
+      },
+      {
+        "kind": "온라인학교",
+        "name": "대전온라인학교",
+        "url": "https://djonline.djsch.kr/",
+        "linkStatus": "ok"
+      },
+      {
+        "kind": "공동교육과정",
+        "name": "대전 너두나두 공동교육과정",
+        "url": "https://djehcredit.com/hscredit/credit/curriculum.php",
+        "linkStatus": "ok"
+      }
+    ],
+    "울산": [
+      {
+        "kind": "온라인학교",
+        "name": "울산온라인학교",
+        "url": "https://school.use.go.kr/usonline",
+        "linkStatus": "ok"
+      }
+    ],
+    "세종": [
+      {
+        "kind": "온라인학교",
+        "name": "온세종학교",
+        "url": "https://on.sc.kr/index.do",
+        "linkStatus": "ok"
+      },
+      {
+        "kind": "공동교육과정",
+        "name": "세종 캠퍼스형 공동교육과정",
+        "url": "https://campus.on.sc.kr/index.do",
+        "linkStatus": "ok"
+      }
+    ],
+    "충북": [
+      {
+        "kind": "지원센터",
+        "name": "충북 고교학점제 지원센터",
+        "url": "https://hscredit.cbe.go.kr/home/main.php",
+        "linkStatus": "ok"
+      },
+      {
+        "kind": "온라인학교",
+        "name": "충북온라인학교",
+        "url": "https://school.cbe.go.kr/cbonline-h",
+        "linkStatus": "ok"
+      },
+      {
+        "kind": "공동교육과정",
+        "name": "충북 공동교육과정",
+        "url": "https://hscredit.cbe.go.kr/home/sub.php?menukey=6453",
+        "linkStatus": "ok"
+      }
+    ],
+    "충남": [
+      {
+        "kind": "지원센터",
+        "name": "충남 고교학점제 지원센터(온마당)",
+        "url": "https://onmadang.or.kr",
+        "linkStatus": "ok"
+      },
+      {
+        "kind": "온라인학교",
+        "name": "충남온라인학교",
+        "url": "http://www.cnonlineschool.cnehs.kr/",
+        "linkStatus": "ok"
+      },
+      {
+        "kind": "공동교육과정",
+        "name": "충남 참학력 공동교육과정",
+        "url": "https://onmadang.or.kr/safety/jointcurricula.html",
+        "linkStatus": "ok"
+      }
+    ],
+    "전북": [
+      {
+        "kind": "지원센터",
+        "name": "전북 고교학점제 지원센터",
+        "url": "https://jbecredit.kr",
+        "linkStatus": "ok"
+      },
+      {
+        "kind": "온라인학교",
+        "name": "전북온라인학교",
+        "url": "https://school.jbedu.kr/jbon",
+        "linkStatus": "ok"
+      },
+      {
+        "kind": "공동교육과정",
+        "name": "전북 공동교육과정",
+        "url": "https://jbecredit.kr/lecture/",
+        "linkStatus": "ok"
+      }
+    ],
+    "경북": [
+      {
+        "kind": "지원센터",
+        "name": "경북 고교학점제 지원센터",
+        "url": "https://curri.gyo6.net",
+        "linkStatus": "ok"
+      },
+      {
+        "kind": "온라인학교",
+        "name": "경북온라인학교",
+        "url": "https://school.gyo6.net/gbonline/",
+        "linkStatus": "ok"
+      },
+      {
+        "kind": "공동교육과정",
+        "name": "경북 공동교육과정",
+        "url": "https://school.gyo6.net/coschool/main.do",
+        "linkStatus": "ok"
+      }
+    ],
+    "경남": [
+      {
+        "kind": "공동교육과정",
+        "name": "경남 고교학점제 지원센터 공동교육과정 안내",
+        "url": "https://www.gne.go.kr/h-creditsystem/education/introduction/introduction_01.jsp",
+        "linkStatus": "ok"
+      }
+    ],
+    "제주": [
+      {
+        "kind": "지원센터",
+        "name": "제주 고교학점제 지원센터",
+        "url": "https://jhscs.jje.go.kr",
+        "linkStatus": "ok"
+      },
+      {
+        "kind": "온라인학교",
+        "name": "제주온라인학교",
+        "url": "https://school.jje.go.kr/jejuon/",
+        "linkStatus": "ok"
+      },
+      {
+        "kind": "공동교육과정",
+        "name": "제주 공동교육과정 안내",
+        "url": "https://jhscs.jje.go.kr/commcurr/guide.do",
+        "linkStatus": "ok"
+      }
+    ]
+  }
 }

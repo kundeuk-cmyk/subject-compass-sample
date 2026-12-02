@@ -33,7 +33,8 @@
     '선수 과목': '심화 과목을 듣기 전에 먼저 이수하는 것이 권장되는 과목입니다(예: 미적분Ⅰ → 미적분Ⅱ). 필수 조건이 아니라 순서 권장입니다.',
     '추정 학점': '편제표에 과목별 학점이 없어 과목당 4학점을 가정해 곱한 값입니다. 학기 기준 8과목은 192학점 ÷ 6학기 ÷ 4학점에서 온 참고 기준입니다.',
     '공동교육과정': '소속 학교에 없는 과목을 여러 학교가 함께 개설해 학점으로 인정하는 교육과정입니다. 거점형·연합형, 온라인·오프라인으로 나뉩니다.',
-    '온라인학교': '실시간 쌍방향 원격수업으로 선택 과목을 여는 학교입니다. 교실온닷·서울온라인학교·경기이음온학교 등이 있습니다.'
+    '온라인학교': '실시간 쌍방향 원격수업으로 선택 과목을 여는 학교입니다. 서울온라인학교·경기이음온학교·대구온라인학교 등 시·도마다 한 곳씩 있습니다.',
+    '이수 조건': '대학이 모집단위별로 적어 둔 과목 이수 조건입니다. “과학 진로선택 3과목 이상”처럼 숫자로 적힌 조건은 이 학교 개설 과목(또는 수강 계획)으로 충족 여부를 계산하고, 서술형 조건은 추측하지 않고 원문과 함께 개별 확인으로 표시합니다.'
   };
 
   var UI = {
@@ -425,6 +426,47 @@
     }).join('') + '</span>';
   }
 
+  /* ---------- B-05: 이수 조건 개수 판정 ---------- */
+  function condChip(r) {
+    var txt = global.Condition ? global.Condition.chipText(r) : '개별 확인';
+    var cls = r.status === 'met' ? 'cc-ok' : r.status === 'short' ? 'cc-short' : 'cc-man';
+    var mark = r.status === 'met' ? '✓' : r.status === 'short' ? '!' : '◐';
+    return '<span class="cond-chip ' + cls + '">' +
+      '<span class="cc-ic" aria-hidden="true">' + mark + '</span>' + esc(txt) + '</span>';
+  }
+
+  function condChips(list, max) {
+    if (!list || !list.length) return '<span class="muted">–</span>';
+    var shown = list.slice(0, max || 3);
+    return shown.map(condChip).join(' ') +
+      (list.length > shown.length ? ' <span class="muted">외 ' + (list.length - shown.length) + '</span>' : '');
+  }
+
+  function condBlock(r, basis) {
+    var conds = r.conds || [];
+    if (!conds.length || !global.Condition) return '';
+    var sum = r.condSum || global.Condition.summary(conds);
+    var rows = conds.map(function (x) {
+      var c = x.cond || {};
+      var names = (x.names && x.names.length)
+        ? '<div class="cond-names"><span class="muted">' + (basis === 'plan' ? '계획에 담은 과목' : '이 학교 개설 과목') + '</span> ' +
+          x.names.slice(0, 6).map(esc).join(', ') + (x.names.length > 6 ? ' 외 ' + (x.names.length - 6) + '과목' : '') + '</div>'
+        : '';
+      return '<li class="cond-row' + (x.status === 'short' ? ' is-short' : '') + '">' +
+        '<div class="cond-top"><b>' + esc(c.label || '개별 확인') + '</b> ' + condChip(x) + '</div>' +
+        (c.raw ? '<div class="cond-raw">원문: ' + esc(c.raw) + '</div>' : '') + names + '</li>';
+    }).join('');
+    return '<h3 class="card-h">이수 조건 개수 판정 ' + termBtn('이수 조건') +
+      ' <span class="muted small">(' + (basis === 'plan' ? '수강 계획에 담은 과목 기준' : '이 학교 개설 과목 기준') + ')</span></h3>' +
+      '<div class="cond-block">' +
+      '<div class="cond-sum">숫자로 적힌 조건 <b>' + sum.total + '개</b> — 충족 <b class="ok">' + sum.met + '</b>' +
+        ' · 부족 <b class="' + (sum.short ? 'short' : '') + '">' + sum.short + '</b>' +
+        ((sum.manual + sum.credits) ? ' · 개별 확인 <b>' + (sum.manual + sum.credits) + '</b>' : '') + '</div>' +
+      '<ul class="cond-list">' + rows + '</ul>' +
+      '<p class="hint">숫자로 적힌 개수 조건만 자동 계산했습니다. 서술형·학점 기준·특정 과목 포함 조건은 추측하지 않고 원문과 함께 <b>개별 확인</b>으로 두었습니다. ' +
+        '개수는 편제표의 개설 과목 기준이라 실제 수강 신청 결과와 다를 수 있으며, 합격·불합격과 무관합니다.</p></div>';
+  }
+
   function subjectRows(list, kind) {
     if (!list.length) {
       return '<tr><td colspan="3" class="muted">자료집에 ' + kind + ' 항목이 없습니다.</td></tr>';
@@ -652,6 +694,7 @@
         '<div class="score"><div class="k">미개설 과목 ' + termBtn('개설 충족') + '</div><div class="v">' + r.totalSum.none + '<small> 개</small></div>' +
           '<div class="hint">공동교육과정·온라인학교로 보완</div></div>' +
       '</div>' +
+      condBlock(r, 'school') +
       '<h3 class="card-h">핵심과목 ' + termBtn('핵심과목') + '</h3>' +
       '<div class="table-wrap"><table class="subj"><thead><tr><th style="width:38%">과목</th><th style="width:22%">판정</th><th>안내</th></tr></thead><tbody>' +
         subjectRows(r.core, '핵심과목') + '</tbody></table></div>' +
@@ -783,9 +826,11 @@
 
     var conditions = cmp.targets.filter(function (t) {
       return (t.conditions.core && t.conditions.core !== '-') || (t.conditions.recommended && t.conditions.recommended !== '-') ||
-        (t.conditions.note && t.conditions.note !== '-');
+        (t.conditions.note && t.conditions.note !== '-') || (t.conds && t.conds.length);
     }).map(function (t) {
-      return '<tr><td><b>' + esc(t.uniName) + '</b><div class="muted small">' + esc(t.unitName) + '</div></td>' +
+      return '<tr><td><b>' + esc(t.uniName) + '</b><div class="muted small">' + esc(t.unitName) + '</div>' +
+        (t.conds && t.conds.length ? '<div class="cmp-cond"><span class="muted small">과목 개수</span> ' + condChips(t.conds) + '</div>' : '') +
+        '</td>' +
         '<td>' + esc(t.conditions.core || '–') + '</td>' +
         '<td>' + esc(t.conditions.recommended || '–') + '</td>' +
         '<td>' + esc(t.conditions.note || '–') + '</td></tr>';
@@ -841,8 +886,9 @@
         (singleRows.length ? matrixTable(school, singleRows, targets)
           : '<p class="hint">' + (cmp.singleMissing.length ? '필터에 맞는 과목이 없습니다.' : '한 곳만 요구하면서 미개설인 과목은 없습니다.') + '</p>') + '</details>' +
       supplementBlock(cmp.commonMissing.map(function (r) { return r.label; }), school) +
-      (conditions ? '<h3 class="card-h" id="condBlock">모집단위별 이수 조건 <span class="muted small">(과목 표와 별도)</span></h3>' +
-        '<div class="table-wrap"><table class="subj compact"><thead><tr><th>모집단위</th><th>핵심 조건 원문</th><th>권장 조건 원문</th><th>비고</th></tr></thead><tbody>' +
+      (conditions ? '<h3 class="card-h" id="condBlock">모집단위별 이수 조건 <span class="muted small">(과목 표와 별도)</span> ' + termBtn('이수 조건') + '</h3>' +
+        '<p class="hint">모집단위 아래 ‘과목 개수’는 이 학교 <b>개설 과목 기준</b>의 자동 판정입니다. 서술형 조건은 개별 확인으로 두고 원문을 함께 적었습니다.</p>' +
+        '<div class="table-wrap"><table class="subj compact condtbl"><thead><tr><th>모집단위 · 과목 개수</th><th>핵심 조건 원문</th><th>권장 조건 원문</th><th>비고</th></tr></thead><tbody>' +
         conditions + '</tbody></table></div>' : '') +
       '<h3 class="card-h">학년별 모수 · 1등급 예상</h3>' + studentsBlock(school) +
       subjectsBlock(school) +
@@ -1040,6 +1086,11 @@
       return '<tr><td><b>' + esc(c.uniName) + '</b><div class="muted small">' + esc(c.unitName) + '</div></td>' +
         '<td>' + c.coreSum.met + '<small class="muted"> / ' + c.coreSum.total + '</small></td>' +
         '<td>' + c.recSum.met + '<small class="muted"> / ' + c.recSum.total + '</small></td>' +
+        '<td>' + ((c.condSum && (c.condSum.met + c.condSum.short))
+          ? '<span class="cond-mini' + (c.condSum.short ? ' is-short' : ' is-ok') + '">' +
+            c.condSum.met + '/' + (c.condSum.met + c.condSum.short) + ' 조건 충족</span>' +
+            (c.condSum.manual + c.condSum.credits ? '<div class="muted small">개별 확인 ' + (c.condSum.manual + c.condSum.credits) + '</div>' : '')
+          : '<span class="muted">–</span>') + '</td>' +
         '<td>' + addable + '</td><td>' + path + '</td></tr>';
     }).join('');
 
@@ -1054,6 +1105,11 @@
       }
       return '<details class="fold"><summary>' + esc(c.uniName) + ' ' + esc(c.unitName) +
         ' <span class="muted small">핵심 ' + c.coreSum.met + '/' + c.coreSum.total + ' · 권장 ' + c.recSum.met + '/' + c.recSum.total + '</span></summary>' +
+        (c.conds && c.conds.length
+          ? '<div class="cov-line cov-cond"><b>이수 조건</b> ' + c.conds.map(function (x) {
+              return '<span class="cov-cond-item">' + esc(x.cond ? x.cond.label : '') + ' ' + condChip(x) + '</span>';
+            }).join(' ') + '</div>'
+          : '') +
         (c.core.length ? '<div class="cov-line"><b>핵심</b> ' + badges(c.core) + '</div>' : '') +
         (c.rec.length ? '<div class="cov-line"><b>권장</b> ' + badges(c.rec) + '</div>' : '') +
         '</details>';
@@ -1061,8 +1117,9 @@
 
     return '<h3 class="card-h">희망 모집단위 대비 확보 시뮬레이션</h3>' +
       '<div class="table-wrap"><table class="subj compact plan-cov"><thead><tr><th>희망 모집단위</th><th>핵심 확보</th><th>권장 확보</th>' +
-      '<th>추가하면 확보</th><th>보완 경로 필요</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
-      '<p class="hint">‘추가 가능’은 이 학교에 개설되어 있고 계획에만 없는 과목입니다. ‘보완 경로 필요’는 학교에 없어 공동교육과정·온라인학교로 확인할 과목입니다.</p>' +
+      '<th>이수 조건</th><th>추가하면 확보</th><th>보완 경로 필요</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '<p class="hint">‘추가 가능’은 이 학교에 개설되어 있고 계획에만 없는 과목입니다. ‘보완 경로 필요’는 학교에 없어 공동교육과정·온라인학교로 확인할 과목입니다. ' +
+        '‘이수 조건’(계획 기준)은 숫자로 적힌 조건을 <b>지금 계획에 담은 과목</b>으로 다시 계산한 값입니다(서술형은 개별 확인).</p>' +
       detail;
   }
 

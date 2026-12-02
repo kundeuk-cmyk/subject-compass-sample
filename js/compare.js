@@ -115,6 +115,8 @@
         recSum: m.recSum,
         totalSum: m.totalSum,
         pct: pct,
+        conds: m.conds || [],
+        condSum: m.condSum || null,
         answerMerged: !!(t.unit && t.unit.answerMerged),
         conditions: {
           core: normLabel(t.unit && t.unit.core),

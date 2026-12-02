@@ -198,18 +198,18 @@ def main():
       return {region:r.region, ids:r.list.map(function(i){return i.id;})};
     })())""")
     check('서울 학교는 서울·전국 기관', seoul['region'] == '서울'
-          and 'sen-collacampus' in seoul['ids'] and 'classon' in seoul['ids'], seoul)
+          and 'sen-collacampus' in seoul['ids'] and 'hscredit-sido' in seoul['ids'], seoul)
     check('경기 기관은 제외', 'goe-online' not in seoul['ids'], seoul['ids'])
 
     gyeonggi = j("""JSON.stringify((function(){
       var s = Data.schools.filter(function(x){return x.area==='경기';})[0];
       return Remediation.forSchool(s).list.map(function(i){return i.id;});
     })())""")
-    check('경기 학교는 경기·전국 기관', 'goe-hagjeomje' in gyeonggi and 'classon' in gyeonggi, gyeonggi)
+    check('경기 학교는 경기·전국 기관', 'goe-coCurr' in gyeonggi and 'hscredit-sido' in gyeonggi, gyeonggi)
 
     s = j("JSON.stringify((function(){var sc=Data.schools.filter(function(x){return x.area==='서울';})[0];return {html: Remediation.cardsHtml(['미적분Ⅱ','세포와 물질대사'], sc, {}), id: sc.id};})())")
     check('미개설 과목별 보완 카드', 'rem-card' in s['html'] and '미적분Ⅱ' in s['html'] and '세포와 물질대사' in s['html'])
-    check('신청 시기·기관명 표시', '신청 시기' in s['html'] and '교실온닷' in s['html'])
+    check('신청 시기·기관명 표시', '신청 시기' in s['html'] and '고교학점제 공식 홈페이지' in s['html'])
     check('기관 공고 확인 필요 고지', '기관 공고 확인 필요' in s['html'])
     check('링크 죽었을 때 검색 대체 경로', '검색으로 찾기' in s['html'] and 'search.naver.com' in s['html'])
     check('새 창 + noopener', s['html'].count('rel="noopener noreferrer"') >= 2)

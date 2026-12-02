@@ -261,6 +261,9 @@
       return false;
     }
 
+    /* B-05 — 계획에 담은 과목을 기준으로 한 조건 판정 풀 */
+    var planPool = global.Condition ? global.Condition.poolOf(chosen) : [];
+
     var coverage = (targets || []).map(function (t) {
       var m = M.match(school, t.unit);
       function rows(list) {
@@ -282,10 +285,13 @@
           path: rs.filter(function (x) { return x.state === 'path'; }).length
         };
       }
+      var conds = global.Condition ? global.Condition.judgeUnit(t.unit, planPool) : [];
       return {
         uniName: t.uni ? t.uni.name : '',
         unitName: (t.unit && t.unit.unit) || '(모집단위 미기재)',
         core: core, rec: rec,
+        conds: conds,
+        condSum: global.Condition ? global.Condition.summary(conds) : null,
         coreSum: sum(core), recSum: sum(rec)
       };
     });

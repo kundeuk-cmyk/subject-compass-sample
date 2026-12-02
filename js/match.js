@@ -144,11 +144,18 @@
   function match(school, unit) {
     var core = judgeList(unit.coreSubjects, school);
     var rec = judgeList(unit.recSubjects, school);
+    /* B-05 — 모집단위의 정형 개수 조건을 '이 학교 개설 과목' 기준으로 판정 */
+    var conds = [];
+    if (global.Condition) {
+      conds = global.Condition.judgeUnit(unit, global.Condition.schoolPool(school));
+    }
     return {
       school: school,
       unit: unit,
       core: core,
       rec: rec,
+      conds: conds,
+      condSum: global.Condition ? global.Condition.summary(conds) : null,
       coreSum: summarize(core),
       recSum: summarize(rec),
       totalSum: summarize(core.concat(rec))
