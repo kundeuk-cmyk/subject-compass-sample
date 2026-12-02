@@ -144,7 +144,7 @@
     var note = document.getElementById('yearNote');
     if (note) {
       try {
-        note.innerHTML = school ? yearNotice(school) : '';
+        note.innerHTML = school ? (yearNotice(school) + curriculumNote(school)) : '';
       } catch (e) {
         note.innerHTML = '';
       }
@@ -174,6 +174,13 @@
     return '<span class="src-tag is-warn">입학년도 미확인</span>';
   }
 
+  /* 2015 개정 교육과정 적용 대상(2024학년도 입학생)은 화면에서 한 줄로 알린다 */
+  function curriculumNote(school) {
+    if (!school || !school.cohortYear) return '';
+    if (String(school.cohortYear) !== '2024') return '';
+    return '<div class="hint year-cur">2024학년도 입학생은 2015 개정 교육과정 편제입니다(2028 대입 대상 아님).</div>';
+  }
+
   function yearHeader(school) {
     if (!school) return '';
     if (school._uploaded) {
@@ -181,7 +188,7 @@
         '<span class="muted">PDF에서 읽은 편제표 기준입니다</span></div>';
     }
     return '<div class="year-line"><span>입학년도</span><div class="filter-row">' + UI.yearPills(school) + '</div>' +
-      yearTag(school) + '</div>';
+      yearTag(school) + '</div>' + curriculumNote(school);
   }
 
   /* 연도에 따른 안내 — 미공시·미확인·불러오는 중 */
