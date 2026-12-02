@@ -253,6 +253,82 @@ def main():
     check('다중 비교(2개 모집단위) 렌더 데이터', out4['targets'] == 2 and out4['rows'] >= 0, out4['targets'])
     check('수강 계획 URL 직렬화 왕복', out4['back'] == [0, 2, 5], out4)
 
+    print('[입학년도 버전 공존 — 2024·2025·2026·2027]')
+    detail_all = {}
+    for area, slug in meta['areaSlug'].items():
+        for s in json.load(open(os.path.join(BASE, 'data', 'schools', slug + '.json'), encoding='utf-8'))['schools']:
+            detail_all[s['id']] = s
+    bad_years, empty_v, base_dup, count_mismatch = [], [], [], 0
+    ver_schools = 0
+    per_year = {}
+    for s in detail_all.values():
+        vers = s.get('versions') or {}
+        if vers:
+            ver_schools += 1
+        years = set(str(s.get('cohortYear') or '')) and ({str(s['cohortYear'])} if s.get('cohortYear') else set())
+        for y, v in vers.items():
+            if y not in ('2024', '2025', '2026', '2027'):
+                bad_years.append((s['name'], y))
+            if not v.get('subs'):
+                empty_v.append((s['name'], y))
+            if s.get('cohortYear') and str(s['cohortYear']) == y:
+                base_dup.append((s['name'], y))
+            per_year[y] = per_year.get(y, 0) + 1
+        cy = set(s.get('cohortYears') or [])
+        expect = set(vers) | ({str(s['cohortYear'])} if s.get('cohortYear') else set())
+        if cy != expect:
+            count_mismatch += 1
+    check('연도 버전을 가진 학교 %d교' % ver_schools, ver_schools > 800, ver_schools)
+    check('버전 연도는 2024~2027만', not bad_years, bad_years[:3])
+    check('빈 버전 없음', not empty_v, empty_v[:3])
+    check('기본 연도와 중복 저장 없음', not base_dup, base_dup[:3])
+    check('cohortYears == cohortYear + versions', count_mismatch == 0, count_mismatch)
+    check('연도별 버전 학교 수 2025·2026 각 900교 이상',
+          per_year.get('2025', 0) + sum(1 for s in detail_all.values() if s.get('cohortYear') == '2025') >= 900
+          and per_year.get('2026', 0) + sum(1 for s in detail_all.values() if s.get('cohortYear') == '2026') >= 900,
+          per_year)
+    cnt = {}
+    for s in detail_all.values():
+        for y in (s.get('cohortYears') or []):
+            cnt[y] = cnt.get(y, 0) + 1
+    check('색인 meta.cohortCount == 상세 집계', meta.get('cohortCount') == cnt, (meta.get('cohortCount'), cnt))
+    check('색인 ym 비트 == cohortYears', all(
+        (row.get('ym') or 0) == sum(1 << (int(y) - 2023) for y in (detail_all.get(row['id'], {}).get('cohortYears') or [])
+                                      if 2023 <= int(y) <= 2029)
+        for row in rows))
+
+    ctx.eval(js('cohort.js'))
+    ctx.eval('''
+      window.Cohort = Cohort;
+      var multiId = null, missId = null, baseId = null;
+      Object.keys(DETAILS).forEach(function (id) {
+        var d = JSON.parse(DETAILS[id]);
+        if (!multiId && d.versions && Object.keys(d.versions).length && d.cohortYear)
+          multiId = id;
+        if (!missId && d.cohortYear === '2025' && d.versions && !d.versions['2027'] && d.subjects && d.subjects.length)
+          missId = id;
+      });
+      var dm = JSON.parse(DETAILS[multiId]); dm._detail = true;
+      var dmiss = JSON.parse(DETAILS[missId]); dmiss._detail = true;
+      var vy = Object.keys(dm.versions)[0];
+      var rVer = Cohort.resolve(dm, vy);
+      var rBase = Cohort.resolve(dm, dm.cohortYear);
+      var rMiss = Cohort.resolve(dmiss, '2027');
+      var before = dm.subjects.length;
+      var ap = Cohort.apply(dm, vy);
+      var outC = { multi: dm.name, vy: vy, verKind: rVer.kind, verN: (rVer.subjects || []).length,
+        storedN: dm.versions[vy].subs.length, baseKind: rBase.kind, baseN: (rBase.subjects || []).length,
+        missKind: rMiss.kind, missShown: rMiss.shown || null, missAlt: rMiss.alternatives,
+        appliedN: (ap.subjects || []).length, originalN: dm.subjects.length, before: before };
+    ''')
+    outC = json.loads(ctx.eval('JSON.stringify(outC)'))
+    check('연도 버전 조회(version kind)', outC['verKind'] == 'version', outC)
+    check('버전 과목 수 == 저장 항목 수', outC['verN'] == outC['storedN'] and outC['verN'] > 0, outC)
+    check('기본 연도 조회(base kind)', outC['baseKind'] == 'base', outC['baseKind'])
+    check('원본 학교 객체는 그대로', outC['originalN'] == outC['before'], outC)
+    check('미공시 연도는 대체 조회(missing)', outC['missKind'] == 'missing' and outC['missShown'], outC)
+    check('대체 연도에 확인 연도 목록 제공', isinstance(outC['missAlt'], list) and len(outC['missAlt']) >= 1, outC['missAlt'])
+
     print('[금지 어휘 · 근거]')
     blob = open(os.path.join(BASE, 'data', 'schools_index.json'), encoding='utf-8').read()
     for area, slug in meta['areaSlug'].items():

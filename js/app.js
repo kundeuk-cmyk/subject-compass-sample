@@ -18,6 +18,7 @@
     state: {
       mode: 'school',
       schoolId: null,
+      year: '2025',        /* 요청한 입학년도(2025·2026·2027) — 실제 표시 연도는 Cohort 가 정한다 */
       uniName: null,
       unitKey: null,
       targets: [],
@@ -40,6 +41,7 @@
   function syncUIState() {
     global.UI.state.mode = App.state.mode;
     global.UI.state.schoolId = App.state.schoolId;
+    global.UI.state.year = App.state.year;
     global.UI.state.targets = App.state.targets;
     global.UI.state.uniName = App.state.uniName;
     global.UI.state.unitKey = App.state.unitKey;
@@ -133,6 +135,7 @@
   function refreshPanels() {
     App.state.planTargets = planTargetRefs();
     global.UI.state.planTargets = App.state.planTargets;
+    if (global.UI.renderYearBar) global.UI.renderYearBar();
     var tabs = document.getElementById('viewTabs');
     if (tabs) tabs.hidden = !App.currentSchool() || App.state.mode === 'reverse';
     if (App.state.view === 'plan') global.UI.renderPlan();
@@ -144,6 +147,7 @@
     global.Store.saveSelection({
       mode: App.state.mode,
       schoolId: App.state.schoolId,
+      year: App.state.year,
       targets: App.state.targets,
       plan: App.state.plan,
       view: App.state.view,
@@ -158,13 +162,52 @@
   }
 
   App.currentSchool = function () {
+    var base = null;
     if (App.state.schoolId && String(App.state.schoolId).indexOf('pdf:') === 0) {
       for (var i = 0; i < App.uploaded.length; i++) {
-        if (App.uploaded[i].id === App.state.schoolId) return App.uploaded[i];
+        if (App.uploaded[i].id === App.state.schoolId) { base = App.uploaded[i]; break; }
       }
     }
-    return global.Data.bySchoolId[App.state.schoolId] || null;
+    if (!base) base = global.Data.bySchoolId[App.state.schoolId] || null;
+    if (!base) return null;
+    if (global.Cohort) return global.Cohort.apply(base, App.state.year);
+    return base;
   };
+
+  /* 입학년도 전환 — 요청 연도를 바꾸고, 수강 계획 인덱스는 과목 이름으로 옮긴다 */
+  App.setYear = function (year) {
+    year = String(year || '');
+    if (!/^20\d\d$/.test(year) || year === App.state.year) return;
+    var prev = App.currentSchool();
+    App.state.year = year;
+    if (App.state.schoolId) {
+      var base = global.Data.bySchoolId[App.state.schoolId];
+      if (base && global.Cohort) {
+        var next = global.Cohort.apply(base, year);
+        App.state.plan = remapPlan(prev, next, App.state.plan);
+      }
+    }
+    updateResult();
+    setView(App.state.view);
+    if (global.UI && global.UI.renderYearBar) global.UI.renderYearBar();
+  };
+
+  /* 연도를 바꾸면 과목 목록 인덱스가 달라진다 — 이름이 같은 과목으로 계획을 옮긴다 */
+  function remapPlan(prev, next, plan) {
+    if (!plan || !plan.length) return [];
+    var oldList = (prev && prev.subjects) || [];
+    var newList = (next && next.subjects) || [];
+    var idx = {};
+    newList.forEach(function (x, i) { if (x && x.name) idx[global.Match.keyOf(x.name)] = i; });
+    var out = [];
+    plan.forEach(function (i) {
+      var x = oldList[i];
+      if (!x || !x.name) return;
+      var k = global.Match.keyOf(x.name);
+      if (idx[k] != null && out.indexOf(idx[k]) === -1) out.push(idx[k]);
+    });
+    return out;
+  }
 
   App.selectSchool = function (id) {
     if (App.state.schoolId !== id) {
@@ -327,6 +370,7 @@
     var p = [];
     if (App.state.mode === 'reverse') p.push('m=reverse');
     if (App.state.schoolId) p.push('s=' + encodeURIComponent(App.state.schoolId));
+    if (App.state.year && App.state.year !== '2025') p.push('y=' + encodeURIComponent(App.state.year));
     if (App.state.targets.length) {
       p.push('u=' + App.state.targets.map(targetToParam).filter(Boolean).join(','));
     }
@@ -363,6 +407,8 @@
       if (global.Data.bySchoolId[s]) out.schoolId = s;
       else out.errors.push('school');
     }
+    var yy = q.get('y');
+    if (yy && /^20\d\d$/.test(yy)) out.year = yy;
     var u = q.get('u');
     if (u) {
       out.targets = [];
@@ -393,6 +439,7 @@
     var u = readUrl();
     if (u.mode) App.state.mode = u.mode;
     if (u.schoolId) App.state.schoolId = u.schoolId;
+    if (u.year) App.state.year = u.year;
     if (u.targets && u.targets.length) App.state.targets = u.targets.slice(0, MAX_TARGETS);
     if (u.plan) App.state.plan = u.plan;
     if (u.view) App.state.view = u.view;
@@ -784,6 +831,17 @@
       }
     });
 
+    /* 입학년도 선택기 · 미공시 안내의 대체 조회 버튼 */
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-year]');
+      if (b) {
+        App.setYear(b.getAttribute('data-year'));
+        return;
+      }
+      var f = e.target.closest('[data-year-fallback]');
+      if (f) App.setYear(f.getAttribute('data-year-fallback'));
+    });
+
     /* 인쇄(E3): 접힌 비교 표를 펼쳐서 출력 */
     window.addEventListener('beforeprint', function () {
       closeTerm();
@@ -829,6 +887,7 @@
         }
       }
       if (sel.schoolId && global.Data.bySchoolId[sel.schoolId]) App.state.schoolId = sel.schoolId;
+      if (sel.year && /^20\d\d$/.test(String(sel.year))) App.state.year = String(sel.year);
       if (Array.isArray(sel.plan)) App.state.plan = sel.plan;
       if (sel.view === 'plan' || sel.view === 'path') App.state.view = sel.view;
       if (sel.matrix && sel.matrix.filter) App.state.matrix.filter = sel.matrix.filter;
@@ -875,6 +934,7 @@
     global.Data.load().then(function () {
       global.UI.renderAreas();
       global.UI.renderDistricts();
+      if (global.UI.renderYearBar) global.UI.renderYearBar();
       global.UI.renderSchoolList();
       global.UI.renderUniSelect();
       global.UI.renderUnitSelect();

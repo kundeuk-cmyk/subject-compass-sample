@@ -257,7 +257,7 @@ def main():
                 r['file'] = c['title']
                 rec['reparsed'].append({'file': c['title'], 'bytes': len(raw), 'sha1': hashlib.sha1(raw).hexdigest()[:12],
                                         'status': r['status'], 'subjects': len(r.get('subjects') or {}),
-                                        'cohortYear': r.get('cohortYear')})
+                                        'cohortYear': r.get('cohortYear'), 'path': path})
                 old_pub = pub.get(key)
                 if old_pub and r.get('subjects'):
                     add, rem, chg = subjects_diff(old_pub.get('subjects'), r['subjects'])
@@ -287,9 +287,86 @@ def main():
             man_schools[c['id']] = [{'title': f['title'], 'bytes': None} for f in c.get('filesNow', [])]
         man['updatedAt'] = report['generatedAt']
         json.dump(man, open(man_path, 'w'), ensure_ascii=False, indent=1)
+        n = archive_years(changes)
+        print(f'연도별 버전 아카이브 — {n}교에 연도 추가·보강')
 
     print(f'확인 {checked}교 · 변경 없음 {unchanged}교 · 변경 {len(changes)}교 · 실패 {len(failures)}교 · 예산 미확인 {len(skipped)}교')
     print('리포트', os.path.join(d, 'diff_report.md'))
+
+
+def archive_years(changes):
+    """새로 받은 공시 파일에서 읽은 입학년도별 편제를 배포 데이터의 `versions` 에 **누적**한다.
+
+    원칙
+      · 기존 연도 데이터는 지우지 않는다. 같은 연도의 새 읽기가 더 나은 경우(부분 → 완전)만 보강한다.
+      · 기본 버전(cohortYear)은 건드리지 않는다 — 기본이 바뀌는 경우는 diff 리포트로만 알리고
+        사람이 확인한 뒤 별도 빌드(30_build_versions.py)로 반영한다.
+      · 표제를 잘못 읽은 연도(2024~2027 밖)는 담지 않는다.
+    """
+    import cohortdocs
+    import cohort_store
+    v30 = load_module('v30r', os.path.join(BASE, 'scripts', '30_build_versions.py'))
+    subj = json.load(open(os.path.join(DATA, 'subjects.json'), encoding='utf-8'))
+    dict_keys = {v30.key_of(x['name']) for x in subj['subjects']}
+    v30._init(dict_keys)
+
+    by_area = {}
+    for c in changes:
+        paths = [r.get('path') for r in (c.get('reparsed') or [])
+                 if r.get('path') and os.path.exists(r['path'])]
+        if paths:
+            by_area.setdefault(c['area'], []).append((c, paths))
+
+    written = 0
+    for area, items in by_area.items():
+        doc = cohort_store.load_area(area)
+        smap = {s['id']: s for s in doc['schools']}
+        for c, paths in items:
+            s = smap.get(c['id'])
+            if not s:
+                continue
+            got, seen = {}, set()
+            for p in paths:
+                try:
+                    vs = cohortdocs.doc_versions(p, os.path.splitext(p)[1])
+                except Exception:
+                    continue
+                for y, d in vs.items():
+                    if y not in v30.YEARS:
+                        continue
+                    seen.add(y)
+                    subs = v30.clean(d.get('subjects'), v30.DICT_KEYS)
+                    if len(subs) < v30.MIN_SUBJECTS:
+                        continue
+                    with_terms = sum(1 for x in subs if x['terms'])
+                    known = sum(1 for x in subs if v30.subjectdict.is_known(x['name']))
+                    old = got.get(y)
+                    if old and (old['with_terms'], old['known'], len(old['subjects'])) >= (with_terms, known, len(subs)):
+                        continue
+                    st = 'verified' if known >= v30.VERIFIED_SUBJECTS and with_terms >= 5 else 'partial'
+                    reason = '' if st == 'verified' else '%s학년도 입학생 편제표 일부만 인식(과목 %d개)' % (y, len(subs))
+                    got[y] = {'st': st, 'r': reason, 'f': os.path.basename(p), 'subjects': subs,
+                              'with_terms': with_terms, 'known': known}
+            if not got:
+                continue
+            base_year = s.get('cohortYear')
+            cur = cohort_store.decode_versions(doc, s)
+            keep = {}
+            for y, v in got.items():
+                if base_year and str(base_year) == y:
+                    continue
+                if y in cur and cur[y].get('st') == 'verified':
+                    continue
+                keep[y] = v
+            if not keep:
+                continue
+            cohort_store.set_versions(doc, s, keep, seen=seen, base_year=base_year)
+            written += 1
+        cohort_store.save_area(area, doc)
+    if written:
+        cnt = cohort_store.refresh_index()
+        print('연도별 학교 수:', cnt)
+    return written
 
 
 def write_report(d, report, year):

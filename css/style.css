@@ -121,6 +121,25 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .pill{border:1px solid var(--line);background:#fff;color:var(--ink-2);font-size:12.2px;padding:6px 11px;border-radius:999px;cursor:pointer;transition:.15s}
 .pill:hover{border-color:#c9d2f5;color:var(--brand)}
 .pill.is-on{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+.pill.is-na{color:#9aa3bb;border-style:dashed;background:#fbfbfd}
+.pill.is-na:hover{border-color:var(--line);color:#9aa3bb}
+
+/* ---------- 입학년도 선택기 ---------- */
+.year-bar{background:#f6f8ff;border:1px solid #e3e9ff;border-radius:12px;padding:9px 10px 3px;margin:2px 0 10px}
+.yb-head{display:flex;align-items:baseline;gap:8px;justify-content:space-between;flex-wrap:wrap;margin-bottom:6px}
+.yb-label{font-size:12.4px;color:var(--ink-2)}
+.year-bar .filter-row{margin-bottom:6px}
+.year-pill small{font-weight:600;opacity:.75;margin-left:3px}
+.year-line{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:2px 0 8px;font-size:11.8px;color:var(--muted)}
+.year-line .filter-row{margin:0}
+.year-line .pill{font-size:11.4px;padding:3px 9px}
+.year-miss{border-color:#f0d7a8}
+.year-note .warn-box,.year-note .info-box{margin:4px 0 8px;font-size:11.8px}
+.year-note:empty{display:none}
+.year-miss .ym-act{margin-top:6px;display:flex;gap:6px;flex-wrap:wrap}
+.year-miss .btn{font-size:11.8px;padding:4px 10px}
+.src-tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:999px;background:#eef2ff;color:#4353a8;margin-left:6px}
+.src-tag.is-warn{background:#fdf3e0;color:#8a6212}
 .hint{font-size:11.8px;color:var(--muted)}
 
 /* ---------- school list ---------- */

@@ -83,6 +83,14 @@
       <div class="col col-school">
         <div class="card">
           <h2 class="card-h">학교 찾기</h2>
+          <div class="year-bar" id="yearBar">
+            <div class="yb-head">
+              <b class="yb-label">입학년도</b>
+              <span class="hint" id="yearHint">2028 대입 대상은 2025학년도 입학생입니다</span>
+            </div>
+            <div class="filter-row" id="yearRow" role="group" aria-label="입학년도 선택"></div>
+            <div id="yearNote" class="year-note"></div>
+          </div>
           <div class="field">
             <input type="search" id="q" placeholder="학교명으로 검색 (예: 대원외고, 휘문고)" autocomplete="off" aria-label="학교명 검색">
           </div>
@@ -334,16 +342,17 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="term-pop" id="termPop" role="tooltip" hidden></div>
 
-<script src="js/store.js?v=20261202a"></script>
-<script src="js/data.js?v=20261202a"></script>
-<script src="js/match.js?v=20261202a"></script>
-<script src="js/compare.js?v=20261202a"></script>
-<script src="js/remediation.js?v=20261202a"></script>
-<script src="js/simulate.js?v=20261202a"></script>
-<script src="js/ui.js?v=20261202a"></script>
-<script src="js/pdf-upload.js?v=20261202a"></script>
-<script src="js/wizard.js?v=20261202a"></script>
-<script src="js/ai.js?v=20261202a"></script>
-<script src="js/app.js?v=20261202a"></script>
+<script src="js/store.js?v=20261202c"></script>
+<script src="js/data.js?v=20261202c"></script>
+<script src="js/match.js?v=20261202c"></script>
+<script src="js/cohort.js?v=20261202c"></script>
+<script src="js/compare.js?v=20261202c"></script>
+<script src="js/remediation.js?v=20261202c"></script>
+<script src="js/simulate.js?v=20261202c"></script>
+<script src="js/ui.js?v=20261202c"></script>
+<script src="js/pdf-upload.js?v=20261202c"></script>
+<script src="js/wizard.js?v=20261202c"></script>
+<script src="js/ai.js?v=20261202c"></script>
+<script src="js/app.js?v=20261202c"></script>
 </body>
 </html>

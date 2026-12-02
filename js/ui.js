@@ -117,6 +117,104 @@
       '</div>';
   }
 
+  /* ---------- 입학년도 선택기(2025·2026·2027 입학생) ---------- */
+  function currentYear() {
+    return (global.App && global.App.state && global.App.state.year) || '2025';
+  }
+
+  UI.yearPills = function (school) {
+    var cur = currentYear();
+    var counts = (global.Data.meta.schools || {}).cohortCount || {};
+    var C = global.Cohort;
+    return (C ? C.YEARS : ['2025', '2026', '2027']).map(function (y) {
+      var has = school ? (C ? C.has(school, y) : true) : !!counts[y];
+      var cls = 'pill year-pill' + (cur === y ? ' is-on' : '') + (has ? '' : ' is-na');
+      var tail = school ? '' : (counts[y] ? ' <small>' + counts[y] + '</small>' : '');
+      return '<button class="' + cls + '" data-year="' + y + '" type="button" aria-pressed="' +
+        (cur === y) + '" title="' + y + '학년도 입학생 편제표' + (has ? '' : ' — 확인된 편제표 없음') + '">' +
+        y + '학년도' + tail + '</button>';
+    }).join('');
+  };
+
+  UI.renderYearBar = function () {
+    var row = document.getElementById('yearRow');
+    if (!row) return;
+    var school = (global.App && global.App.currentSchool) ? global.App.currentSchool() : null;
+    row.innerHTML = UI.yearPills(school);
+    var note = document.getElementById('yearNote');
+    if (note) {
+      try {
+        note.innerHTML = school ? yearNotice(school) : '';
+      } catch (e) {
+        note.innerHTML = '';
+      }
+    }
+    var hint = document.getElementById('yearHint');
+    if (!hint) return;
+    if (!school) {
+      var c = (global.Data.meta.schools || {}).cohortCount || {};
+      hint.textContent = '연도별 편제 확인 학교 — 2025학년도 ' + (c['2025'] || 0) + '교 · 2026학년도 ' +
+        (c['2026'] || 0) + '교 · 2027학년도 ' + (c['2027'] || 0) + '교';
+    } else if (school.yearPending) {
+      hint.textContent = '선택한 연도의 편제를 불러오는 중입니다…';
+    } else if (school.yearUnknown) {
+      hint.textContent = '공시 표제에서 입학년도를 확인하지 못한 학교입니다';
+    } else if (school.yearFallback) {
+      hint.textContent = currentYear() + '학년도 편제표가 없어 ' + school.yearShown + '학년도로 대체 조회 중';
+    } else {
+      hint.textContent = school.cohortYear ? school.cohortYear + '학년도 입학생 편제 기준' : '입학년도를 선택하세요';
+    }
+  };
+
+  function yearTag(school) {
+    if (school.yearPending) return '<span class="src-tag is-warn">불러오는 중</span>';
+    if (school.yearUnknown) return '<span class="src-tag is-warn">입학년도 미확인</span>';
+    if (school.yearFallback) return '<span class="src-tag is-warn">' + esc(school.yearShown || '') + '학년도 기준(대체)</span>';
+    if (school.cohortYear) return '<span class="src-tag">' + esc(school.cohortYear) + '학년도 입학생</span>';
+    return '<span class="src-tag is-warn">입학년도 미확인</span>';
+  }
+
+  function yearHeader(school) {
+    if (!school) return '';
+    if (school._uploaded) {
+      return '<div class="year-line"><span>입학년도</span>' + yearTag(school) +
+        '<span class="muted">PDF에서 읽은 편제표 기준입니다</span></div>';
+    }
+    return '<div class="year-line"><span>입학년도</span><div class="filter-row">' + UI.yearPills(school) + '</div>' +
+      yearTag(school) + '</div>';
+  }
+
+  /* 연도에 따른 안내 — 미공시·미확인·불러오는 중 */
+  function yearNotice(school) {
+    if (!school || school._uploaded) return '';
+    var C = global.Cohort;
+    if (school.yearPending) {
+      return '<div class="info-box">선택한 입학년도의 편제표를 불러오는 중입니다. 잠시만 기다려 주세요…</div>';
+    }
+    if (school.yearUnknown) {
+      return '<div class="info-box"><b>입학년도 미확인</b> — 공시 첨부의 편제표에서 입학년도 표제를 확인하지 못했습니다. ' +
+        '학교가 공시한 편제 내용을 그대로 보여 드리며, 특정 입학년도의 편제라고 단정하지 않습니다.' +
+        (C && C.yearsOf(school).length ? ' 아래에서 확인된 연도를 고를 수 있습니다.' : '') + '</div>';
+    }
+    if (school.yearFallback) {
+      var req = currentYear();
+      var seen = !!school.yearSeen;
+      var all = (school.cohortYears || []).slice();
+      if (!all.length) all = (global.Cohort ? global.Cohort.yearsOf(school) : []);
+      var alts = all.filter(function (y) { return y !== school.yearShown; });
+      return '<div class="warn-box year-miss"><b>' + req + '학년도 입학생 편제표 ' +
+        (seen ? '는 공시 첨부에서 읽지 못했습니다' : '미공시') + '</b> — 확인된 <b>' + esc(school.yearShown) +
+        '학년도 입학생</b> 편제표 기준으로 대체 조회하고 있습니다. ' +
+        '<span class="muted">(확인된 연도: ' + esc(all.join('·') || school.yearShown) + ')</span>' +
+        '<div class="ym-act"><button class="btn btn-line" type="button" data-year-fallback="' + esc(school.yearShown) + '">' +
+        esc(school.yearShown) + '학년도로 보기</button>' + (alts.length ? '<span class="hint">다른 확인 연도: ' +
+        alts.map(function (y) { return '<button class="btn btn-ghost" type="button" data-year="' + esc(y) + '">' + esc(y) + '학년도</button>'; }).join(' ') + '</span>' : '') +
+        '</div></div>';
+    }
+    return '';
+  }
+  UI.yearHeader = yearHeader;
+
   /* ---------- 필터 ---------- */
   /* ① 시·도 — 전국 16개 조회 지역(광주·전남은 2026년 행정통합으로 한 지역) */
   UI.renderAreas = function () {
@@ -155,6 +253,16 @@
   var LIST_PAGE = 60;
   UI.listLimit = LIST_PAGE;
 
+  /* 여러 입학년도 편제를 함께 가진 학교는 목록에서 표시한다(2개년 이상) */
+  function yearCountBadge(s) {
+    var m = s.ym;
+    if (typeof m !== 'number') return '';
+    var n = 0;
+    for (var i = 0; i < 7; i++) if (m & (1 << i)) n++;
+    if (n < 2) return '';
+    return '<span class="src-tag" title="입학년도별 편제를 ' + n + '개년 확인했습니다">' + n + '개년</span>';
+  }
+
   UI.renderSchoolList = function (opts) {
     var list = document.getElementById('schoolList');
     var rows = global.Data.schoolsFiltered();
@@ -176,6 +284,7 @@
       return '<li class="' + cls + '" data-id="' + esc(s.id) + '" role="option" tabindex="0" aria-selected="' +
         (UI.state.schoolId === s.id) + '">' +
         '<span class="nm" title="' + esc(s.name + ' · ' + s.address) + '">' + esc(s.name) + '</span>' +
+        yearCountBadge(s) +
         statusBadge(s.dataStatus) +
         '</li>';
     });
@@ -392,8 +501,9 @@
         ' <span class="muted">(' + esc(school.area) + ' ' + esc(school.district) + ' · ' + esc(school.subkind || school.kind) + ')</span>' + statusBadge(school.dataStatus) + '</div>' +
       '<div class="rh-line"><b>조회 방식</b> ' + (mode === 'reverse' ? '대학·학과 → 고교 찾기' : '학교 → 대학') +
         ' · <b>희망 모집단위</b> ' + list.length + '개</div>' +
-      '<div class="rh-line"><b>데이터 기준</b> ' + esc(school.cohortYear ? school.cohortYear + '학년도 입학생' : '2025학년도 입학생(2028 대입)') +
-        ' 편제 · 학교알리미 2026 공시 · 대교협 2028 자료집</div>' +
+      '<div class="rh-line"><b>데이터 기준</b> ' + (school.cohortYear ? esc(school.cohortYear + '학년도 입학생') : '입학년도 미확인') +
+        ' 편제' + (school.yearFallback ? ' (요청 ' + esc(currentYear()) + '학년도 편제표 미공시 · 확인된 ' + esc(school.yearShown || '') + '학년도로 대체)' : '') +
+        ' · 학교알리미 2026 공시 · 대교협 2028 자료집</div>' +
       '<div class="rh-line"><b>조회 기준일</b> ' + iso + '</div>' +
       '</div>';
   }
@@ -460,7 +570,7 @@
     var r = UI.state.result;
 
     if (mode !== 'reverse' && targetRefs().length > 1) {
-      var school = global.Data.bySchoolId[UI.state.schoolId] || null;
+      var school = (global.App && global.App.currentSchool) ? global.App.currentSchool() : (global.Data.bySchoolId[UI.state.schoolId] || null);
       if (school) {
         body.innerHTML = renderCompareBody(school, resolvedTargets());
         body.hidden = false;
@@ -525,7 +635,9 @@
       '<p class="notice-line"><b>편성 ≠ 개설</b> · 권장과목은 필수 이수 조건이 아닙니다. ' +
         '<a href="#about" class="print-hide">자세히</a>' +
         '<span class="muted"> 충족 수치는 과목 기준이며, 모집단위별 이수 조건은 아래 표와 별도로 적었습니다.</span></p>' +
+      yearHeader(s) +
       schoolSrcRow(s) +
+      yearNotice(s) +
       warn +
       '<div class="score-wrap">' +
         '<div class="score"><div class="k">핵심과목 충족 ' + termBtn('핵심과목') + '</div><div class="v">' + r.coreSum.met + '<small> / ' + r.coreSum.total + '</small></div>' + meter(r.coreSum) + '</div>' +
@@ -547,7 +659,7 @@
       renderFoot({ ai: true, copy: true }) +
       '<p class="src">출처: ' +
         (s.sourceFile ? '학교알리미 공시 2-가 「' + esc(s.sourceFile) + '」 · ' : '') +
-        (s.cohortYear ? esc(s.cohortYear) + '학년도 입학생 편제 기준 · ' : '') +
+        (s.cohortYear ? esc(s.cohortYear) + '학년도 입학생 편제 기준 · ' : '입학년도 미확인 편제 기준 · ') +
         (uni && uni.specStatus === 'specified_admission'
           ? '입학처 2028 권장과목 원문(' + esc(uni.sourceTitle || '') + ')'
           : '대교협 2028 자료집' + (uni && uni.sourcePage ? ' p.' + uni.sourcePage : '')) +
@@ -683,7 +795,9 @@
       '</div>' +
       '<p class="notice-line"><b>과목 기준</b>으로만 계산했습니다 · 모집단위별 이수 조건은 아래 <a href="#condBlock">조건 표</a>에 따로 적었습니다. ' +
         '<span class="muted">편성 ≠ 개설, 권장과목은 필수 이수 조건이 아닙니다.</span></p>' +
+      yearHeader(school) +
       schoolSrcRow(school) +
+      yearNotice(school) +
       (school.dataStatus === 'needs_manual'
         ? '<div class="warn-box"><b>이 학교는 공시 편제표 자동 인식이 되지 않았습니다.</b> ' + esc(school.reason || '') +
           '<div class="warn-act">' + schoolInfoButtons(school) + '</div></div>' : '') +

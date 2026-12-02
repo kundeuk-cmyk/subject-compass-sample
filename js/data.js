@@ -143,11 +143,13 @@
     if (Data.areaCache[area]) return Data.areaCache[area];
     var url = 'data/schools/' + areaSlug(area) + '.json';
     Data.areaCache[area] = fetchJson(url).then(function (doc) {
+      var vdict = doc.vdict || [];
       (doc.schools || []).forEach(function (full) {
         var sc = Data.bySchoolId[full.id];
         if (!sc) {
           sc = prep(full);
           sc._detail = true;
+          sc._vdict = vdict;
           Data.schools.push(sc);
           Data.bySchoolId[full.id] = sc;
           return;
@@ -155,6 +157,8 @@
         Object.keys(full).forEach(function (k) {
           if (k !== 'subjects') sc[k] = full[k];
         });
+        sc._vdict = vdict;
+        sc._dec = null;
         sc.subjects = full.subjects || [];
         sc._detail = true;
         var map = {};
