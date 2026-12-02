@@ -192,6 +192,8 @@ python3 scripts/30_build_versions.py --workers 2
 | Phase 2-B 브라우저 회귀 | `scripts/18_verify_phase2b_browser.py` | **80건 통과** |
 | **Phase 4 분할 데이터·매칭 엔진** | `scripts/28_verify_phase4.js.py` | **134건 통과**(색인↔상세 건수·상태 일치, 색인만으로 매칭·역방향, 3단 드릴다운, 연도 버전 해석·미공시 대체, 미접속 보완 경로 0건·보완 링크 검증, 이수 조건 개수 판정, 금지 어휘 0) |
 | **사용설명서·보완 경로·이수 조건** | `scripts/34_verify_guide_browser.py` | **53건 통과**(팝업 열기/✕·배경·ESC 닫기, 360px 넘침·내부 스크롤, 보완 경로 살아 있는 링크, 조건 개수 칩 표시, 콘솔 오류 0) |
+| **보완 경로 링크 생존** | `scripts/35_verify_remediation_links.py` | **40/40 통과**(`remediation.json`의 모든 기관·지역 URL 실제 요청) |
+| **라이브 배포본** | `scripts/36_verify_live.py` | **21건 통과**(GitHub Pages HTTP 200, 새 자산 로드, 팝업 열기/ESC, 조건 칩 렌더, 콘솔 오류 0) |
 | **Phase 4 실제 브라우저** | `scripts/29_verify_phase4_browser.py` | **32건 통과**(전국 1,811교, 비수도권 강원·부산 실조회, 1280·360px 가로 넘침 0, 콘솔 오류 0) |
 | **입학년도 3개년 전환** | `scripts/31_verify_cohort_browser.py` | **36건 통과**(선택기 기본값 2025, 2026 전환·과목 수 일치, `?y=` 복원, 미공시 안내·대체 버튼, 360px 넘침 0, 콘솔 오류 0) |
 | Phase 3 데이터·필터·시뮬레이터 | `scripts/22_verify_phase3.js.py` | 31건 통과(이력) |
