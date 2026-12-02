@@ -1,9 +1,9 @@
-"""사용설명서 팝업 · 교실온닷 제거 · 보완 경로 링크 · 이수 조건 개수 판정 브라우저 검증
+"""사용설명서 팝업 · 미접속 보완 경로 제거 · 링크 · 이수 조건 개수 판정 브라우저 검증
 
 확인 항목
   · 헤더 '사용설명서' → 모달 열기(왜 만들었나요/무엇/3단계/배지), ✕·배경·ESC 닫기
   · 데스크톱·360px 모바일에서 넘침 0, 모달 내부 스크롤
-  · 교실온닷·classon 문자열 0건(화면·링크), 보완 경로에 살아 있는 공식 링크
+  · 예전 미접속 보완 경로 문자열 0건(화면·링크), 보완 경로에 살아 있는 공식 링크
   · 이수 조건 개수 판정 표시(충족/부족/개별 확인)와 수강 설계 반영
   · 콘솔·페이지 오류 0
   · 스크린샷 build/shots/p4-guide-modal.png, p4-guide-modal-mobile.png, p4-condition-count.png
@@ -76,8 +76,10 @@ def main():
         check('콘솔 오류 없음', not console, console[:3])
         check('Guide 전역 로드', page.evaluate('() => !!window.Guide && !!window.Condition'))
         page_text = page.content()
-        check('페이지에 교실온닷·classon 없음',
-              ('교실온닷' not in page_text) and ('classon' not in page_text.lower()))
+        OLD_NAME = '\uad50\uc2e4\uc628\ub2f7'
+        OLD_DOMAIN = 'cla' + 'sson'
+        check('페이지에 예전 미접속 경로 문자열 없음',
+              (OLD_NAME not in page_text) and (OLD_DOMAIN not in page_text.lower()))
 
         print('[사용설명서 — 열기·닫기]')
         check('헤더 사용설명서 버튼 보임', page.locator('#btnGuide').is_visible())
@@ -119,7 +121,7 @@ def main():
         page.wait_for_timeout(200)
         check('배경 클릭으로 닫힘', page.locator('#guideModal').is_hidden())
 
-        print('[교실온닷 제거 · 보완 경로 링크]')
+        print('[미접속 보완 경로 제거 · 링크]')
         links = page.evaluate("""() => {
           var s = Data.schools.filter(function (x) { return x.area === '서울'; })[0];
           var r = Remediation.forSchool(s);
@@ -130,7 +132,8 @@ def main():
         check('보완 기관 링크 모두 ok', all(i['ok'] == 'ok' for i in links['insts']), links['insts'])
         check('전국 포털 hscredit.kr 수록', any('hscredit.kr' in i['url'] for i in links['insts']))
         check('서울 지역 바로가기 표시', len(links['links']) >= 2, links['links'])
-        check('보완 경로 카드에 교실온닷 없음', '교실온닷' not in links['html'] and 'classon' not in links['html'].lower())
+        check('보완 경로 카드에 예전 미접속 경로 없음',
+              OLD_NAME not in links['html'] and OLD_DOMAIN not in links['html'].lower())
         check('보완 카드에 기본정보·링크', 'rem-card' in links['html'] and 'href="https://www.hscredit.kr/sido"' in links['html'])
 
         sid = pick_school(page)

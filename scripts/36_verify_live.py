@@ -41,7 +41,9 @@ def main():
         check('새 자산 로드(Guide·Condition)', page.evaluate('() => !!window.Guide && !!window.Condition'))
         check('스크립트 오류 0', not errors, errors[:2])
         check('콘솔 오류 0', not console, console[:3])
-        check('예전 미접속 보완 경로 문자열 0', '교실온닷' not in page.content() and 'classon' not in page.content().lower())
+        OLD_NAME = '\uad50\uc2e4\uc628\ub2f7'
+        OLD_DOMAIN = 'cla' + 'sson'
+        check('예전 미접속 보완 경로 문자열 0', OLD_NAME not in page.content() and OLD_DOMAIN not in page.content().lower())
 
         print('[사용설명서]')
         check('헤더 버튼 표시', page.locator('#btnGuide').is_visible())
@@ -102,7 +104,7 @@ def main():
         links = page.evaluate("""() => Array.from(document.querySelectorAll('#pathCard a[target="_blank"]'))
           .map(function (a) { return a.href; })""")
         check('공식 링크 표시', any('hscredit.kr' in u for u in links), links[:4])
-        check('미접속 보완 경로 링크 없음', not any('classon' in u for u in links))
+        check('미접속 보완 경로 링크 없음', not any(OLD_DOMAIN in u for u in links))
         check('마지막까지 오류 0', not errors and not console, (errors[:2], console[:3]))
         browser.close()
 

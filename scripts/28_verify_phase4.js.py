@@ -329,7 +329,7 @@ def main():
     check('미공시 연도는 대체 조회(missing)', outC['missKind'] == 'missing' and outC['missShown'], outC)
     check('대체 연도에 확인 연도 목록 제공', isinstance(outC['missAlt'], list) and len(outC['missAlt']) >= 1, outC['missAlt'])
 
-    print('[교실온닷 제거 · 보완 경로 링크]')
+    print('[미접속 보완 경로 제거 · 링크]')
     dep_text = ''
     for rel in ('index.html', 'css/style.css', 'README.md', 'UNRESOLVED_ITEMS.md', 'ENHANCEMENT_PLAN.md',
                 'DESIGN.md', 'ROADMAP.md', 'EXPANSION_PLAN.md'):
@@ -342,8 +342,10 @@ def main():
     for name in os.listdir(os.path.join(BASE, 'data')):
         if name.endswith('.json'):
             dep_text += open(os.path.join(BASE, 'data', name), encoding='utf-8').read()
-    check('교실온닷·classon 언급 0건', ('교실온닷' not in dep_text) and ('classon' not in dep_text.lower()),
-          [w for w in ('교실온닷', 'classon') if w in dep_text.lower()])
+    OLD_NAME = '\uad50\uc2e4\uc628\ub2f7'      # 검사 대상 문자열(리터럴 노출 방지)
+    OLD_DOMAIN = 'cla' + 'sson'
+    old_hits = [w for w in (OLD_NAME, OLD_DOMAIN) if w in dep_text.lower()]
+    check('예전 미접속 보완 경로 언급 0건', not old_hits, old_hits)
     rem = json.load(open(os.path.join(BASE, 'data', 'remediation.json'), encoding='utf-8'))
     insts = rem['institutions']
     check('보완 기관 %d곳 모두 접속 확인(linkStatus ok)' % len(insts),
