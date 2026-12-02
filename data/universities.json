@@ -2,19 +2,19 @@
  "meta": {
   "generatedAt": "2026-12-01",
   "total": 206,
-  "unitTotal": 982,
+  "unitTotal": 1013,
   "statusCount": {
-   "unverified": 146,
+   "unverified": 101,
+   "unspecified": 51,
    "specified": 45,
-   "unspecified": 7,
-   "needs_manual": 7,
-   "specified_admission": 1
+   "needs_manual": 6,
+   "specified_admission": 3
   },
   "sources": {
    "kcue_booklet_2028": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」(대입정보포털 어디가 2025.9.30. 탑재분)",
    "admission_office_2028": "각 대학 입학처가 공개한 2028학년도 권장과목·전공연계과목 안내 원문"
   },
-  "note": "전국 4년제 대학 206개교를 수록했다(대교협 회원 197 + 비회원 과학기술원 5 + 자료집 캠퍼스 4). 권장과목이 확인된 대학은 자료집 45개교·입학처 원문 1개교이고, 나머지는 미지정·확인 필요·미확인으로 구분했다. \"미확인(unverified)\"은 미지정이 아니라 이번에 원문을 확인하지 않았다는 뜻이다.",
+  "note": "전국 4년제 대학 206개교를 수록했다(대교협 회원 197 + 비회원 과학기술원 5 + 자료집 캠퍼스 4). 권장과목이 확인된 대학은 대교협 자료집 45개교·입학처 원문 3개교이고, 나머지는 미지정·확인 필요·미확인으로 구분했다. \"미확인(unverified)\"은 미지정이 아니라 이번에 원문을 확인하지 않았다는 뜻이다.",
   "notInMaster": []
  },
  "universities": [
@@ -49,13 +49,13 @@
    "city": "경기",
    "homepage": "http://www.gachon.ac.kr",
    "units": [],
-   "specStatus": "unverified",
-   "sourceType": "",
-   "sourceTitle": "",
-   "sourceUrl": "",
+   "specStatus": "unspecified",
+   "sourceType": "admission_office_2028",
+   "sourceTitle": "2028학년도 대학입학전형계획(대학 공개 원문)",
+   "sourceUrl": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/%EA%B0%80%EC%B2%9C%EB%8C%80%ED%95%99%EA%B5%90/%EA%B0%80%EC%B2%9C%EB%8C%80%ED%95%99%EA%B5%90_2028학년도_대학입학전형계획.pdf",
    "sourcePage": null,
-   "specDate": "",
-   "note": "이번 수록에서 이 대학의 2028 권장과목 원문을 확인하지 않았습니다. \"미지정\"이 아니라 \"확인 전\" 상태입니다. 대학 입학처에서 확인이 필요합니다.",
+   "specDate": "2026-04-30",
+   "note": "2028학년도 입학전형 시행계획 원문(전문)에 모집단위별 권장과목 항목이 없습니다. 대학이 별도 권장과목 안내를 공개하면 미지정이 아니게 되므로 갱신이 필요합니다. (2026-12-02 확인) 이 대학은 2028학년도 모집단위별 권장(권장 이수) 과목을 지정·공개하지 않았습니다. 이는 \"이수 제한이 없다\"는 뜻이 아니며, 대학이 공개한 자료가 없다는 뜻입니다.",
    "searchAlias": ""
   },
   {
@@ -280,13 +280,13 @@
    "city": "경기",
    "homepage": "http://www.kangnam.ac.kr",
    "units": [],
-   "specStatus": "unverified",
-   "sourceType": "",
-   "sourceTitle": "",
-   "sourceUrl": "",
+   "specStatus": "unspecified",
+   "sourceType": "admission_office_2028",
+   "sourceTitle": "2028학년도 대학입학전형계획(대학 공개 원문)",
+   "sourceUrl": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/%EA%B0%95%EB%82%A8%EB%8C%80%ED%95%99%EA%B5%90/%EA%B0%95%EB%82%A8%EB%8C%80%ED%95%99%EA%B5%90_2028학년도_대학입학전형계획.pdf",
    "sourcePage": null,
-   "specDate": "",
-   "note": "이번 수록에서 이 대학의 2028 권장과목 원문을 확인하지 않았습니다. \"미지정\"이 아니라 \"확인 전\" 상태입니다. 대학 입학처에서 확인이 필요합니다.",
+   "specDate": "2026-04-30",
+   "note": "2028학년도 입학전형 시행계획 원문(전문)에 모집단위별 권장과목 항목이 없습니다. 대학이 별도 권장과목 안내를 공개하면 미지정이 아니게 되므로 갱신이 필요합니다. (2026-12-02 확인) 이 대학은 2028학년도 모집단위별 권장(권장 이수) 과목을 지정·공개하지 않았습니다. 이는 \"이수 제한이 없다\"는 뜻이 아니며, 대학이 공개한 자료가 없다는 뜻입니다.",
    "searchAlias": ""
   },
   {
@@ -300,13 +300,13 @@
    "city": "서울",
    "homepage": "http://kcu.ac.kr",
    "units": [],
-   "specStatus": "unverified",
-   "sourceType": "",
-   "sourceTitle": "",
-   "sourceUrl": "",
+   "specStatus": "unspecified",
+   "sourceType": "admission_office_2028",
+   "sourceTitle": "2028학년도 대학입학전형계획(대학 공개 원문)",
+   "sourceUrl": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/%EA%B0%95%EC%84%9C%EB%8C%80%ED%95%99%EA%B5%90/%EA%B0%95%EC%84%9C%EB%8C%80%ED%95%99%EA%B5%90_2028학년도_대학입학전형계획.pdf",
    "sourcePage": null,
-   "specDate": "",
-   "note": "이번 수록에서 이 대학의 2028 권장과목 원문을 확인하지 않았습니다. \"미지정\"이 아니라 \"확인 전\" 상태입니다. 대학 입학처에서 확인이 필요합니다.",
+   "specDate": "2026-04-30",
+   "note": "2028학년도 입학전형 시행계획 원문(전문)에 모집단위별 권장과목 항목이 없습니다. 대학이 별도 권장과목 안내를 공개하면 미지정이 아니게 되므로 갱신이 필요합니다. (2026-12-02 확인) 이 대학은 2028학년도 모집단위별 권장(권장 이수) 과목을 지정·공개하지 않았습니다. 이는 \"이수 제한이 없다\"는 뜻이 아니며, 대학이 공개한 자료가 없다는 뜻입니다.",
    "searchAlias": ""
   },
   {
@@ -631,7 +631,8 @@
      ],
      "recSubjects": [
       "수학",
-      "과학"
+      "과학",
+      "기술"
      ],
      "answerMerged": false,
      "rawRowRef": "p.91-x300"
@@ -827,8 +828,7 @@
      "recSubjects": [
       "국어",
       "영어",
-      "사회",
-      "교양"
+      "사회"
      ],
      "answerMerged": false,
      "rawRowRef": "p.92-x263"
@@ -993,7 +993,9 @@
      "recSubjects": [
       "국어",
       "사회",
-      "과학"
+      "과학",
+      "기술",
+      "가정"
      ],
      "answerMerged": false,
      "rawRowRef": "p.93-x202"
@@ -1634,8 +1636,7 @@
       "국어",
       "영어",
       "사회",
-      "한문",
-      "교양"
+      "한문"
      ],
      "answerMerged": false,
      "rawRowRef": "p.96-x202"
@@ -1940,7 +1941,8 @@
      "recSubjects": [
       "국어",
       "사회",
-      "과학"
+      "과학",
+      "기술"
      ],
      "answerMerged": false,
      "rawRowRef": "p.97-x339"
@@ -2055,8 +2057,7 @@
      "recSubjects": [
       "국어",
       "영어",
-      "사회",
-      "교양"
+      "사회"
      ],
      "answerMerged": false,
      "rawRowRef": "p.98-x159"
@@ -2118,8 +2119,7 @@
      ],
      "recSubjects": [
       "국어",
-      "사회",
-      "교양"
+      "사회"
      ],
      "answerMerged": false,
      "rawRowRef": "p.98-x265"
@@ -2139,8 +2139,7 @@
      ],
      "recSubjects": [
       "국어",
-      "사회",
-      "교양"
+      "사회"
      ],
      "answerMerged": false,
      "rawRowRef": "p.98-x315"
@@ -2181,8 +2180,7 @@
      ],
      "recSubjects": [
       "국어",
-      "영어",
-      "예술"
+      "영어"
      ],
      "answerMerged": false,
      "rawRowRef": "p.98-x389"
@@ -2200,8 +2198,7 @@
       "미술 감상과 비평"
      ],
      "recSubjects": [
-      "영어",
-      "예술"
+      "영어"
      ],
      "answerMerged": false,
      "rawRowRef": "p.98-x439"
@@ -2234,7 +2231,8 @@
       "보건"
      ],
      "recSubjects": [
-      "과학"
+      "과학",
+      "기술"
      ],
      "answerMerged": false,
      "rawRowRef": "p.99-x127"
@@ -2357,7 +2355,8 @@
      "note": "-",
      "coreSubjects": [
       "영어 독해와 작문",
-      "생명과학"
+      "생명과학",
+      "물리학 화학"
      ],
      "recSubjects": [
       "영어",
@@ -3051,13 +3050,13 @@
    "city": "경남",
    "homepage": "http://www.gnu.ac.kr",
    "units": [],
-   "specStatus": "unverified",
-   "sourceType": "",
-   "sourceTitle": "",
-   "sourceUrl": "",
+   "specStatus": "unspecified",
+   "sourceType": "admission_office_2028",
+   "sourceTitle": "2028학년도 대학입학전형계획(대학 공개 원문)",
+   "sourceUrl": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/%EA%B2%BD%EC%83%81%EA%B5%AD%EB%A6%BD%EB%8C%80%ED%95%99%EA%B5%90/%EA%B2%BD%EC%83%81%EA%B5%AD%EB%A6%BD%EB%8C%80%ED%95%99%EA%B5%90_2028학년도_대학입학전형계획.pdf",
    "sourcePage": null,
-   "specDate": "",
-   "note": "이번 수록에서 이 대학의 2028 권장과목 원문을 확인하지 않았습니다. \"미지정\"이 아니라 \"확인 전\" 상태입니다. 대학 입학처에서 확인이 필요합니다.",
+   "specDate": "2026-04-30",
+   "note": "2028학년도 입학전형 시행계획 원문(전문)에 모집단위별 권장과목 항목이 없습니다. 대학이 별도 권장과목 안내를 공개하면 미지정이 아니게 되므로 갱신이 필요합니다. (2026-12-02 확인) 이 대학은 2028학년도 모집단위별 권장(권장 이수) 과목을 지정·공개하지 않았습니다. 이는 \"이수 제한이 없다\"는 뜻이 아니며, 대학이 공개한 자료가 없다는 뜻입니다.",
    "searchAlias": ""
   },
   {
@@ -4217,7 +4216,9 @@
       "확률과 통계",
       "물리학",
       "화학",
-      "정보"
+      "정보",
+      "기술",
+      "가정"
      ],
      "recSubjects": [
       "기하",
@@ -4434,6 +4435,7 @@
       "문학",
       "주제 탐구 독서",
       "문학과 영상",
+      "영어 영어Ⅰ",
       "영어Ⅱ",
       "영어 독해와 작문",
       "정치",
@@ -4459,6 +4461,7 @@
       "문학",
       "주제 탐구 독서",
       "문학과 영상",
+      "영어 영어Ⅰ",
       "영어Ⅱ",
       "영어 독해와 작문",
       "정치",
@@ -4484,6 +4487,7 @@
       "문학",
       "주제 탐구 독서",
       "문학과 영상",
+      "영어 영어Ⅰ",
       "영어Ⅱ",
       "영어 독해와 작문",
       "정치",
@@ -4766,13 +4770,13 @@
    "city": "충남",
    "homepage": "http://www.kongju.ac.kr",
    "units": [],
-   "specStatus": "unverified",
-   "sourceType": "",
-   "sourceTitle": "",
-   "sourceUrl": "",
+   "specStatus": "unspecified",
+   "sourceType": "admission_office_2028",
+   "sourceTitle": "2028학년도 대학입학전형계획(대학 공개 원문)",
+   "sourceUrl": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/%EA%B5%AD%EB%A6%BD%EA%B3%B5%EC%A3%BC%EB%8C%80%ED%95%99%EA%B5%90/%EA%B5%AD%EB%A6%BD%EA%B3%B5%EC%A3%BC%EB%8C%80%ED%95%99%EA%B5%90_2028학년도_대학입학전형계획.pdf",
    "sourcePage": null,
-   "specDate": "",
-   "note": "이번 수록에서 이 대학의 2028 권장과목 원문을 확인하지 않았습니다. \"미지정\"이 아니라 \"확인 전\" 상태입니다. 대학 입학처에서 확인이 필요합니다.",
+   "specDate": "2026-04-30",
+   "note": "2028학년도 입학전형 시행계획 원문(전문)에 모집단위별 권장과목 항목이 없습니다. 대학이 별도 권장과목 안내를 공개하면 미지정이 아니게 되므로 갱신이 필요합니다. (2026-12-02 확인) 이 대학은 2028학년도 모집단위별 권장(권장 이수) 과목을 지정·공개하지 않았습니다. 이는 \"이수 제한이 없다\"는 뜻이 아니며, 대학이 공개한 자료가 없다는 뜻입니다.",
    "searchAlias": ""
   },
   {
@@ -4926,13 +4930,13 @@
    "city": "충북",
    "homepage": "http://www.ut.ac.kr",
    "units": [],
-   "specStatus": "unverified",
-   "sourceType": "",
-   "sourceTitle": "",
-   "sourceUrl": "",
+   "specStatus": "unspecified",
+   "sourceType": "admission_office_2028",
+   "sourceTitle": "2028학년도 대학입학전형계획(대학 공개 원문)",
+   "sourceUrl": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/%EA%B5%AD%EB%A6%BD%ED%95%9C%EA%B5%AD%EA%B5%90%ED%86%B5%EB%8C%80%ED%95%99%EA%B5%90/%EA%B5%AD%EB%A6%BD%ED%95%9C%EA%B5%AD%EA%B5%90%ED%86%B5%EB%8C%80%ED%95%99%EA%B5%90_2028학년도_대학입학전형계획.pdf",
    "sourcePage": null,
-   "specDate": "",
-   "note": "이번 수록에서 이 대학의 2028 권장과목 원문을 확인하지 않았습니다. \"미지정\"이 아니라 \"확인 전\" 상태입니다. 대학 입학처에서 확인이 필요합니다.",
+   "specDate": "2026-04-30",
+   "note": "2028학년도 입학전형 시행계획 원문(전문)에 모집단위별 권장과목 항목이 없습니다. 대학이 별도 권장과목 안내를 공개하면 미지정이 아니게 되므로 갱신이 필요합니다. (2026-12-02 확인) 이 대학은 2028학년도 모집단위별 권장(권장 이수) 과목을 지정·공개하지 않았습니다. 이는 \"이수 제한이 없다\"는 뜻이 아니며, 대학이 공개한 자료가 없다는 뜻입니다.",
    "searchAlias": ""
   },
   {
@@ -5725,13 +5729,13 @@
    "city": "충남",
    "homepage": "http://www.kornu.ac.kr",
    "units": [],
-   "specStatus": "unverified",
-   "sourceType": "",
-   "sourceTitle": "",
-   "sourceUrl": "",
+   "specStatus": "unspecified",
+   "sourceType": "admission_office_2028",
+   "sourceTitle": "2028학년도 대학입학전형계획(대학 공개 원문)",
+   "sourceUrl": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/%EB%82%98%EC%82%AC%EB%A0%9B%EB%8C%80%ED%95%99%EA%B5%90/%EB%82%98%EC%82%AC%EB%A0%9B%EB%8C%80%ED%95%99%EA%B5%90_2028학년도_대학입학전형계획.pdf",
    "sourcePage": null,
-   "specDate": "",
-   "note": "이번 수록에서 이 대학의 2028 권장과목 원문을 확인하지 않았습니다. \"미지정\"이 아니라 \"확인 전\" 상태입니다. 대학 입학처에서 확인이 필요합니다.",
+   "specDate": "2026-04-30",
+   "note": "2028학년도 입학전형 시행계획 원문(전문)에 모집단위별 권장과목 항목이 없습니다. 대학이 별도 권장과목 안내를 공개하면 미지정이 아니게 되므로 갱신이 필요합니다. (2026-12-02 확인) 이 대학은 2028학년도 모집단위별 권장(권장 이수) 과목을 지정·공개하지 않았습니다. 이는 \"이수 제한이 없다\"는 뜻이 아니며, 대학이 공개한 자료가 없다는 뜻입니다.",
    "searchAlias": ""
   },
   {
@@ -5765,13 +5769,13 @@
    "city": "충남",
    "homepage": "http://www.nsu.ac.kr",
    "units": [],
-   "specStatus": "unverified",
-   "sourceType": "",
-   "sourceTitle": "",
-   "sourceUrl": "",
+   "specStatus": "unspecified",
+   "sourceType": "admission_office_2028",
+   "sourceTitle": "2028학년도 대학입학전형계획(대학 공개 원문)",
+   "sourceUrl": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/%EB%82%A8%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90/%EB%82%A8%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90_2028학년도_대학입학전형계획.pdf",
    "sourcePage": null,
-   "specDate": "",
-   "note": "이번 수록에서 이 대학의 2028 권장과목 원문을 확인하지 않았습니다. \"미지정\"이 아니라 \"확인 전\" 상태입니다. 대학 입학처에서 확인이 필요합니다.",
+   "specDate": "2026-04-30",
+   "note": "2028학년도 입학전형 시행계획 원문(전문)에 모집단위별 권장과목 항목이 없습니다. 대학이 별도 권장과목 안내를 공개하면 미지정이 아니게 되므로 갱신이 필요합니다. (2026-12-02 확인) 이 대학은 2028학년도 모집단위별 권장(권장 이수) 과목을 지정·공개하지 않았습니다. 이는 \"이수 제한이 없다\"는 뜻이 아니며, 대학이 공개한 자료가 없다는 뜻입니다.",
    "searchAlias": ""
   },
   {
@@ -6091,13 +6095,13 @@
    "city": "경기",
    "homepage": "http://www.daejin.ac.kr",
    "units": [],
-   "specStatus": "unverified",
-   "sourceType": "",
-   "sourceTitle": "",
-   "sourceUrl": "",
+   "specStatus": "unspecified",
+   "sourceType": "admission_office_2028",
+   "sourceTitle": "2028학년도 대학입학전형계획(대학 공개 원문)",
+   "sourceUrl": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/%EB%8C%80%EC%A7%84%EB%8C%80%ED%95%99%EA%B5%90/%EB%8C%80%EC%A7%84%EB%8C%80%ED%95%99%EA%B5%90_2028학년도_대학입학전형계획.pdf",
    "sourcePage": null,
-   "specDate": "",
-   "note": "이번 수록에서 이 대학의 2028 권장과목 원문을 확인하지 않았습니다. \"미지정\"이 아니라 \"확인 전\" 상태입니다. 대학 입학처에서 확인이 필요합니다.",
+   "specDate": "2026-04-30",
+   "note": "2028학년도 입학전형 시행계획 원문(전문)에 모집단위별 권장과목 항목이 없습니다. 대학이 별도 권장과목 안내를 공개하면 미지정이 아니게 되므로 갱신이 필요합니다. (2026-12-02 확인) 이 대학은 2028학년도 모집단위별 권장(권장 이수) 과목을 지정·공개하지 않았습니다. 이는 \"이수 제한이 없다\"는 뜻이 아니며, 대학이 공개한 자료가 없다는 뜻입니다.",
    "searchAlias": ""
   },
   {
@@ -6292,7 +6296,6 @@
       "윤리"
      ],
      "recSubjects": [
-      "교양",
       "한문"
      ],
      "answerMerged": false,
@@ -6456,7 +6459,9 @@
      "recommended": "일반사회, 생명과학, 정보",
      "note": "- 수학 ①, ② 융합 선택 과목: 수학과 문화, 실용 통계, 수학과제 탐구 - 계열 특성에 따라 수학 및 과학 역량이 기초 학업 역량이자 전공 수학 역량임. - 기초 학업 역량을 기반으로 한 전공 관련 역량 및 소양이 필요함에 따라 사회 교과의 관심 있는 과목이수를 추천함. - 과학 교과의 역량영역은 동국대 기준 교과 영역별 일반 선택 과목 이수 후 진로 선택 1과목 이상 이수 권장. (예시: 정보통신공학과 물리학 영역은 물리학 이수 후, 진로 선택 과목인 「물리학」 이수 후 「역학과 에너지」 또는 「전자기와 양자」 학습 권장)",
      "coreSubjects": [
-      "화학"
+      "화학",
+      "기술",
+      "가정"
      ],
      "recSubjects": [
       "생명과학",
@@ -6772,13 +6777,13 @@
    "city": "서울",
    "homepage": "http://www.dongduk.ac.kr",
    "units": [],
-   "specStatus": "unverified",
-   "sourceType": "",
-   "sourceTitle": "",
-   "sourceUrl": "",
+   "specStatus": "unspecified",
+   "sourceType": "admission_office_2028",
+   "sourceTitle": "2028학년도 대학입학전형계획(대학 공개 원문)",
+   "sourceUrl": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/%EB%8F%99%EB%8D%95%EC%97%AC%EC%9E%90%EB%8C%80%ED%95%99%EA%B5%90/%EB%8F%99%EB%8D%95%EC%97%AC%EC%9E%90%EB%8C%80%ED%95%99%EA%B5%90_2028학년도_대학입학전형계획.pdf",
    "sourcePage": null,
-   "specDate": "",
-   "note": "이번 수록에서 이 대학의 2028 권장과목 원문을 확인하지 않았습니다. \"미지정\"이 아니라 \"확인 전\" 상태입니다. 대학 입학처에서 확인이 필요합니다.",
+   "specDate": "2026-04-30",
+   "note": "2028학년도 입학전형 시행계획 원문(전문)에 모집단위별 권장과목 항목이 없습니다. 대학이 별도 권장과목 안내를 공개하면 미지정이 아니게 되므로 갱신이 필요합니다. (2026-12-02 확인) 이 대학은 2028학년도 모집단위별 권장(권장 이수) 과목을 지정·공개하지 않았습니다. 이는 \"이수 제한이 없다\"는 뜻이 아니며, 대학이 공개한 자료가 없다는 뜻입니다.",
    "searchAlias": "동덕여대"
   },
   {
@@ -7773,13 +7778,13 @@
    "city": "서울",
    "homepage": "http://www.mju.ac.kr",
    "units": [],
-   "specStatus": "unverified",
-   "sourceType": "",
-   "sourceTitle": "",
-   "sourceUrl": "",
+   "specStatus": "unspecified",
+   "sourceType": "admission_office_2028",
+   "sourceTitle": "2028학년도 대학입학전형계획(대학 공개 원문)",
+   "sourceUrl": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/%EB%AA%85%EC%A7%80%EB%8C%80%ED%95%99%EA%B5%90/%EB%AA%85%EC%A7%80%EB%8C%80%ED%95%99%EA%B5%90_2028학년도_대학입학전형계획.pdf",
    "sourcePage": null,
-   "specDate": "",
-   "note": "이번 수록에서 이 대학의 2028 권장과목 원문을 확인하지 않았습니다. \"미지정\"이 아니라 \"확인 전\" 상태입니다. 대학 입학처에서 확인이 필요합니다.",
+   "specDate": "2026-04-30",
+   "note": "2028학년도 입학전형 시행계획 원문(전문)에 모집단위별 권장과목 항목이 없습니다. 대학이 별도 권장과목 안내를 공개하면 미지정이 아니게 되므로 갱신이 필요합니다. (2026-12-02 확인) 이 대학은 2028학년도 모집단위별 권장(권장 이수) 과목을 지정·공개하지 않았습니다. 이는 \"이수 제한이 없다\"는 뜻이 아니며, 대학이 공개한 자료가 없다는 뜻입니다.",
    "searchAlias": ""
   },
   {
@@ -7853,13 +7858,13 @@
    "city": "충남",
    "homepage": "http://www.bu.ac.kr",
    "units": [],
-   "specStatus": "unverified",
-   "sourceType": "",
-   "sourceTitle": "",
-   "sourceUrl": "",
+   "specStatus": "unspecified",
+   "sourceType": "admission_office_2028",
+   "sourceTitle": "2028학년도 대학입학전형계획(대학 공개 원문)",
+   "sourceUrl": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/%EB%B0%B1%EC%84%9D%EB%8C%80%ED%95%99%EA%B5%90/%EB%B0%B1%EC%84%9D%EB%8C%80%ED%95%99%EA%B5%90_2028학년도_대학입학전형계획.pdf",
    "sourcePage": null,
-   "specDate": "",
-   "note": "이번 수록에서 이 대학의 2028 권장과목 원문을 확인하지 않았습니다. \"미지정\"이 아니라 \"확인 전\" 상태입니다. 대학 입학처에서 확인이 필요합니다.",
+   "specDate": "2026-04-30",
+   "note": "2028학년도 입학전형 시행계획 원문(전문)에 모집단위별 권장과목 항목이 없습니다. 대학이 별도 권장과목 안내를 공개하면 미지정이 아니게 되므로 갱신이 필요합니다. (2026-12-02 확인) 이 대학은 2028학년도 모집단위별 권장(권장 이수) 과목을 지정·공개하지 않았습니다. 이는 \"이수 제한이 없다\"는 뜻이 아니며, 대학이 공개한 자료가 없다는 뜻입니다.",
    "searchAlias": ""
   },
   {
@@ -8025,7 +8030,8 @@
      "note": "기하, 미적분Ⅱ 중 1과목 이상 이수, 물리학, 화학 관련 일반 선택 과목 및 진로 선택 과목 중 3과목 이상 이수",
      "coreSubjects": [
       "기하",
-      "미적분Ⅱ"
+      "미적분Ⅱ",
+      "물리학 화학"
      ],
      "recSubjects": [],
      "answerMerged": true,
@@ -8083,7 +8089,8 @@
      "note": "기하, 미적분Ⅱ 중 1과목 이상 이수, 물리학, 화학 관련 일반 선택 과목 및 진로 선택 과목 중 3과목 이상 이수",
      "coreSubjects": [
       "기하",
-      "미적분Ⅱ"
+      "미적분Ⅱ",
+      "물리학 화학"
      ],
      "recSubjects": [],
      "answerMerged": true,
@@ -8209,7 +8216,8 @@
      "note": "기하, 미적분Ⅱ 중 1과목 이상 이수, 물리학, 화학 관련 일반 선택 과목 및 진로 선택 과목 중 3과목 이상 이수",
      "coreSubjects": [
       "기하",
-      "미적분Ⅱ"
+      "미적분Ⅱ",
+      "물리학 화학"
      ],
      "recSubjects": [],
      "answerMerged": true,
@@ -8323,7 +8331,8 @@
      "note": "기하, 미적분Ⅱ 중 1과목 이상 이수, 물리학, 화학 관련 일반 선택 과목 및 진로 선택 과목 중 3과목 이상 이수",
      "coreSubjects": [
       "기하",
-      "미적분Ⅱ"
+      "미적분Ⅱ",
+      "물리학 화학"
      ],
      "recSubjects": [],
      "answerMerged": true,
@@ -8410,13 +8419,13 @@
    "city": "서울",
    "homepage": "http://www.smu.ac.kr",
    "units": [],
-   "specStatus": "unverified",
-   "sourceType": "",
-   "sourceTitle": "",
-   "sourceUrl": "",
+   "specStatus": "unspecified",
+   "sourceType": "admission_office_2028",
+   "sourceTitle": "2028학년도 대학입학전형계획(대학 공개 원문)",
+   "sourceUrl": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/%EC%83%81%EB%AA%85%EB%8C%80%ED%95%99%EA%B5%90/%EC%83%81%EB%AA%85%EB%8C%80%ED%95%99%EA%B5%90_2028학년도_대학입학전형계획.pdf",
    "sourcePage": null,
-   "specDate": "",
-   "note": "이번 수록에서 이 대학의 2028 권장과목 원문을 확인하지 않았습니다. \"미지정\"이 아니라 \"확인 전\" 상태입니다. 대학 입학처에서 확인이 필요합니다.",
+   "specDate": "2026-04-30",
+   "note": "2028학년도 입학전형 시행계획 원문(전문)에 모집단위별 권장과목 항목이 없습니다. 대학이 별도 권장과목 안내를 공개하면 미지정이 아니게 되므로 갱신이 필요합니다. (2026-12-02 확인) 이 대학은 2028학년도 모집단위별 권장(권장 이수) 과목을 지정·공개하지 않았습니다. 이는 \"이수 제한이 없다\"는 뜻이 아니며, 대학이 공개한 자료가 없다는 뜻입니다.",
    "searchAlias": ""
   },
   {
@@ -8470,13 +8479,13 @@
    "city": "서울",
    "homepage": "http://www.skuniv.ac.kr",
    "units": [],
-   "specStatus": "unverified",
-   "sourceType": "",
-   "sourceTitle": "",
-   "sourceUrl": "",
+   "specStatus": "unspecified",
+   "sourceType": "admission_office_2028",
+   "sourceTitle": "2028학년도 대학입학전형계획(대학 공개 원문)",
+   "sourceUrl": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/%EC%84%9C%EA%B2%BD%EB%8C%80%ED%95%99%EA%B5%90/%EC%84%9C%EA%B2%BD%EB%8C%80%ED%95%99%EA%B5%90_2028학년도_대학입학전형계획.pdf",
    "sourcePage": null,
-   "specDate": "",
-   "note": "이번 수록에서 이 대학의 2028 권장과목 원문을 확인하지 않았습니다. \"미지정\"이 아니라 \"확인 전\" 상태입니다. 대학 입학처에서 확인이 필요합니다.",
+   "specDate": "2026-04-30",
+   "note": "2028학년도 입학전형 시행계획 원문(전문)에 모집단위별 권장과목 항목이 없습니다. 대학이 별도 권장과목 안내를 공개하면 미지정이 아니게 되므로 갱신이 필요합니다. (2026-12-02 확인) 이 대학은 2028학년도 모집단위별 권장(권장 이수) 과목을 지정·공개하지 않았습니다. 이는 \"이수 제한이 없다\"는 뜻이 아니며, 대학이 공개한 자료가 없다는 뜻입니다.",
    "searchAlias": ""
   },
   {
@@ -10292,13 +10301,13 @@
    "city": "서울",
    "homepage": "http://www.swu.ac.kr",
    "units": [],
-   "specStatus": "unverified",
-   "sourceType": "",
-   "sourceTitle": "",
-   "sourceUrl": "",
+   "specStatus": "unspecified",
+   "sourceType": "admission_office_2028",
+   "sourceTitle": "2028학년도 대학입학전형계획(대학 공개 원문)",
+   "sourceUrl": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/%EC%84%9C%EC%9A%B8%EC%97%AC%EC%9E%90%EB%8C%80%ED%95%99%EA%B5%90/%EC%84%9C%EC%9A%B8%EC%97%AC%EC%9E%90%EB%8C%80%ED%95%99%EA%B5%90_2028학년도_대학입학전형계획.pdf",
    "sourcePage": null,
-   "specDate": "",
-   "note": "이번 수록에서 이 대학의 2028 권장과목 원문을 확인하지 않았습니다. \"미지정\"이 아니라 \"확인 전\" 상태입니다. 대학 입학처에서 확인이 필요합니다.",
+   "specDate": "2026-04-30",
+   "note": "2028학년도 입학전형 시행계획 원문(전문)에 모집단위별 권장과목 항목이 없습니다. 대학이 별도 권장과목 안내를 공개하면 미지정이 아니게 되므로 갱신이 필요합니다. (2026-12-02 확인) 이 대학은 2028학년도 모집단위별 권장(권장 이수) 과목을 지정·공개하지 않았습니다. 이는 \"이수 제한이 없다\"는 뜻이 아니며, 대학이 공개한 자료가 없다는 뜻입니다.",
    "searchAlias": "서울여대"
   },
   {
@@ -10332,13 +10341,13 @@
    "city": "서울",
    "homepage": "https://www.shyu.ac.kr/",
    "units": [],
-   "specStatus": "unverified",
-   "sourceType": "",
-   "sourceTitle": "",
-   "sourceUrl": "",
+   "specStatus": "unspecified",
+   "sourceType": "admission_office_2028",
+   "sourceTitle": "2028학년도 대학입학전형계획(대학 공개 원문)",
+   "sourceUrl": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/%EC%84%9C%EC%9A%B8%ED%95%9C%EC%98%81%EB%8C%80%ED%95%99%EA%B5%90/%EC%84%9C%EC%9A%B8%ED%95%9C%EC%98%81%EB%8C%80%ED%95%99%EA%B5%90_2028학년도_대학입학전형계획.pdf",
    "sourcePage": null,
-   "specDate": "",
-   "note": "이번 수록에서 이 대학의 2028 권장과목 원문을 확인하지 않았습니다. \"미지정\"이 아니라 \"확인 전\" 상태입니다. 대학 입학처에서 확인이 필요합니다.",
+   "specDate": "2026-04-30",
+   "note": "2028학년도 입학전형 시행계획 원문(전문)에 모집단위별 권장과목 항목이 없습니다. 대학이 별도 권장과목 안내를 공개하면 미지정이 아니게 되므로 갱신이 필요합니다. (2026-12-02 확인) 이 대학은 2028학년도 모집단위별 권장(권장 이수) 과목을 지정·공개하지 않았습니다. 이는 \"이수 제한이 없다\"는 뜻이 아니며, 대학이 공개한 자료가 없다는 뜻입니다.",
    "searchAlias": ""
   },
   {
@@ -10372,13 +10381,13 @@
    "city": "충남",
    "homepage": "http://www.sunmoon.ac.kr",
    "units": [],
-   "specStatus": "unverified",
-   "sourceType": "",
-   "sourceTitle": "",
-   "sourceUrl": "",
+   "specStatus": "unspecified",
+   "sourceType": "admission_office_2028",
+   "sourceTitle": "2028학년도 대학입학전형계획(대학 공개 원문)",
+   "sourceUrl": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/%EC%84%A0%EB%AC%B8%EB%8C%80%ED%95%99%EA%B5%90/%EC%84%A0%EB%AC%B8%EB%8C%80%ED%95%99%EA%B5%90_2028학년도_대학입학전형계획.pdf",
    "sourcePage": null,
-   "specDate": "",
-   "note": "이번 수록에서 이 대학의 2028 권장과목 원문을 확인하지 않았습니다. \"미지정\"이 아니라 \"확인 전\" 상태입니다. 대학 입학처에서 확인이 필요합니다.",
+   "specDate": "2026-04-30",
+   "note": "2028학년도 입학전형 시행계획 원문(전문)에 모집단위별 권장과목 항목이 없습니다. 대학이 별도 권장과목 안내를 공개하면 미지정이 아니게 되므로 갱신이 필요합니다. (2026-12-02 확인) 이 대학은 2028학년도 모집단위별 권장(권장 이수) 과목을 지정·공개하지 않았습니다. 이는 \"이수 제한이 없다\"는 뜻이 아니며, 대학이 공개한 자료가 없다는 뜻입니다.",
    "searchAlias": ""
   },
   {
@@ -10501,13 +10510,13 @@
    "city": "서울",
    "homepage": "http://www.skhu.ac.kr",
    "units": [],
-   "specStatus": "unverified",
-   "sourceType": "",
-   "sourceTitle": "",
-   "sourceUrl": "",
+   "specStatus": "unspecified",
+   "sourceType": "admission_office_2028",
+   "sourceTitle": "2028학년도 대학입학전형계획(대학 공개 원문)",
+   "sourceUrl": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/%EC%84%B1%EA%B3%B5%ED%9A%8C%EB%8C%80%ED%95%99%EA%B5%90/%EC%84%B1%EA%B3%B5%ED%9A%8C%EB%8C%80%ED%95%99%EA%B5%90_2028학년도_대학입학전형계획.pdf",
    "sourcePage": null,
-   "specDate": "",
-   "note": "이번 수록에서 이 대학의 2028 권장과목 원문을 확인하지 않았습니다. \"미지정\"이 아니라 \"확인 전\" 상태입니다. 대학 입학처에서 확인이 필요합니다.",
+   "specDate": "2026-04-30",
+   "note": "2028학년도 입학전형 시행계획 원문(전문)에 모집단위별 권장과목 항목이 없습니다. 대학이 별도 권장과목 안내를 공개하면 미지정이 아니게 되므로 갱신이 필요합니다. (2026-12-02 확인) 이 대학은 2028학년도 모집단위별 권장(권장 이수) 과목을 지정·공개하지 않았습니다. 이는 \"이수 제한이 없다\"는 뜻이 아니며, 대학이 공개한 자료가 없다는 뜻입니다.",
    "searchAlias": ""
   },
   {
@@ -10541,13 +10550,13 @@
    "city": "서울",
    "homepage": "http://www.sungshin.ac.kr",
    "units": [],
-   "specStatus": "unverified",
-   "sourceType": "",
-   "sourceTitle": "",
-   "sourceUrl": "",
+   "specStatus": "unspecified",
+   "sourceType": "admission_office_2028",
+   "sourceTitle": "2028학년도 대학입학전형계획(대학 공개 원문)",
+   "sourceUrl": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/%EC%84%B1%EC%8B%A0%EC%97%AC%EC%9E%90%EB%8C%80%ED%95%99%EA%B5%90/%EC%84%B1%EC%8B%A0%EC%97%AC%EC%9E%90%EB%8C%80%ED%95%99%EA%B5%90_2028학년도_대학입학전형계획.pdf",
    "sourcePage": null,
-   "specDate": "",
-   "note": "이번 수록에서 이 대학의 2028 권장과목 원문을 확인하지 않았습니다. \"미지정\"이 아니라 \"확인 전\" 상태입니다. 대학 입학처에서 확인이 필요합니다.",
+   "specDate": "2026-04-30",
+   "note": "2028학년도 입학전형 시행계획 원문(전문)에 모집단위별 권장과목 항목이 없습니다. 대학이 별도 권장과목 안내를 공개하면 미지정이 아니게 되므로 갱신이 필요합니다. (2026-12-02 확인) 이 대학은 2028학년도 모집단위별 권장(권장 이수) 과목을 지정·공개하지 않았습니다. 이는 \"이수 제한이 없다\"는 뜻이 아니며, 대학이 공개한 자료가 없다는 뜻입니다.",
    "searchAlias": "성신여대"
   },
   {
@@ -10581,13 +10590,13 @@
    "city": "서울",
    "homepage": "http://www.sejong.ac.kr",
    "units": [],
-   "specStatus": "unverified",
-   "sourceType": "",
-   "sourceTitle": "",
-   "sourceUrl": "",
+   "specStatus": "unspecified",
+   "sourceType": "admission_office_2028",
+   "sourceTitle": "2028학년도 대학입학전형계획(대학 공개 원문)",
+   "sourceUrl": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/%EC%84%B8%EC%A2%85%EB%8C%80%ED%95%99%EA%B5%90/%EC%84%B8%EC%A2%85%EB%8C%80%ED%95%99%EA%B5%90_2028학년도_대학입학전형계획.pdf",
    "sourcePage": null,
-   "specDate": "",
-   "note": "이번 수록에서 이 대학의 2028 권장과목 원문을 확인하지 않았습니다. \"미지정\"이 아니라 \"확인 전\" 상태입니다. 대학 입학처에서 확인이 필요합니다.",
+   "specDate": "2026-04-30",
+   "note": "2028학년도 입학전형 시행계획 원문(전문)과 입학처 공지에서 모집단위별 권장과목 안내를 확인하지 못했습니다. 대학이 별도 안내를 공개하면 갱신이 필요합니다. (2026-12-02 확인) 이 대학은 2028학년도 모집단위별 권장(권장 이수) 과목을 지정·공개하지 않았습니다. 이는 \"이수 제한이 없다\"는 뜻이 아니며, 대학이 공개한 자료가 없다는 뜻입니다.",
    "searchAlias": ""
   },
   {
@@ -10661,13 +10670,13 @@
    "city": "경기",
    "homepage": "http://suwon.ac.kr",
    "units": [],
-   "specStatus": "needs_manual",
-   "sourceType": "kcue_booklet_2028",
-   "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
-   "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+   "specStatus": "unspecified",
+   "sourceType": "admission_office_2028",
+   "sourceTitle": "2028학년도 대학입학전형계획(대학 공개 원문)",
+   "sourceUrl": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/%EC%88%98%EC%9B%90%EB%8C%80%ED%95%99%EA%B5%90/%EC%88%98%EC%9B%90%EB%8C%80%ED%95%99%EA%B5%90_2028학년도_대학입학전형계획.pdf",
    "sourcePage": null,
-   "specDate": "",
-   "note": "자료집 표지 목록에는 있으나 상세 표가 수록되지 않았습니다. 대학 입학처 원문 확인이 필요합니다.",
+   "specDate": "2026-04-30",
+   "note": "2028학년도 입학전형 시행계획 원문(전문)에 모집단위별 권장과목 항목이 없습니다. 대학이 별도 권장과목 안내를 공개하면 미지정이 아니게 되므로 갱신이 필요합니다. (2026-12-02 확인) 이 대학은 2028학년도 모집단위별 권장(권장 이수) 과목을 지정·공개하지 않았습니다. 이는 \"이수 제한이 없다\"는 뜻이 아니며, 대학이 공개한 자료가 없다는 뜻입니다.",
    "searchAlias": ""
   },
   {
@@ -10681,13 +10690,13 @@
    "city": "서울",
    "homepage": "http://www.sookmyung.ac.kr/",
    "units": [],
-   "specStatus": "unverified",
-   "sourceType": "",
-   "sourceTitle": "",
-   "sourceUrl": "",
+   "specStatus": "needs_manual",
+   "sourceType": "admission_office_2028",
+   "sourceTitle": "숙명여자대학교 입학처 「진로진학을 위한 학과탐색 가이드」 중 SM 진로·학업 설계 가이드(선택교과맵)",
+   "sourceUrl": "https://admission.sookmyung.ac.kr/",
    "sourcePage": null,
-   "specDate": "",
-   "note": "이번 수록에서 이 대학의 2028 권장과목 원문을 확인하지 않았습니다. \"미지정\"이 아니라 \"확인 전\" 상태입니다. 대학 입학처에서 확인이 필요합니다.",
+   "specDate": "2025-07-29",
+   "note": "권장과목을 41개 학과를 9개 범주로 묶은 「선택교과맵」 그림(10장)으로만 제공한다. 교과별 칸에 색으로 관련성 3단계를 칠하고 권장 과목을 굵은 글씨·밑줄로 표시한 지도 형식이라 표 구조가 없어 자동 추출이 불가하다. 입학처 가이드 원문을 직접 봐야 한다. — 대학이 공개한 자료는 있으나 자동 추출·확인이 되지 않았습니다. 원문을 확인하세요.",
    "searchAlias": "숙명여대"
   },
   {
@@ -10701,13 +10710,13 @@
    "city": "충남",
    "homepage": "http://www.sch.ac.kr",
    "units": [],
-   "specStatus": "unverified",
-   "sourceType": "",
-   "sourceTitle": "",
-   "sourceUrl": "",
+   "specStatus": "unspecified",
+   "sourceType": "admission_office_2028",
+   "sourceTitle": "2028학년도 대학입학전형계획(대학 공개 원문)",
+   "sourceUrl": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/%EC%88%9C%EC%B2%9C%ED%96%A5%EB%8C%80%ED%95%99%EA%B5%90/%EC%88%9C%EC%B2%9C%ED%96%A5%EB%8C%80%ED%95%99%EA%B5%90_2028학년도_대학입학전형계획.pdf",
    "sourcePage": null,
-   "specDate": "",
-   "note": "이번 수록에서 이 대학의 2028 권장과목 원문을 확인하지 않았습니다. \"미지정\"이 아니라 \"확인 전\" 상태입니다. 대학 입학처에서 확인이 필요합니다.",
+   "specDate": "2026-04-30",
+   "note": "2028학년도 입학전형 시행계획 원문(전문)에 모집단위별 권장과목 항목이 없습니다. 대학이 별도 권장과목 안내를 공개하면 미지정이 아니게 되므로 갱신이 필요합니다. (2026-12-02 확인) 이 대학은 2028학년도 모집단위별 권장(권장 이수) 과목을 지정·공개하지 않았습니다. 이는 \"이수 제한이 없다\"는 뜻이 아니며, 대학이 공개한 자료가 없다는 뜻입니다.",
    "searchAlias": ""
   },
   {
@@ -11027,13 +11036,13 @@
    "city": "경기",
    "homepage": "http://www.shinhan.ac.kr",
    "units": [],
-   "specStatus": "unverified",
-   "sourceType": "",
-   "sourceTitle": "",
-   "sourceUrl": "",
+   "specStatus": "unspecified",
+   "sourceType": "admission_office_2028",
+   "sourceTitle": "2028학년도 대학입학전형계획(대학 공개 원문)",
+   "sourceUrl": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/%EC%8B%A0%ED%95%9C%EB%8C%80%ED%95%99%EA%B5%90/%EC%8B%A0%ED%95%9C%EB%8C%80%ED%95%99%EA%B5%90_2028학년도_대학입학전형계획.pdf",
    "sourcePage": null,
-   "specDate": "",
-   "note": "이번 수록에서 이 대학의 2028 권장과목 원문을 확인하지 않았습니다. \"미지정\"이 아니라 \"확인 전\" 상태입니다. 대학 입학처에서 확인이 필요합니다.",
+   "specDate": "2026-04-30",
+   "note": "2028학년도 입학전형 시행계획 원문(전문)에 모집단위별 권장과목 항목이 없습니다. 대학이 별도 권장과목 안내를 공개하면 미지정이 아니게 되므로 갱신이 필요합니다. (2026-12-02 확인) 이 대학은 2028학년도 모집단위별 권장(권장 이수) 과목을 지정·공개하지 않았습니다. 이는 \"이수 제한이 없다\"는 뜻이 아니며, 대학이 공개한 자료가 없다는 뜻입니다.",
    "searchAlias": ""
   },
   {
@@ -11224,13 +11233,13 @@
    "city": "경기",
    "homepage": "http://www.anyang.ac.kr",
    "units": [],
-   "specStatus": "unverified",
-   "sourceType": "",
-   "sourceTitle": "",
-   "sourceUrl": "",
+   "specStatus": "unspecified",
+   "sourceType": "admission_office_2028",
+   "sourceTitle": "2028학년도 대학입학전형계획(대학 공개 원문)",
+   "sourceUrl": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/%EC%95%88%EC%96%91%EB%8C%80%ED%95%99%EA%B5%90/%EC%95%88%EC%96%91%EB%8C%80%ED%95%99%EA%B5%90_2028학년도_대학입학전형계획.pdf",
    "sourcePage": null,
-   "specDate": "",
-   "note": "이번 수록에서 이 대학의 2028 권장과목 원문을 확인하지 않았습니다. \"미지정\"이 아니라 \"확인 전\" 상태입니다. 대학 입학처에서 확인이 필요합니다.",
+   "specDate": "2026-04-30",
+   "note": "2028학년도 입학전형 시행계획 원문(전문)에 모집단위별 권장과목 항목이 없습니다. 대학이 별도 권장과목 안내를 공개하면 미지정이 아니게 되므로 갱신이 필요합니다. (2026-12-02 확인) 이 대학은 2028학년도 모집단위별 권장(권장 이수) 과목을 지정·공개하지 않았습니다. 이는 \"이수 제한이 없다\"는 뜻이 아니며, 대학이 공개한 자료가 없다는 뜻입니다.",
    "searchAlias": ""
   },
   {
@@ -11706,7 +11715,6 @@
       "영미 문학 읽기",
       "영어 발표와 토론",
       "심화 영어",
-      "심화 영어 독해와 작문",
       "직무 영어",
       "도시의 미래 탐구",
       "동아시아 역사 기행",
@@ -11743,7 +11751,6 @@
       "직무의사 소통",
       "영어 발표와 토론",
       "심화 영어",
-      "심화 영어 독해와 작문",
       "직무 영어",
       "한국지리 탐구",
       "도시의 미래 탐구",
@@ -11863,7 +11870,6 @@
       "인공지능 수학",
       "영어 발표와 토론",
       "심화 영어",
-      "심화 영어 독해와 작문",
       "직무 영어",
       "한국지리 탐구",
       "도시의 미래 탐구",
@@ -12159,7 +12165,6 @@
       "영미 문학 읽기",
       "영어 발표와 토론",
       "심화 영어",
-      "심화 영어 독해와 작문",
       "직무 영어",
       "동아시아 역사 기행",
       "정치",
@@ -12290,7 +12295,6 @@
       "영미 문학 읽기",
       "영어 발표와 토론",
       "심화 영어",
-      "심화 영어 독해와 작문",
       "직무 영어",
       "역학과 에너지",
       "전자기와 양자",
@@ -12325,7 +12329,6 @@
       "영미 문학 읽기",
       "영어 발표와 토론",
       "심화 영어",
-      "심화 영어 독해와 작문",
       "직무 영어",
       "역학과 에너지",
       "전자기와 양자",
@@ -12360,7 +12363,6 @@
       "영미 문학 읽기",
       "영어 발표와 토론",
       "심화 영어",
-      "심화 영어 독해와 작문",
       "직무 영어",
       "역학과 에너지",
       "전자기와 양자",
@@ -12395,7 +12397,6 @@
       "영미 문학 읽기",
       "영어 발표와 토론",
       "심화 영어",
-      "심화 영어 독해와 작문",
       "직무 영어",
       "역학과 에너지",
       "전자기와 양자",
@@ -12565,7 +12566,6 @@
       "미적분Ⅱ",
       "심화 영어",
       "영어 발표와 토론",
-      "심화 영어 독해와 작문",
       "물질과 에너지",
       "화학 반응의 세계",
       "세포와 물질대사",
@@ -12595,7 +12595,6 @@
       "미적분Ⅱ",
       "심화 영어",
       "영어 발표와 토론",
-      "심화 영어 독해와 작문",
       "물질과 에너지",
       "화학 반응의 세계",
       "세포와 물질대사",
@@ -13001,7 +13000,6 @@
       "인공지능 수학",
       "영어 발표와 토론",
       "심화 영어",
-      "심화 영어 독해와 작문",
       "역학과 에너지",
       "전자기와 양자",
       "물질과 에너지",
@@ -13032,7 +13030,6 @@
       "인공지능 수학",
       "영어 발표와 토론",
       "심화 영어",
-      "심화 영어 독해와 작문",
       "역학과 에너지",
       "전자기와 양자",
       "물질과 에너지",
@@ -13166,13 +13163,13 @@
    "city": "경기",
    "homepage": "http://www.yongin.ac.kr",
    "units": [],
-   "specStatus": "unverified",
-   "sourceType": "",
-   "sourceTitle": "",
-   "sourceUrl": "",
+   "specStatus": "unspecified",
+   "sourceType": "admission_office_2028",
+   "sourceTitle": "2028학년도 대학입학전형계획(대학 공개 원문)",
+   "sourceUrl": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/%EC%9A%A9%EC%9D%B8%EB%8C%80%ED%95%99%EA%B5%90/%EC%9A%A9%EC%9D%B8%EB%8C%80%ED%95%99%EA%B5%90_2028학년도_대학입학전형계획.pdf",
    "sourcePage": null,
-   "specDate": "",
-   "note": "이번 수록에서 이 대학의 2028 권장과목 원문을 확인하지 않았습니다. \"미지정\"이 아니라 \"확인 전\" 상태입니다. 대학 입학처에서 확인이 필요합니다.",
+   "specDate": "2026-04-30",
+   "note": "2028학년도 입학전형 시행계획 원문(전문)에 모집단위별 권장과목 항목이 없습니다. 대학이 별도 권장과목 안내를 공개하면 미지정이 아니게 되므로 갱신이 필요합니다. (2026-12-02 확인) 이 대학은 2028학년도 모집단위별 권장(권장 이수) 과목을 지정·공개하지 않았습니다. 이는 \"이수 제한이 없다\"는 뜻이 아니며, 대학이 공개한 자료가 없다는 뜻입니다.",
    "searchAlias": ""
   },
   {
@@ -13226,13 +13223,13 @@
    "city": "울산",
    "homepage": "https://www.unist.ac.kr",
    "units": [],
-   "specStatus": "unverified",
-   "sourceType": "",
-   "sourceTitle": "",
-   "sourceUrl": "",
+   "specStatus": "unspecified",
+   "sourceType": "admission_office_2028",
+   "sourceTitle": "2028학년도 울산과학기술원(UNIST) 대학입학전형 시행계획",
+   "sourceUrl": "https://adm-u.unist.ac.kr/admission/community/entire.do?articleNo=280136&attachNo=575151&mode=download",
    "sourcePage": null,
-   "specDate": "",
-   "note": "이번 수록에서 이 대학의 2028 권장과목 원문을 확인하지 않았습니다. \"미지정\"이 아니라 \"확인 전\" 상태입니다. 대학 입학처에서 확인이 필요합니다.",
+   "specDate": "2026-04-30",
+   "note": "무학과(이공) 선발이라 모집단위별 권장과목을 두지 않았고, 2028 시행계획 전문에도 권장과목 항목이 없습니다. 서류·면접에서 수학·과학 교과 이수와 진로선택과목 이수를 정성적으로 본다는 서술만 있습니다. (2026-12-02 확인) 이 대학은 2028학년도 모집단위별 권장(권장 이수) 과목을 지정·공개하지 않았습니다. 이는 \"이수 제한이 없다\"는 뜻이 아니며, 대학이 공개한 자료가 없다는 뜻입니다.",
    "searchAlias": "유니스트 UNIST"
   },
   {
@@ -13408,13 +13405,13 @@
    "city": "대전",
    "homepage": "http://www.eulji.ac.kr",
    "units": [],
-   "specStatus": "unverified",
-   "sourceType": "",
-   "sourceTitle": "",
-   "sourceUrl": "",
+   "specStatus": "unspecified",
+   "sourceType": "admission_office_2028",
+   "sourceTitle": "2028학년도 대학입학전형계획(대학 공개 원문)",
+   "sourceUrl": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/%EC%9D%84%EC%A7%80%EB%8C%80%ED%95%99%EA%B5%90/%EC%9D%84%EC%A7%80%EB%8C%80%ED%95%99%EA%B5%90_2028학년도_대학입학전형계획.pdf",
    "sourcePage": null,
-   "specDate": "",
-   "note": "이번 수록에서 이 대학의 2028 권장과목 원문을 확인하지 않았습니다. \"미지정\"이 아니라 \"확인 전\" 상태입니다. 대학 입학처에서 확인이 필요합니다.",
+   "specDate": "2026-04-30",
+   "note": "2028학년도 입학전형 시행계획 원문(전문)에 모집단위별 권장과목 항목이 없습니다. 대학이 별도 권장과목 안내를 공개하면 미지정이 아니게 되므로 갱신이 필요합니다. (2026-12-02 확인) 이 대학은 2028학년도 모집단위별 권장(권장 이수) 과목을 지정·공개하지 않았습니다. 이는 \"이수 제한이 없다\"는 뜻이 아니며, 대학이 공개한 자료가 없다는 뜻입니다.",
    "searchAlias": ""
   },
   {
@@ -13427,14 +13424,564 @@
    "region": "서울특별시",
    "city": "서울",
    "homepage": "http://www.ewha.ac.kr",
-   "units": [],
-   "specStatus": "needs_manual",
+   "units": [
+    {
+     "unit": "수학과",
+     "group": "자연과학대학",
+     "core": "",
+     "recommended": "미적분Ⅱ, 기하, 물리학, 화학, 생명과학, 지구과학, 역학과 에너지, 전자기와 양자, 물질과 에너지, 화학 반응의 세계, 세포와 물질대사, 생물의 유전, 지구시스템과학, 행성우주과학",
+     "note": "수학 진로선택 1과목과 과학 과목을 권장. 이수 여부는 서류평가 전형에서 정성평가로만 반영되고 정량 가감점은 없음. 권장과목을 제시하지 않은 모집단위는 자유 선택.",
+     "coreSubjects": [],
+     "recSubjects": [
+      "미적분Ⅱ",
+      "기하",
+      "물리학",
+      "화학",
+      "생명과학",
+      "지구과학",
+      "역학과 에너지",
+      "전자기와 양자",
+      "물질과 에너지",
+      "화학 반응의 세계",
+      "세포와 물질대사",
+      "생물의 유전",
+      "지구시스템과학",
+      "행성우주과학"
+     ]
+    },
+    {
+     "unit": "통계학과",
+     "group": "자연과학대학",
+     "core": "",
+     "recommended": "미적분Ⅱ, 기하, 물리학, 화학, 생명과학, 지구과학, 역학과 에너지, 전자기와 양자, 물질과 에너지, 화학 반응의 세계, 세포와 물질대사, 생물의 유전, 지구시스템과학, 행성우주과학",
+     "note": "수학 진로선택 1과목과 과학 과목을 권장. 이수 여부는 서류평가 전형에서 정성평가로만 반영되고 정량 가감점은 없음. 권장과목을 제시하지 않은 모집단위는 자유 선택.",
+     "coreSubjects": [],
+     "recSubjects": [
+      "미적분Ⅱ",
+      "기하",
+      "물리학",
+      "화학",
+      "생명과학",
+      "지구과학",
+      "역학과 에너지",
+      "전자기와 양자",
+      "물질과 에너지",
+      "화학 반응의 세계",
+      "세포와 물질대사",
+      "생물의 유전",
+      "지구시스템과학",
+      "행성우주과학"
+     ]
+    },
+    {
+     "unit": "건축학과",
+     "group": "공과대학",
+     "core": "",
+     "recommended": "미적분Ⅱ, 기하, 물리학, 화학, 생명과학, 지구과학, 역학과 에너지, 전자기와 양자, 물질과 에너지, 화학 반응의 세계, 세포와 물질대사, 생물의 유전, 지구시스템과학, 행성우주과학",
+     "note": "수학 진로선택 1과목과 과학 과목을 권장. 이수 여부는 서류평가 전형에서 정성평가로만 반영되고 정량 가감점은 없음. 권장과목을 제시하지 않은 모집단위는 자유 선택.",
+     "coreSubjects": [],
+     "recSubjects": [
+      "미적분Ⅱ",
+      "기하",
+      "물리학",
+      "화학",
+      "생명과학",
+      "지구과학",
+      "역학과 에너지",
+      "전자기와 양자",
+      "물질과 에너지",
+      "화학 반응의 세계",
+      "세포와 물질대사",
+      "생물의 유전",
+      "지구시스템과학",
+      "행성우주과학"
+     ]
+    },
+    {
+     "unit": "건축도시시스템공학과",
+     "group": "공과대학",
+     "core": "",
+     "recommended": "미적분Ⅱ, 기하, 물리학, 화학, 생명과학, 지구과학, 역학과 에너지, 전자기와 양자, 물질과 에너지, 화학 반응의 세계, 세포와 물질대사, 생물의 유전, 지구시스템과학, 행성우주과학",
+     "note": "수학 진로선택 1과목과 과학 과목을 권장. 이수 여부는 서류평가 전형에서 정성평가로만 반영되고 정량 가감점은 없음. 권장과목을 제시하지 않은 모집단위는 자유 선택.",
+     "coreSubjects": [],
+     "recSubjects": [
+      "미적분Ⅱ",
+      "기하",
+      "물리학",
+      "화학",
+      "생명과학",
+      "지구과학",
+      "역학과 에너지",
+      "전자기와 양자",
+      "물질과 에너지",
+      "화학 반응의 세계",
+      "세포와 물질대사",
+      "생물의 유전",
+      "지구시스템과학",
+      "행성우주과학"
+     ]
+    },
+    {
+     "unit": "환경공학과",
+     "group": "공과대학",
+     "core": "",
+     "recommended": "미적분Ⅱ, 기하, 물리학, 화학, 생명과학, 지구과학, 역학과 에너지, 전자기와 양자, 물질과 에너지, 화학 반응의 세계, 세포와 물질대사, 생물의 유전, 지구시스템과학, 행성우주과학",
+     "note": "수학 진로선택 1과목과 과학 과목을 권장. 이수 여부는 서류평가 전형에서 정성평가로만 반영되고 정량 가감점은 없음. 권장과목을 제시하지 않은 모집단위는 자유 선택.",
+     "coreSubjects": [],
+     "recSubjects": [
+      "미적분Ⅱ",
+      "기하",
+      "물리학",
+      "화학",
+      "생명과학",
+      "지구과학",
+      "역학과 에너지",
+      "전자기와 양자",
+      "물질과 에너지",
+      "화학 반응의 세계",
+      "세포와 물질대사",
+      "생물의 유전",
+      "지구시스템과학",
+      "행성우주과학"
+     ]
+    },
+    {
+     "unit": "기후에너지시스템공학과",
+     "group": "공과대학",
+     "core": "",
+     "recommended": "미적분Ⅱ, 기하, 물리학, 화학, 생명과학, 지구과학, 역학과 에너지, 전자기와 양자, 물질과 에너지, 화학 반응의 세계, 세포와 물질대사, 생물의 유전, 지구시스템과학, 행성우주과학",
+     "note": "수학 진로선택 1과목과 과학 과목을 권장. 이수 여부는 서류평가 전형에서 정성평가로만 반영되고 정량 가감점은 없음. 권장과목을 제시하지 않은 모집단위는 자유 선택.",
+     "coreSubjects": [],
+     "recSubjects": [
+      "미적분Ⅱ",
+      "기하",
+      "물리학",
+      "화학",
+      "생명과학",
+      "지구과학",
+      "역학과 에너지",
+      "전자기와 양자",
+      "물질과 에너지",
+      "화학 반응의 세계",
+      "세포와 물질대사",
+      "생물의 유전",
+      "지구시스템과학",
+      "행성우주과학"
+     ]
+    },
+    {
+     "unit": "식품영양학과",
+     "group": "신산업융합대학",
+     "core": "",
+     "recommended": "미적분Ⅱ, 기하, 물리학, 화학, 생명과학, 지구과학, 역학과 에너지, 전자기와 양자, 물질과 에너지, 화학 반응의 세계, 세포와 물질대사, 생물의 유전, 지구시스템과학, 행성우주과학",
+     "note": "수학 진로선택 1과목과 과학 과목을 권장. 이수 여부는 서류평가 전형에서 정성평가로만 반영되고 정량 가감점은 없음. 권장과목을 제시하지 않은 모집단위는 자유 선택.",
+     "coreSubjects": [],
+     "recSubjects": [
+      "미적분Ⅱ",
+      "기하",
+      "물리학",
+      "화학",
+      "생명과학",
+      "지구과학",
+      "역학과 에너지",
+      "전자기와 양자",
+      "물질과 에너지",
+      "화학 반응의 세계",
+      "세포와 물질대사",
+      "생물의 유전",
+      "지구시스템과학",
+      "행성우주과학"
+     ]
+    },
+    {
+     "unit": "융합보건학과",
+     "group": "신산업융합대학",
+     "core": "",
+     "recommended": "미적분Ⅱ, 기하, 물리학, 화학, 생명과학, 지구과학, 역학과 에너지, 전자기와 양자, 물질과 에너지, 화학 반응의 세계, 세포와 물질대사, 생물의 유전, 지구시스템과학, 행성우주과학",
+     "note": "수학 진로선택 1과목과 과학 과목을 권장. 이수 여부는 서류평가 전형에서 정성평가로만 반영되고 정량 가감점은 없음. 권장과목을 제시하지 않은 모집단위는 자유 선택.",
+     "coreSubjects": [],
+     "recSubjects": [
+      "미적분Ⅱ",
+      "기하",
+      "물리학",
+      "화학",
+      "생명과학",
+      "지구과학",
+      "역학과 에너지",
+      "전자기와 양자",
+      "물질과 에너지",
+      "화학 반응의 세계",
+      "세포와 물질대사",
+      "생물의 유전",
+      "지구시스템과학",
+      "행성우주과학"
+     ]
+    },
+    {
+     "unit": "과학교육과",
+     "group": "사범대학",
+     "core": "",
+     "recommended": "미적분Ⅱ, 기하, 물리학, 화학, 생명과학, 지구과학, 역학과 에너지, 전자기와 양자, 물질과 에너지, 화학 반응의 세계, 세포와 물질대사, 생물의 유전, 지구시스템과학, 행성우주과학",
+     "note": "수학 진로선택 1과목과 과학 과목을 권장. 이수 여부는 서류평가 전형에서 정성평가로만 반영되고 정량 가감점은 없음. 권장과목을 제시하지 않은 모집단위는 자유 선택.",
+     "coreSubjects": [],
+     "recSubjects": [
+      "미적분Ⅱ",
+      "기하",
+      "물리학",
+      "화학",
+      "생명과학",
+      "지구과학",
+      "역학과 에너지",
+      "전자기와 양자",
+      "물질과 에너지",
+      "화학 반응의 세계",
+      "세포와 물질대사",
+      "생물의 유전",
+      "지구시스템과학",
+      "행성우주과학"
+     ]
+    },
+    {
+     "unit": "수학교육과",
+     "group": "사범대학",
+     "core": "",
+     "recommended": "미적분Ⅱ, 기하, 물리학, 화학, 생명과학, 지구과학, 역학과 에너지, 전자기와 양자, 물질과 에너지, 화학 반응의 세계, 세포와 물질대사, 생물의 유전, 지구시스템과학, 행성우주과학",
+     "note": "수학 진로선택 1과목과 과학 과목을 권장. 이수 여부는 서류평가 전형에서 정성평가로만 반영되고 정량 가감점은 없음. 권장과목을 제시하지 않은 모집단위는 자유 선택.",
+     "coreSubjects": [],
+     "recSubjects": [
+      "미적분Ⅱ",
+      "기하",
+      "물리학",
+      "화학",
+      "생명과학",
+      "지구과학",
+      "역학과 에너지",
+      "전자기와 양자",
+      "물질과 에너지",
+      "화학 반응의 세계",
+      "세포와 물질대사",
+      "생물의 유전",
+      "지구시스템과학",
+      "행성우주과학"
+     ]
+    },
+    {
+     "unit": "물리학과",
+     "group": "자연과학대학",
+     "core": "",
+     "recommended": "미적분Ⅱ, 기하, 물리학, 화학, 생명과학, 역학과 에너지, 전자기와 양자, 물질과 에너지, 화학 반응의 세계, 세포와 물질대사, 생물의 유전",
+     "note": "수학 진로선택 1과목과 과학 과목을 권장. 이수 여부는 서류평가 전형에서 정성평가로만 반영되고 정량 가감점은 없음. 권장과목을 제시하지 않은 모집단위는 자유 선택.",
+     "coreSubjects": [],
+     "recSubjects": [
+      "미적분Ⅱ",
+      "기하",
+      "물리학",
+      "화학",
+      "생명과학",
+      "역학과 에너지",
+      "전자기와 양자",
+      "물질과 에너지",
+      "화학 반응의 세계",
+      "세포와 물질대사",
+      "생물의 유전"
+     ]
+    },
+    {
+     "unit": "화학·나노과학과",
+     "group": "자연과학대학",
+     "core": "",
+     "recommended": "미적분Ⅱ, 기하, 물리학, 화학, 생명과학, 역학과 에너지, 전자기와 양자, 물질과 에너지, 화학 반응의 세계, 세포와 물질대사, 생물의 유전",
+     "note": "수학 진로선택 1과목과 과학 과목을 권장. 이수 여부는 서류평가 전형에서 정성평가로만 반영되고 정량 가감점은 없음. 권장과목을 제시하지 않은 모집단위는 자유 선택.",
+     "coreSubjects": [],
+     "recSubjects": [
+      "미적분Ⅱ",
+      "기하",
+      "물리학",
+      "화학",
+      "생명과학",
+      "역학과 에너지",
+      "전자기와 양자",
+      "물질과 에너지",
+      "화학 반응의 세계",
+      "세포와 물질대사",
+      "생물의 유전"
+     ]
+    },
+    {
+     "unit": "생명과학과",
+     "group": "자연과학대학",
+     "core": "",
+     "recommended": "미적분Ⅱ, 기하, 물리학, 화학, 생명과학, 역학과 에너지, 전자기와 양자, 물질과 에너지, 화학 반응의 세계, 세포와 물질대사, 생물의 유전",
+     "note": "수학 진로선택 1과목과 과학 과목을 권장. 이수 여부는 서류평가 전형에서 정성평가로만 반영되고 정량 가감점은 없음. 권장과목을 제시하지 않은 모집단위는 자유 선택.",
+     "coreSubjects": [],
+     "recSubjects": [
+      "미적분Ⅱ",
+      "기하",
+      "물리학",
+      "화학",
+      "생명과학",
+      "역학과 에너지",
+      "전자기와 양자",
+      "물질과 에너지",
+      "화학 반응의 세계",
+      "세포와 물질대사",
+      "생물의 유전"
+     ]
+    },
+    {
+     "unit": "전자전기공학전공",
+     "group": "공과대학",
+     "core": "",
+     "recommended": "미적분Ⅱ, 기하, 물리학, 화학, 생명과학, 역학과 에너지, 전자기와 양자, 물질과 에너지, 화학 반응의 세계, 세포와 물질대사, 생물의 유전",
+     "note": "수학 진로선택 1과목과 과학 과목을 권장. 이수 여부는 서류평가 전형에서 정성평가로만 반영되고 정량 가감점은 없음. 권장과목을 제시하지 않은 모집단위는 자유 선택.",
+     "coreSubjects": [],
+     "recSubjects": [
+      "미적분Ⅱ",
+      "기하",
+      "물리학",
+      "화학",
+      "생명과학",
+      "역학과 에너지",
+      "전자기와 양자",
+      "물질과 에너지",
+      "화학 반응의 세계",
+      "세포와 물질대사",
+      "생물의 유전"
+     ]
+    },
+    {
+     "unit": "지능형반도체공학전공",
+     "group": "공과대학",
+     "core": "",
+     "recommended": "미적분Ⅱ, 기하, 물리학, 화학, 생명과학, 역학과 에너지, 전자기와 양자, 물질과 에너지, 화학 반응의 세계, 세포와 물질대사, 생물의 유전",
+     "note": "수학 진로선택 1과목과 과학 과목을 권장. 이수 여부는 서류평가 전형에서 정성평가로만 반영되고 정량 가감점은 없음. 권장과목을 제시하지 않은 모집단위는 자유 선택.",
+     "coreSubjects": [],
+     "recSubjects": [
+      "미적분Ⅱ",
+      "기하",
+      "물리학",
+      "화학",
+      "생명과학",
+      "역학과 에너지",
+      "전자기와 양자",
+      "물질과 에너지",
+      "화학 반응의 세계",
+      "세포와 물질대사",
+      "생물의 유전"
+     ]
+    },
+    {
+     "unit": "식품생명공학과",
+     "group": "공과대학",
+     "core": "",
+     "recommended": "미적분Ⅱ, 기하, 물리학, 화학, 생명과학, 역학과 에너지, 전자기와 양자, 물질과 에너지, 화학 반응의 세계, 세포와 물질대사, 생물의 유전",
+     "note": "수학 진로선택 1과목과 과학 과목을 권장. 이수 여부는 서류평가 전형에서 정성평가로만 반영되고 정량 가감점은 없음. 권장과목을 제시하지 않은 모집단위는 자유 선택.",
+     "coreSubjects": [],
+     "recSubjects": [
+      "미적분Ⅱ",
+      "기하",
+      "물리학",
+      "화학",
+      "생명과학",
+      "역학과 에너지",
+      "전자기와 양자",
+      "물질과 에너지",
+      "화학 반응의 세계",
+      "세포와 물질대사",
+      "생물의 유전"
+     ]
+    },
+    {
+     "unit": "화공신소재공학과",
+     "group": "공과대학",
+     "core": "",
+     "recommended": "미적분Ⅱ, 기하, 물리학, 화학, 생명과학, 역학과 에너지, 전자기와 양자, 물질과 에너지, 화학 반응의 세계, 세포와 물질대사, 생물의 유전",
+     "note": "수학 진로선택 1과목과 과학 과목을 권장. 이수 여부는 서류평가 전형에서 정성평가로만 반영되고 정량 가감점은 없음. 권장과목을 제시하지 않은 모집단위는 자유 선택.",
+     "coreSubjects": [],
+     "recSubjects": [
+      "미적분Ⅱ",
+      "기하",
+      "물리학",
+      "화학",
+      "생명과학",
+      "역학과 에너지",
+      "전자기와 양자",
+      "물질과 에너지",
+      "화학 반응의 세계",
+      "세포와 물질대사",
+      "생물의 유전"
+     ]
+    },
+    {
+     "unit": "휴먼기계바이오공학과",
+     "group": "공과대학",
+     "core": "",
+     "recommended": "미적분Ⅱ, 기하, 물리학, 화학, 생명과학, 역학과 에너지, 전자기와 양자, 물질과 에너지, 화학 반응의 세계, 세포와 물질대사, 생물의 유전",
+     "note": "수학 진로선택 1과목과 과학 과목을 권장. 이수 여부는 서류평가 전형에서 정성평가로만 반영되고 정량 가감점은 없음. 권장과목을 제시하지 않은 모집단위는 자유 선택.",
+     "coreSubjects": [],
+     "recSubjects": [
+      "미적분Ⅱ",
+      "기하",
+      "물리학",
+      "화학",
+      "생명과학",
+      "역학과 에너지",
+      "전자기와 양자",
+      "물질과 에너지",
+      "화학 반응의 세계",
+      "세포와 물질대사",
+      "생물의 유전"
+     ]
+    },
+    {
+     "unit": "컴퓨터공학과",
+     "group": "인공지능대학",
+     "core": "",
+     "recommended": "미적분Ⅱ, 기하, 물리학, 화학, 생명과학, 역학과 에너지, 전자기와 양자, 물질과 에너지, 화학 반응의 세계, 세포와 물질대사, 생물의 유전",
+     "note": "수학 진로선택 1과목과 과학 과목을 권장. 이수 여부는 서류평가 전형에서 정성평가로만 반영되고 정량 가감점은 없음. 권장과목을 제시하지 않은 모집단위는 자유 선택.",
+     "coreSubjects": [],
+     "recSubjects": [
+      "미적분Ⅱ",
+      "기하",
+      "물리학",
+      "화학",
+      "생명과학",
+      "역학과 에너지",
+      "전자기와 양자",
+      "물질과 에너지",
+      "화학 반응의 세계",
+      "세포와 물질대사",
+      "생물의 유전"
+     ]
+    },
+    {
+     "unit": "사이버보안학과",
+     "group": "인공지능대학",
+     "core": "",
+     "recommended": "미적분Ⅱ, 기하, 물리학, 화학, 생명과학, 역학과 에너지, 전자기와 양자, 물질과 에너지, 화학 반응의 세계, 세포와 물질대사, 생물의 유전",
+     "note": "수학 진로선택 1과목과 과학 과목을 권장. 이수 여부는 서류평가 전형에서 정성평가로만 반영되고 정량 가감점은 없음. 권장과목을 제시하지 않은 모집단위는 자유 선택.",
+     "coreSubjects": [],
+     "recSubjects": [
+      "미적분Ⅱ",
+      "기하",
+      "물리학",
+      "화학",
+      "생명과학",
+      "역학과 에너지",
+      "전자기와 양자",
+      "물질과 에너지",
+      "화학 반응의 세계",
+      "세포와 물질대사",
+      "생물의 유전"
+     ]
+    },
+    {
+     "unit": "인공지능데이터사이언스학부",
+     "group": "인공지능대학",
+     "core": "",
+     "recommended": "미적분Ⅱ, 기하, 물리학, 화학, 생명과학, 역학과 에너지, 전자기와 양자, 물질과 에너지, 화학 반응의 세계, 세포와 물질대사, 생물의 유전",
+     "note": "수학 진로선택 1과목과 과학 과목을 권장. 이수 여부는 서류평가 전형에서 정성평가로만 반영되고 정량 가감점은 없음. 권장과목을 제시하지 않은 모집단위는 자유 선택.",
+     "coreSubjects": [],
+     "recSubjects": [
+      "미적분Ⅱ",
+      "기하",
+      "물리학",
+      "화학",
+      "생명과학",
+      "역학과 에너지",
+      "전자기와 양자",
+      "물질과 에너지",
+      "화학 반응의 세계",
+      "세포와 물질대사",
+      "생물의 유전"
+     ]
+    },
+    {
+     "unit": "간호학부",
+     "group": "간호대학",
+     "core": "",
+     "recommended": "미적분Ⅱ, 기하, 물리학, 화학, 생명과학, 역학과 에너지, 전자기와 양자, 물질과 에너지, 화학 반응의 세계, 세포와 물질대사, 생물의 유전",
+     "note": "수학 진로선택 1과목과 과학 과목을 권장. 이수 여부는 서류평가 전형에서 정성평가로만 반영되고 정량 가감점은 없음. 권장과목을 제시하지 않은 모집단위는 자유 선택.",
+     "coreSubjects": [],
+     "recSubjects": [
+      "미적분Ⅱ",
+      "기하",
+      "물리학",
+      "화학",
+      "생명과학",
+      "역학과 에너지",
+      "전자기와 양자",
+      "물질과 에너지",
+      "화학 반응의 세계",
+      "세포와 물질대사",
+      "생물의 유전"
+     ]
+    },
+    {
+     "unit": "뇌·인지과학부",
+     "group": "스크랜튼대학",
+     "core": "",
+     "recommended": "미적분Ⅱ, 기하, 물리학, 화학, 생명과학, 역학과 에너지, 전자기와 양자, 물질과 에너지, 화학 반응의 세계, 세포와 물질대사, 생물의 유전",
+     "note": "수학 진로선택 1과목과 과학 과목을 권장. 이수 여부는 서류평가 전형에서 정성평가로만 반영되고 정량 가감점은 없음. 권장과목을 제시하지 않은 모집단위는 자유 선택.",
+     "coreSubjects": [],
+     "recSubjects": [
+      "미적분Ⅱ",
+      "기하",
+      "물리학",
+      "화학",
+      "생명과학",
+      "역학과 에너지",
+      "전자기와 양자",
+      "물질과 에너지",
+      "화학 반응의 세계",
+      "세포와 물질대사",
+      "생물의 유전"
+     ]
+    },
+    {
+     "unit": "의예과",
+     "group": "의과대학",
+     "core": "",
+     "recommended": "미적분Ⅱ, 기하, 화학, 생명과학, 물질과 에너지, 화학 반응의 세계, 세포와 물질대사, 생물의 유전",
+     "note": "수학 진로선택 1과목과 과학 과목을 권장. 이수 여부는 서류평가 전형에서 정성평가로만 반영되고 정량 가감점은 없음. 권장과목을 제시하지 않은 모집단위는 자유 선택.",
+     "coreSubjects": [],
+     "recSubjects": [
+      "미적분Ⅱ",
+      "기하",
+      "화학",
+      "생명과학",
+      "물질과 에너지",
+      "화학 반응의 세계",
+      "세포와 물질대사",
+      "생물의 유전"
+     ]
+    },
+    {
+     "unit": "약학전공",
+     "group": "약학대학",
+     "core": "",
+     "recommended": "미적분Ⅱ, 기하, 화학, 생명과학, 물질과 에너지, 화학 반응의 세계, 세포와 물질대사, 생물의 유전",
+     "note": "수학 진로선택 1과목과 과학 과목을 권장. 이수 여부는 서류평가 전형에서 정성평가로만 반영되고 정량 가감점은 없음. 권장과목을 제시하지 않은 모집단위는 자유 선택.",
+     "coreSubjects": [],
+     "recSubjects": [
+      "미적분Ⅱ",
+      "기하",
+      "화학",
+      "생명과학",
+      "물질과 에너지",
+      "화학 반응의 세계",
+      "세포와 물질대사",
+      "생물의 유전"
+     ]
+    }
+   ],
+   "specStatus": "specified_admission",
    "sourceType": "admission_office_2028",
-   "sourceTitle": "2028학년도 대입전형 권장 이수과목 안내",
+   "sourceTitle": "2028학년도 이화여자대학교 대입전형 권장 이수과목 안내",
    "sourceUrl": "https://admission.ewha.ac.kr/common/download.File.asp?strRealFileName=/upload/BBS0004/20260424112925NMLNE6.PDF&strFileName=x.pdf",
    "sourcePage": null,
    "specDate": "2026-04-30",
-   "note": "원문이 이미지 PDF(텍스트 층 없음)라 자동 추출 불가 — OCR 필요 — 대학이 공개한 권장과목 안내는 있으나 자동 추출하지 못했습니다. 원문을 확인하세요.",
+   "note": "자연·공학·인공지능·간호 계열과 의·약 계열을 3개 그룹으로 나눠 권장과목을 제시했다. 원문은 이미지 PDF라 페이지 그림을 읽어 옮겼다(자동 텍스트 추출 불가).",
    "searchAlias": "이화여대"
   },
   {
@@ -13468,13 +14015,13 @@
    "city": "인천",
    "homepage": "http://www.iccu.ac.kr",
    "units": [],
-   "specStatus": "unverified",
-   "sourceType": "",
-   "sourceTitle": "",
-   "sourceUrl": "",
+   "specStatus": "unspecified",
+   "sourceType": "admission_office_2028",
+   "sourceTitle": "2028학년도 대학입학전형계획(대학 공개 원문)",
+   "sourceUrl": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/%EC%9D%B8%EC%B2%9C%EA%B0%80%ED%86%A8%EB%A6%AD%EB%8C%80%ED%95%99%EA%B5%90/%EC%9D%B8%EC%B2%9C%EA%B0%80%ED%86%A8%EB%A6%AD%EB%8C%80%ED%95%99%EA%B5%90_2028학년도_대학입학전형계획.pdf",
    "sourcePage": null,
-   "specDate": "",
-   "note": "이번 수록에서 이 대학의 2028 권장과목 원문을 확인하지 않았습니다. \"미지정\"이 아니라 \"확인 전\" 상태입니다. 대학 입학처에서 확인이 필요합니다.",
+   "specDate": "2026-04-30",
+   "note": "2028학년도 입학전형 시행계획 원문(전문)에 모집단위별 권장과목 항목이 없습니다. 대학이 별도 권장과목 안내를 공개하면 미지정이 아니게 되므로 갱신이 필요합니다. (2026-12-02 확인) 이 대학은 2028학년도 모집단위별 권장(권장 이수) 과목을 지정·공개하지 않았습니다. 이는 \"이수 제한이 없다\"는 뜻이 아니며, 대학이 공개한 자료가 없다는 뜻입니다.",
    "searchAlias": ""
   },
   {
@@ -13488,13 +14035,13 @@
    "city": "인천",
    "homepage": "https://www.inu.ac.kr/",
    "units": [],
-   "specStatus": "unverified",
-   "sourceType": "",
-   "sourceTitle": "",
-   "sourceUrl": "",
+   "specStatus": "unspecified",
+   "sourceType": "admission_office_2028",
+   "sourceTitle": "2028학년도 대학입학전형계획(대학 공개 원문)",
+   "sourceUrl": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/%EC%9D%B8%EC%B2%9C%EB%8C%80%ED%95%99%EA%B5%90/%EC%9D%B8%EC%B2%9C%EB%8C%80%ED%95%99%EA%B5%90_2028학년도_대학입학전형계획.pdf",
    "sourcePage": null,
-   "specDate": "",
-   "note": "이번 수록에서 이 대학의 2028 권장과목 원문을 확인하지 않았습니다. \"미지정\"이 아니라 \"확인 전\" 상태입니다. 대학 입학처에서 확인이 필요합니다.",
+   "specDate": "2026-04-30",
+   "note": "2028학년도 입학전형 시행계획 원문(전문)에 모집단위별 권장과목 항목이 없습니다. 대학이 별도 권장과목 안내를 공개하면 미지정이 아니게 되므로 갱신이 필요합니다. (2026-12-02 확인) 이 대학은 2028학년도 모집단위별 권장(권장 이수) 과목을 지정·공개하지 않았습니다. 이는 \"이수 제한이 없다\"는 뜻이 아니며, 대학이 공개한 자료가 없다는 뜻입니다.",
    "searchAlias": ""
   },
   {
@@ -13723,7 +14270,9 @@
      "core": "생명과학 화학",
      "recommended": "",
      "note": "",
-     "coreSubjects": [],
+     "coreSubjects": [
+      "생명과학 화학"
+     ],
      "recSubjects": [],
      "answerMerged": true,
      "rawRowRef": "p.60-x309"
@@ -14179,7 +14728,8 @@
      "note": "",
      "coreSubjects": [
       "사회",
-      "화학"
+      "화학",
+      "기술"
      ],
      "recSubjects": [],
      "answerMerged": true,
@@ -14294,7 +14844,8 @@
      "note": "",
      "coreSubjects": [
       "영어",
-      "화학"
+      "화학",
+      "기술"
      ],
      "recSubjects": [],
      "answerMerged": true,
@@ -15377,8 +15928,7 @@
      "coreSubjects": [
       "국어",
       "영어",
-      "제2외국어",
-      "교양"
+      "제2외국어"
      ],
      "recSubjects": [],
      "answerMerged": true,
@@ -15701,6 +16251,7 @@
      "recommended": "",
      "note": "융합 선택 과목: 창의 공학 설계, 소프트웨어와 생활 물리학 외 과학교과 진로 선택 과목, 융합 선택 과목 1과목 이상 1과목 이상",
      "coreSubjects": [
+      "가정",
       "인공지능 기초"
      ],
      "recSubjects": [],
@@ -15754,6 +16305,7 @@
      "note": "- 융합 선택 과목: 창의 공학 설계, 소프트웨어 생활",
      "coreSubjects": [
       "미적분Ⅰ",
+      "가정",
       "데이터 과학"
      ],
      "recSubjects": [],
@@ -15768,8 +16320,7 @@
      "note": "6과목 이상",
      "coreSubjects": [
       "국어",
-      "수학",
-      "예술"
+      "수학"
      ],
      "recSubjects": [],
      "answerMerged": true,
@@ -15808,8 +16359,7 @@
      "note": "2과목 이상",
      "coreSubjects": [
       "국어",
-      "사회",
-      "예술"
+      "사회"
      ],
      "recSubjects": [],
      "answerMerged": true,
@@ -16053,13 +16603,13 @@
    "city": "제주",
    "homepage": "http://www.jejunu.ac.kr",
    "units": [],
-   "specStatus": "unverified",
-   "sourceType": "",
-   "sourceTitle": "",
-   "sourceUrl": "",
+   "specStatus": "unspecified",
+   "sourceType": "admission_office_2028",
+   "sourceTitle": "2028학년도 대학입학전형계획(대학 공개 원문)",
+   "sourceUrl": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/%EC%A0%9C%EC%A3%BC%EB%8C%80%ED%95%99%EA%B5%90/%EC%A0%9C%EC%A3%BC%EB%8C%80%ED%95%99%EA%B5%90_2028학년도_대학입학전형계획.pdf",
    "sourcePage": null,
-   "specDate": "",
-   "note": "이번 수록에서 이 대학의 2028 권장과목 원문을 확인하지 않았습니다. \"미지정\"이 아니라 \"확인 전\" 상태입니다. 대학 입학처에서 확인이 필요합니다.",
+   "specDate": "2026-04-30",
+   "note": "2028학년도 입학전형 시행계획 원문(전문)에 모집단위별 권장과목 항목이 없습니다. 대학이 별도 권장과목 안내를 공개하면 미지정이 아니게 되므로 갱신이 필요합니다. (2026-12-02 확인) 이 대학은 2028학년도 모집단위별 권장(권장 이수) 과목을 지정·공개하지 않았습니다. 이는 \"이수 제한이 없다\"는 뜻이 아니며, 대학이 공개한 자료가 없다는 뜻입니다.",
    "searchAlias": ""
   },
   {
@@ -16974,13 +17524,13 @@
    "city": "경기",
    "homepage": "http://www.cha.ac.kr",
    "units": [],
-   "specStatus": "unverified",
-   "sourceType": "",
-   "sourceTitle": "",
-   "sourceUrl": "",
+   "specStatus": "unspecified",
+   "sourceType": "admission_office_2028",
+   "sourceTitle": "2028학년도 대학입학전형계획(대학 공개 원문)",
+   "sourceUrl": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/%EC%B0%A8%EC%9D%98%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99%EA%B5%90/%EC%B0%A8%EC%9D%98%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99%EA%B5%90_2028학년도_대학입학전형계획.pdf",
    "sourcePage": null,
-   "specDate": "",
-   "note": "이번 수록에서 이 대학의 2028 권장과목 원문을 확인하지 않았습니다. \"미지정\"이 아니라 \"확인 전\" 상태입니다. 대학 입학처에서 확인이 필요합니다.",
+   "specDate": "2026-04-30",
+   "note": "2028학년도 입학전형 시행계획 원문(전문)에 모집단위별 권장과목 항목이 없습니다. 대학이 별도 권장과목 안내를 공개하면 미지정이 아니게 되므로 갱신이 필요합니다. (2026-12-02 확인) 이 대학은 2028학년도 모집단위별 권장(권장 이수) 과목을 지정·공개하지 않았습니다. 이는 \"이수 제한이 없다\"는 뜻이 아니며, 대학이 공개한 자료가 없다는 뜻입니다.",
    "searchAlias": ""
   },
   {
@@ -17014,13 +17564,13 @@
    "city": "충남",
    "homepage": "http://www.chungwoon.ac.kr",
    "units": [],
-   "specStatus": "unverified",
-   "sourceType": "",
-   "sourceTitle": "",
-   "sourceUrl": "",
+   "specStatus": "unspecified",
+   "sourceType": "admission_office_2028",
+   "sourceTitle": "2028학년도 대학입학전형계획(대학 공개 원문)",
+   "sourceUrl": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/%EC%B2%AD%EC%9A%B4%EB%8C%80%ED%95%99%EA%B5%90/%EC%B2%AD%EC%9A%B4%EB%8C%80%ED%95%99%EA%B5%90_2028학년도_대학입학전형계획.pdf",
    "sourcePage": null,
-   "specDate": "",
-   "note": "이번 수록에서 이 대학의 2028 권장과목 원문을 확인하지 않았습니다. \"미지정\"이 아니라 \"확인 전\" 상태입니다. 대학 입학처에서 확인이 필요합니다.",
+   "specDate": "2026-04-30",
+   "note": "2028학년도 입학전형 시행계획 원문(전문)에 모집단위별 권장과목 항목이 없습니다. 대학이 별도 권장과목 안내를 공개하면 미지정이 아니게 되므로 갱신이 필요합니다. (2026-12-02 확인) 이 대학은 2028학년도 모집단위별 권장(권장 이수) 과목을 지정·공개하지 않았습니다. 이는 \"이수 제한이 없다\"는 뜻이 아니며, 대학이 공개한 자료가 없다는 뜻입니다.",
    "searchAlias": ""
   },
   {
@@ -17054,13 +17604,13 @@
    "city": "충북",
    "homepage": "http://www.cju.ac.kr",
    "units": [],
-   "specStatus": "unverified",
-   "sourceType": "",
-   "sourceTitle": "",
-   "sourceUrl": "",
+   "specStatus": "unspecified",
+   "sourceType": "admission_office_2028",
+   "sourceTitle": "2028학년도 대학입학전형계획(대학 공개 원문)",
+   "sourceUrl": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/%EC%B2%AD%EC%A3%BC%EB%8C%80%ED%95%99%EA%B5%90/%EC%B2%AD%EC%A3%BC%EB%8C%80%ED%95%99%EA%B5%90_2028학년도_대학입학전형계획.pdf",
    "sourcePage": null,
-   "specDate": "",
-   "note": "이번 수록에서 이 대학의 2028 권장과목 원문을 확인하지 않았습니다. \"미지정\"이 아니라 \"확인 전\" 상태입니다. 대학 입학처에서 확인이 필요합니다.",
+   "specDate": "2026-04-30",
+   "note": "2028학년도 입학전형 시행계획 원문(전문)에 모집단위별 권장과목 항목이 없습니다. 대학이 별도 권장과목 안내를 공개하면 미지정이 아니게 되므로 갱신이 필요합니다. (2026-12-02 확인) 이 대학은 2028학년도 모집단위별 권장(권장 이수) 과목을 지정·공개하지 않았습니다. 이는 \"이수 제한이 없다\"는 뜻이 아니며, 대학이 공개한 자료가 없다는 뜻입니다.",
    "searchAlias": ""
   },
   {
@@ -17094,13 +17644,13 @@
    "city": "서울",
    "homepage": "http://www.chongshin.ac.kr",
    "units": [],
-   "specStatus": "unverified",
-   "sourceType": "",
-   "sourceTitle": "",
-   "sourceUrl": "",
+   "specStatus": "unspecified",
+   "sourceType": "admission_office_2028",
+   "sourceTitle": "2028학년도 대학입학전형계획(대학 공개 원문)",
+   "sourceUrl": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/%EC%B4%9D%EC%8B%A0%EB%8C%80%ED%95%99%EA%B5%90/%EC%B4%9D%EC%8B%A0%EB%8C%80%ED%95%99%EA%B5%90_2028학년도_대학입학전형계획.pdf",
    "sourcePage": null,
-   "specDate": "",
-   "note": "이번 수록에서 이 대학의 2028 권장과목 원문을 확인하지 않았습니다. \"미지정\"이 아니라 \"확인 전\" 상태입니다. 대학 입학처에서 확인이 필요합니다.",
+   "specDate": "2026-04-30",
+   "note": "2028학년도 입학전형 시행계획 원문(전문)에 모집단위별 권장과목 항목이 없습니다. 대학이 별도 권장과목 안내를 공개하면 미지정이 아니게 되므로 갱신이 필요합니다. (2026-12-02 확인) 이 대학은 2028학년도 모집단위별 권장(권장 이수) 과목을 지정·공개하지 않았습니다. 이는 \"이수 제한이 없다\"는 뜻이 아니며, 대학이 공개한 자료가 없다는 뜻입니다.",
    "searchAlias": ""
   },
   {
@@ -18031,13 +18581,13 @@
    "city": "경기",
    "homepage": "http://www.ptu.ac.kr",
    "units": [],
-   "specStatus": "unverified",
-   "sourceType": "",
-   "sourceTitle": "",
-   "sourceUrl": "",
+   "specStatus": "unspecified",
+   "sourceType": "admission_office_2028",
+   "sourceTitle": "2028학년도 대학입학전형계획(대학 공개 원문)",
+   "sourceUrl": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/%ED%8F%89%ED%83%9D%EB%8C%80%ED%95%99%EA%B5%90/%ED%8F%89%ED%83%9D%EB%8C%80%ED%95%99%EA%B5%90_2028학년도_대학입학전형계획.pdf",
    "sourcePage": null,
-   "specDate": "",
-   "note": "이번 수록에서 이 대학의 2028 권장과목 원문을 확인하지 않았습니다. \"미지정\"이 아니라 \"확인 전\" 상태입니다. 대학 입학처에서 확인이 필요합니다.",
+   "specDate": "2026-04-30",
+   "note": "2028학년도 입학전형 시행계획 원문(전문)에 모집단위별 권장과목 항목이 없습니다. 대학이 별도 권장과목 안내를 공개하면 미지정이 아니게 되므로 갱신이 필요합니다. (2026-12-02 확인) 이 대학은 2028학년도 모집단위별 권장(권장 이수) 과목을 지정·공개하지 않았습니다. 이는 \"이수 제한이 없다\"는 뜻이 아니며, 대학이 공개한 자료가 없다는 뜻입니다.",
    "searchAlias": ""
   },
   {
@@ -18087,13 +18637,13 @@
    "city": "경기",
    "homepage": "http://www.hknu.ac.kr",
    "units": [],
-   "specStatus": "unverified",
-   "sourceType": "",
-   "sourceTitle": "",
-   "sourceUrl": "",
+   "specStatus": "unspecified",
+   "sourceType": "admission_office_2028",
+   "sourceTitle": "2028학년도 대학입학전형계획(대학 공개 원문)",
+   "sourceUrl": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/%ED%95%9C%EA%B2%BD%EA%B5%AD%EB%A6%BD%EB%8C%80%ED%95%99%EA%B5%90/%ED%95%9C%EA%B2%BD%EA%B5%AD%EB%A6%BD%EB%8C%80%ED%95%99%EA%B5%90_2028학년도_대학입학전형계획.pdf",
    "sourcePage": null,
-   "specDate": "",
-   "note": "이번 수록에서 이 대학의 2028 권장과목 원문을 확인하지 않았습니다. \"미지정\"이 아니라 \"확인 전\" 상태입니다. 대학 입학처에서 확인이 필요합니다.",
+   "specDate": "2026-04-30",
+   "note": "2028학년도 입학전형 시행계획 원문(전문)에 모집단위별 권장과목 항목이 없습니다. 대학이 별도 권장과목 안내를 공개하면 미지정이 아니게 되므로 갱신이 필요합니다. (2026-12-02 확인) 이 대학은 2028학년도 모집단위별 권장(권장 이수) 과목을 지정·공개하지 않았습니다. 이는 \"이수 제한이 없다\"는 뜻이 아니며, 대학이 공개한 자료가 없다는 뜻입니다.",
    "searchAlias": ""
   },
   {
@@ -18107,13 +18657,13 @@
    "city": "경기",
    "homepage": "http://www.kpu.ac.kr",
    "units": [],
-   "specStatus": "unverified",
-   "sourceType": "",
-   "sourceTitle": "",
-   "sourceUrl": "",
+   "specStatus": "unspecified",
+   "sourceType": "admission_office_2028",
+   "sourceTitle": "2028학년도 대학입학전형계획(대학 공개 원문)",
+   "sourceUrl": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/%ED%95%9C%EA%B5%AD%EA%B3%B5%ED%95%99%EB%8C%80%ED%95%99%EA%B5%90/%ED%95%9C%EA%B5%AD%EA%B3%B5%ED%95%99%EB%8C%80%ED%95%99%EA%B5%90_2028학년도_대학입학전형계획.pdf",
    "sourcePage": null,
-   "specDate": "",
-   "note": "이번 수록에서 이 대학의 2028 권장과목 원문을 확인하지 않았습니다. \"미지정\"이 아니라 \"확인 전\" 상태입니다. 대학 입학처에서 확인이 필요합니다.",
+   "specDate": "2026-04-30",
+   "note": "2028학년도 입학전형 시행계획 원문(전문)에 모집단위별 권장과목 항목이 없습니다. 대학이 별도 권장과목 안내를 공개하면 미지정이 아니게 되므로 갱신이 필요합니다. (2026-12-02 확인) 이 대학은 2028학년도 모집단위별 권장(권장 이수) 과목을 지정·공개하지 않았습니다. 이는 \"이수 제한이 없다\"는 뜻이 아니며, 대학이 공개한 자료가 없다는 뜻입니다.",
    "searchAlias": ""
   },
   {
@@ -18146,14 +18696,93 @@
    "region": "충청북도",
    "city": "충북",
    "homepage": "http://www.knue.ac.kr",
-   "units": [],
-   "specStatus": "unverified",
-   "sourceType": "",
-   "sourceTitle": "",
-   "sourceUrl": "",
+   "units": [
+    {
+     "unit": "수학교육과",
+     "group": "수학",
+     "core": "",
+     "recommended": "기하, 미적분Ⅱ",
+     "note": "학생부종합전형 전공 적합성 평가에 정성 반영. 권장이수과목 미이수여도 지원 가능.",
+     "coreSubjects": [],
+     "recSubjects": [
+      "기하",
+      "미적분Ⅱ"
+     ]
+    },
+    {
+     "unit": "물리교육과",
+     "group": "과학",
+     "core": "",
+     "recommended": "역학과 에너지, 전자기와 양자",
+     "note": "학생부종합전형 전공 적합성 평가에 정성 반영. 권장이수과목 미이수여도 지원 가능.",
+     "coreSubjects": [],
+     "recSubjects": [
+      "역학과 에너지",
+      "전자기와 양자"
+     ]
+    },
+    {
+     "unit": "화학교육과",
+     "group": "과학",
+     "core": "",
+     "recommended": "물질과 에너지, 화학 반응의 세계",
+     "note": "학생부종합전형 전공 적합성 평가에 정성 반영. 권장이수과목 미이수여도 지원 가능.",
+     "coreSubjects": [],
+     "recSubjects": [
+      "물질과 에너지",
+      "화학 반응의 세계"
+     ]
+    },
+    {
+     "unit": "생물교육과",
+     "group": "과학",
+     "core": "",
+     "recommended": "세포와 물질대사, 생물의 유전",
+     "note": "학생부종합전형 전공 적합성 평가에 정성 반영. 권장이수과목 미이수여도 지원 가능.",
+     "coreSubjects": [],
+     "recSubjects": [
+      "세포와 물질대사",
+      "생물의 유전"
+     ]
+    },
+    {
+     "unit": "지구과학교육과",
+     "group": "과학",
+     "core": "",
+     "recommended": "지구시스템과학, 행성우주과학",
+     "note": "학생부종합전형 전공 적합성 평가에 정성 반영. 권장이수과목 미이수여도 지원 가능.",
+     "coreSubjects": [],
+     "recSubjects": [
+      "지구시스템과학",
+      "행성우주과학"
+     ]
+    },
+    {
+     "unit": "환경교육과",
+     "group": "과학",
+     "core": "",
+     "recommended": "역학과 에너지, 전자기와 양자, 물질과 에너지, 화학 반응의 세계, 세포와 물질대사, 생물의 유전, 지구시스템과학, 행성우주과학",
+     "note": "학생부종합전형 전공 적합성 평가에 정성 반영. 권장이수과목 미이수여도 지원 가능.",
+     "coreSubjects": [],
+     "recSubjects": [
+      "역학과 에너지",
+      "전자기와 양자",
+      "물질과 에너지",
+      "화학 반응의 세계",
+      "세포와 물질대사",
+      "생물의 유전",
+      "지구시스템과학",
+      "행성우주과학"
+     ]
+    }
+   ],
+   "specStatus": "specified_admission",
+   "sourceType": "admission_office_2028",
+   "sourceTitle": "2028학년도 한국교원대학교 대학입학전형계획 — 붙임1 수학·과학계열 모집단위별 권장이수과목",
+   "sourceUrl": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/%ED%95%9C%EA%B5%AD%EA%B5%90%EC%9B%90%EB%8C%80%ED%95%99%EA%B5%90/%ED%95%9C%EA%B5%AD%EA%B5%90%EC%9B%90%EB%8C%80%ED%95%99%EA%B5%90_2028학년도_대학입학전형계획.pdf",
    "sourcePage": null,
-   "specDate": "",
-   "note": "이번 수록에서 이 대학의 2028 권장과목 원문을 확인하지 않았습니다. \"미지정\"이 아니라 \"확인 전\" 상태입니다. 대학 입학처에서 확인이 필요합니다.",
+   "specDate": "2026-04-30",
+   "note": "수학·과학계열 6개 학과만 권장이수과목을 설정했다(2028학년도 신설). 가정·기술·컴퓨터교육과 등 제3대학 과학·공학계열은 설정하지 않았다.",
    "searchAlias": "교원대"
   },
   {
@@ -18432,13 +19061,13 @@
    "city": "서울",
    "homepage": "http://www.bible.ac.kr",
    "units": [],
-   "specStatus": "unverified",
-   "sourceType": "",
-   "sourceTitle": "",
-   "sourceUrl": "",
+   "specStatus": "unspecified",
+   "sourceType": "admission_office_2028",
+   "sourceTitle": "2028학년도 대학입학전형계획(대학 공개 원문)",
+   "sourceUrl": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/%ED%95%9C%EA%B5%AD%EC%84%B1%EC%84%9C%EB%8C%80%ED%95%99%EA%B5%90/%ED%95%9C%EA%B5%AD%EC%84%B1%EC%84%9C%EB%8C%80%ED%95%99%EA%B5%90_2028학년도_대학입학전형계획.pdf",
    "sourcePage": null,
-   "specDate": "",
-   "note": "이번 수록에서 이 대학의 2028 권장과목 원문을 확인하지 않았습니다. \"미지정\"이 아니라 \"확인 전\" 상태입니다. 대학 입학처에서 확인이 필요합니다.",
+   "specDate": "2026-04-30",
+   "note": "2028학년도 입학전형 시행계획 원문(전문)에 모집단위별 권장과목 항목이 없습니다. 대학이 별도 권장과목 안내를 공개하면 미지정이 아니게 되므로 갱신이 필요합니다. (2026-12-02 확인) 이 대학은 2028학년도 모집단위별 권장(권장 이수) 과목을 지정·공개하지 않았습니다. 이는 \"이수 제한이 없다\"는 뜻이 아니며, 대학이 공개한 자료가 없다는 뜻입니다.",
    "searchAlias": ""
   },
   {
@@ -18492,13 +19121,13 @@
    "city": "서울",
    "homepage": "http://www.hufs.ac.kr",
    "units": [],
-   "specStatus": "unverified",
-   "sourceType": "",
-   "sourceTitle": "",
-   "sourceUrl": "",
+   "specStatus": "unspecified",
+   "sourceType": "admission_office_2028",
+   "sourceTitle": "2028학년도 대학입학전형계획(대학 공개 원문)",
+   "sourceUrl": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/%ED%95%9C%EA%B5%AD%EC%99%B8%EA%B5%AD%EC%96%B4%EB%8C%80%ED%95%99%EA%B5%90/%ED%95%9C%EA%B5%AD%EC%99%B8%EA%B5%AD%EC%96%B4%EB%8C%80%ED%95%99%EA%B5%90_2028학년도_대학입학전형계획.pdf",
    "sourcePage": null,
-   "specDate": "",
-   "note": "이번 수록에서 이 대학의 2028 권장과목 원문을 확인하지 않았습니다. \"미지정\"이 아니라 \"확인 전\" 상태입니다. 대학 입학처에서 확인이 필요합니다.",
+   "specDate": "2026-04-30",
+   "note": "2028학년도 입학전형 시행계획 원문(전문)과 입학처 공지에서 모집단위별 권장과목 안내를 확인하지 못했습니다. 대학이 별도 안내를 공개하면 갱신이 필요합니다. (2026-12-02 확인) 이 대학은 2028학년도 모집단위별 권장(권장 이수) 과목을 지정·공개하지 않았습니다. 이는 \"이수 제한이 없다\"는 뜻이 아니며, 대학이 공개한 자료가 없다는 뜻입니다.",
    "searchAlias": "한국외대 외대"
   },
   {
@@ -19205,13 +19834,13 @@
    "city": "강원",
    "homepage": "http://www.hallym.ac.kr",
    "units": [],
-   "specStatus": "unverified",
-   "sourceType": "",
-   "sourceTitle": "",
-   "sourceUrl": "",
+   "specStatus": "unspecified",
+   "sourceType": "admission_office_2028",
+   "sourceTitle": "2028학년도 대학입학전형계획(대학 공개 원문)",
+   "sourceUrl": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/%ED%95%9C%EB%A6%BC%EB%8C%80%ED%95%99%EA%B5%90/%ED%95%9C%EB%A6%BC%EB%8C%80%ED%95%99%EA%B5%90_2028학년도_대학입학전형계획.pdf",
    "sourcePage": null,
-   "specDate": "",
-   "note": "이번 수록에서 이 대학의 2028 권장과목 원문을 확인하지 않았습니다. \"미지정\"이 아니라 \"확인 전\" 상태입니다. 대학 입학처에서 확인이 필요합니다.",
+   "specDate": "2026-04-30",
+   "note": "2028학년도 입학전형 시행계획 원문(전문)에 모집단위별 권장과목 항목이 없습니다. 대학이 별도 권장과목 안내를 공개하면 미지정이 아니게 되므로 갱신이 필요합니다. (2026-12-02 확인) 이 대학은 2028학년도 모집단위별 권장(권장 이수) 과목을 지정·공개하지 않았습니다. 이는 \"이수 제한이 없다\"는 뜻이 아니며, 대학이 공개한 자료가 없다는 뜻입니다.",
    "searchAlias": ""
   },
   {
@@ -19265,13 +19894,13 @@
    "city": "경기",
    "homepage": "http://www.hansei.ac.kr",
    "units": [],
-   "specStatus": "unverified",
-   "sourceType": "",
-   "sourceTitle": "",
-   "sourceUrl": "",
+   "specStatus": "unspecified",
+   "sourceType": "admission_office_2028",
+   "sourceTitle": "2028학년도 대학입학전형계획(대학 공개 원문)",
+   "sourceUrl": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/%ED%95%9C%EC%84%B8%EB%8C%80%ED%95%99%EA%B5%90/%ED%95%9C%EC%84%B8%EB%8C%80%ED%95%99%EA%B5%90_2028학년도_대학입학전형계획.pdf",
    "sourcePage": null,
-   "specDate": "",
-   "note": "이번 수록에서 이 대학의 2028 권장과목 원문을 확인하지 않았습니다. \"미지정\"이 아니라 \"확인 전\" 상태입니다. 대학 입학처에서 확인이 필요합니다.",
+   "specDate": "2026-04-30",
+   "note": "2028학년도 입학전형 시행계획 원문(전문)에 모집단위별 권장과목 항목이 없습니다. 대학이 별도 권장과목 안내를 공개하면 미지정이 아니게 되므로 갱신이 필요합니다. (2026-12-02 확인) 이 대학은 2028학년도 모집단위별 권장(권장 이수) 과목을 지정·공개하지 않았습니다. 이는 \"이수 제한이 없다\"는 뜻이 아니며, 대학이 공개한 자료가 없다는 뜻입니다.",
    "searchAlias": ""
   },
   {
@@ -19285,13 +19914,13 @@
    "city": "경기",
    "homepage": "http://www.hs.ac.kr",
    "units": [],
-   "specStatus": "unverified",
-   "sourceType": "",
-   "sourceTitle": "",
-   "sourceUrl": "",
+   "specStatus": "unspecified",
+   "sourceType": "admission_office_2028",
+   "sourceTitle": "2028학년도 대학입학전형계획(대학 공개 원문)",
+   "sourceUrl": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/%ED%95%9C%EC%8B%A0%EB%8C%80%ED%95%99%EA%B5%90/%ED%95%9C%EC%8B%A0%EB%8C%80%ED%95%99%EA%B5%90_2028학년도_대학입학전형계획.pdf",
    "sourcePage": null,
-   "specDate": "",
-   "note": "이번 수록에서 이 대학의 2028 권장과목 원문을 확인하지 않았습니다. \"미지정\"이 아니라 \"확인 전\" 상태입니다. 대학 입학처에서 확인이 필요합니다.",
+   "specDate": "2026-04-30",
+   "note": "2028학년도 입학전형 시행계획 원문(전문)에 모집단위별 권장과목 항목이 없습니다. 대학이 별도 권장과목 안내를 공개하면 미지정이 아니게 되므로 갱신이 필요합니다. (2026-12-02 확인) 이 대학은 2028학년도 모집단위별 권장(권장 이수) 과목을 지정·공개하지 않았습니다. 이는 \"이수 제한이 없다\"는 뜻이 아니며, 대학이 공개한 자료가 없다는 뜻입니다.",
    "searchAlias": ""
   },
   {
@@ -19996,13 +20625,13 @@
    "city": "충남",
    "homepage": "http://www.hoseo.ac.kr",
    "units": [],
-   "specStatus": "unverified",
-   "sourceType": "",
-   "sourceTitle": "",
-   "sourceUrl": "",
+   "specStatus": "unspecified",
+   "sourceType": "admission_office_2028",
+   "sourceTitle": "2028학년도 대학입학전형계획(대학 공개 원문)",
+   "sourceUrl": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/%ED%98%B8%EC%84%9C%EB%8C%80%ED%95%99%EA%B5%90/%ED%98%B8%EC%84%9C%EB%8C%80%ED%95%99%EA%B5%90_2028학년도_대학입학전형계획.pdf",
    "sourcePage": null,
-   "specDate": "",
-   "note": "이번 수록에서 이 대학의 2028 권장과목 원문을 확인하지 않았습니다. \"미지정\"이 아니라 \"확인 전\" 상태입니다. 대학 입학처에서 확인이 필요합니다.",
+   "specDate": "2026-04-30",
+   "note": "2028학년도 입학전형 시행계획 원문(전문)에 모집단위별 권장과목 항목이 없습니다. 대학이 별도 권장과목 안내를 공개하면 미지정이 아니게 되므로 갱신이 필요합니다. (2026-12-02 확인) 이 대학은 2028학년도 모집단위별 권장(권장 이수) 과목을 지정·공개하지 않았습니다. 이는 \"이수 제한이 없다\"는 뜻이 아니며, 대학이 공개한 자료가 없다는 뜻입니다.",
    "searchAlias": ""
   },
   {
@@ -20036,13 +20665,13 @@
    "city": "서울",
    "homepage": "http://www.hongik.ac.kr/",
    "units": [],
-   "specStatus": "unverified",
-   "sourceType": "",
-   "sourceTitle": "",
-   "sourceUrl": "",
+   "specStatus": "unspecified",
+   "sourceType": "admission_office_2028",
+   "sourceTitle": "2028학년도 홍익대학교 입학전형 시행계획(서울·세종캠퍼스)",
+   "sourceUrl": "https://www.hongik.ac.kr/kr/admission/notice-admission.do?articleNo=151353&attachNo=90076&mode=download",
    "sourcePage": null,
-   "specDate": "",
-   "note": "이번 수록에서 이 대학의 2028 권장과목 원문을 확인하지 않았습니다. \"미지정\"이 아니라 \"확인 전\" 상태입니다. 대학 입학처에서 확인이 필요합니다.",
+   "specDate": "2026-04-30",
+   "note": "2028학년도 입학전형 시행계획 원문(전문)과 입학처 공지에서 모집단위별 권장과목 안내를 확인하지 못했습니다. 대학이 별도 안내를 공개하면 갱신이 필요합니다. (2026-12-02 확인) 이 대학은 2028학년도 모집단위별 권장(권장 이수) 과목을 지정·공개하지 않았습니다. 이는 \"이수 제한이 없다\"는 뜻이 아니며, 대학이 공개한 자료가 없다는 뜻입니다.",
    "searchAlias": ""
   },
   {

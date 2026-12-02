@@ -83,6 +83,18 @@ SEARCH_ALIAS = {
 }
 
 
+def load_schools():
+    """Phase 4 이후 학교 데이터는 data/schools/{시도}.json 으로 나뉘어 있다."""
+    p = os.path.join(DATA, 'schools.json')
+    if os.path.exists(p):
+        return json.load(open(p))['schools']
+    idx = json.load(open(os.path.join(DATA, 'schools_index.json'), encoding='utf-8'))
+    out = []
+    for area, slug in idx['meta']['areaSlug'].items():
+        out.extend(json.load(open(os.path.join(DATA, 'schools', slug + '.json'), encoding='utf-8'))['schools'])
+    return out
+
+
 def norm(s):
     return re.sub(r'\s+', '', s or '')
 
@@ -91,7 +103,7 @@ def main():
     master = json.load(open(os.path.join(DATA, 'university_master.json')))
     booklet = json.load(open(os.path.join(BUILD, 'universities_booklet_v2.json')))
     adm = json.load(open(os.path.join(BUILD, 'admission_2028.json')))
-    schools = json.load(open(os.path.join(DATA, 'schools.json')))['schools']
+    schools = load_schools()
 
     # 과목명 정제: 2개 이상 학교에서 등장했거나 표준 과목명 목록에 있는 이름만 남긴다(1차와 같은 기준)
     freq = Counter()
@@ -206,8 +218,44 @@ def main():
             entry['sourceUrl'] = 'https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239'
             entry['note'] = '자료집 표지 목록에는 있으나 상세 표가 수록되지 않았습니다. 대학 입학처 원문 확인이 필요합니다.'
 
-        stats[entry['specStatus']] += 1
         out.append(entry)
+
+    # ── 3단계: 주요 대학 입학처 원문 보완(build/admission_expand.json) ──────────
+    exp_path = os.path.join(BUILD, 'admission_expand.json')
+    expand = {}
+    if os.path.exists(exp_path):
+        for e in json.load(open(exp_path, encoding='utf-8')):
+            expand[norm(e['name'])] = e
+
+    for entry in out:
+        e = expand.get(norm(entry['name']))
+        if not e:
+            continue
+        entry['specStatus'] = {'parsed': 'specified_admission'}.get(e['status'], e['status'])
+        entry['sourceType'] = 'admission_office_2028'
+        entry['sourceTitle'] = e['sourceTitle']
+        entry['sourceUrl'] = e['sourceUrl']
+        entry['specDate'] = e['sourceDate']
+        if e['status'] == 'parsed':
+            entry['note'] = e.get('note', '')
+            entry['units'] = []
+            for u in e.get('units') or []:
+                rec = subjects(u.get('recommended', ''))
+                core = subjects(u.get('core', ''))
+                entry['units'].append({
+                    'unit': u['unit'], 'group': u.get('group', ''),
+                    'core': u.get('core', ''), 'recommended': u.get('recommended', ''),
+                    'note': u.get('note', ''),
+                    'coreSubjects': core, 'recSubjects': rec,
+                })
+        elif e['status'] == 'unspecified':
+            entry['units'] = []
+            entry['note'] = e.get('note', '') + ' ' + STATUS_NOTE['unspecified']
+        else:                                   # needs_manual
+            entry['units'] = []
+            entry['note'] = e.get('reason', '') + ' — 대학이 공개한 자료는 있으나 자동 추출·확인이 되지 않았습니다. 원문을 확인하세요.'
+
+    stats = Counter(x['specStatus'] for x in out)
 
     # 자료집·입학처에 있는데 마스터에 없는 이름(캠퍼스 명칭 차이 등) 점검
     master_names = {u['name'] for u in out}
@@ -224,8 +272,10 @@ def main():
             'admission_office_2028': '각 대학 입학처가 공개한 2028학년도 권장과목·전공연계과목 안내 원문',
         },
         'note': ('전국 4년제 대학 206개교를 수록했다(대교협 회원 197 + 비회원 과학기술원 5 + 자료집 캠퍼스 4). '
-                 '권장과목이 확인된 대학은 자료집 45개교·입학처 원문 1개교이고, 나머지는 미지정·확인 필요·미확인으로 구분했다. '
-                 '"미확인(unverified)"은 미지정이 아니라 이번에 원문을 확인하지 않았다는 뜻이다.'),
+                 '권장과목이 확인된 대학은 대교협 자료집 %d개교·입학처 원문 %d개교이고, 나머지는 미지정·확인 필요·미확인으로 구분했다. '
+                 '"미확인(unverified)"은 미지정이 아니라 이번에 원문을 확인하지 않았다는 뜻이다.'
+                 % (sum(1 for x in out if x['specStatus'] == 'specified'),
+                    sum(1 for x in out if x['specStatus'] == 'specified_admission'))),
         'notInMaster': missing,
     }
     json.dump({'meta': meta, 'universities': out},
