@@ -29,11 +29,14 @@ def main():
     ci_runs = '\n'.join(step.get('run', '') for step in ci['jobs']['verify']['steps'])
     assert 'python tests/run_all.py' in ci_runs, 'ci-verify missing run_all.py'
 
-    # 2. Verify every referenced Python script in data-health exists and has --apply forbidden
+    # 2. Verify every referenced Python script in data-health exists, no year hardcoding, weekly rotation enabled
+    raw_dh = open(DH_YML, encoding='utf-8').read()
+    assert '2026' not in raw_dh, 'data-health.yml must not hardcode year 2026'
     dh_steps = dh['jobs']['health-check']['steps']
     check_step = next(s for s in dh_steps if s.get('id') == 'check')
     dh_runs = check_step['run']
     assert '--apply' not in dh_runs, 'data-health must remain dry-run only (no --apply)'
+    assert '--rotate-weekly' in dh_runs and '--probe-next-year' in dh_runs, 'data-health missing weekly rotation or next-year probe'
     assert 'git push' not in dh_runs and 'git push' not in ci_runs, 'auto push forbidden'
 
     py_cmds = []
@@ -50,25 +53,24 @@ def main():
     for cmd in offline_cmds:
         run_args = list(cmd[1:])
         if '27_refresh.py' in cmd[1]:
-            run_args += ['--offline-preflight', '--limit', '5']
+            run_args += ['--offline-preflight']
         res = subprocess.run([sys.executable] + run_args, cwd=BASE, capture_output=True, text=True, encoding='utf-8')
         assert res.returncode == 0, f'data-health step failed ({cmd}): {res.stderr or res.stdout}'
 
-    # 4. Simulate drift/failure issue creation payload (verifies github-script step structure without calling GitHub API)
+    # 4. Simulate drift/failure issue creation & deduplication payload
     issue_step = next(s for s in dh_steps if 'actions/github-script' in str(s.get('uses', '')))
     cond_if = str(issue_step.get('if', ''))
     assert "steps.check.outcome == 'failure'" in cond_if and "steps.check.outputs.changes_detected == 'true'" in cond_if
     js_body = issue_step['with']['script']
-    title_m = re.search(r"title:\s*'([^']+)'", js_body)
-    body_m = re.search(r"body:\s*(?:`([^`]+)`|'([^']+)')", js_body)
-    body_txt = (body_m.group(1) or body_m.group(2)) if body_m else ''
-    assert title_m and body_txt, 'issue payload title/body missing'
-    assert '--apply' in body_txt and '승인' in body_txt
+    assert 'listForRepo' in js_body and 'createComment' in js_body, 'issue deduplication missing'
+    title_m = re.search(r"issueTitle\s*=\s*'([^']+)'", js_body)
+    assert title_m, 'issueTitle missing'
+    assert '--apply' in js_body and '승인' in js_body
 
     sim_payload = {
         'triggeredBy': cond_if,
         'issueTitle': title_m.group(1),
-        'issueBody': body_txt,
+        'deduplicatesVia': 'listForRepo+createComment',
         'autoApplied': False,
     }
     os.makedirs(os.path.join(BASE, 'build', 'qa'), exist_ok=True)

@@ -70,6 +70,7 @@ def main():
         [py, 'tests/test_v2_pages_browser.py'],
         [py, 'tests/test_ui_exhaustive_browser.py'],
         [py, 'tests/test_workflows_ci.py'],
+        [py, 'tests/test_ops_batch_pipeline.py'],
         [py, 'tests/test_a11y_axe.py'],
         [py, 'tests/test_engine_ui_parity.py'],
         [py, 'tests/test_neis_browser_live.py'],

@@ -99,3 +99,11 @@
   2. `scripts/cohort_store.py`와 `scripts/rebuild_indexes_v2.py`에 `--data-dir` 격리 사본 적용 및 `versions[y].neis` 보존을 반영하고, Windows 전용 실행 배치 3종(`check_data_updates.bat`, `refresh_data.bat`, `publish_data.bat`)과 `.github/workflows/data-health.yml` 변경 감지 이슈 자동 생성(exit 0 + `changes_detected == 'true'`)을 구성하였다.
   3. 2026 공시 실시간 제주 24교·전국 16권역 160교 `--verify-hashes` 대조 및 격리 사본 경북 10교 `--apply` + 30/30 SHA-256 롤백 검증을 완료했으나, 감지된 차이(`한영외고` OCR 잡음 등)가 이미 V6 정제 및 NEIS 엄격 매칭을 거친 기존 운영 `data/` 대비 실질적 품질 향상을 제공하지 않으므로 **운영 `data/`와 `gh-pages`(`dbba25d`)는 불필요하게 변경·재배포하지 않고 기존 기준일(`2026-12-06`)을 유지**하기로 결정하였다.
 - **사유**: 실제 변경 감지·재파싱·사본 적용·롤백·정기 워크플로우·배치 체계(`W6-03`)는 모두 실검증을 통과했으나, 무의미한 재배포와 데이터 품질 저하를 방지하라는 승인 조건(원칙 5)을 준수하기 위함.
+
+## DEC-016: 운영 배치 10대 안정화 보완 및 신규 기능 개발 종료·유지보수 전환 (2026-12-07)
+- **결정**:
+  1. `check_data_updates.bat`·`refresh_data.bat`·`publish_data.bat` 및 `.github/workflows/data-health.yml`에서 `2026` 기본값 하드코딩을 제거해 당해 연도 자동 인식(`AUTO` / `SC_DISCLOSURE_YEAR`) + 사용자 지정 연도 우선 + 차년도(`--probe-next-year`) 공시 확인을 적용하고, 배치 파일 더블클릭 루트 고정(`pushd "%~dp0"`)과 전국 전체 수집(`ALL`) 옵션을 명시하였다.
+  2. `scripts/27_refresh.py`에 체크포인트 순환(`--rotate`)과 CI 주간 무상태 슬롯 순환(`--rotate-weekly`, `--limit 40`, 46주 내 1,811교 100% 점검)을 구현하여 동일 학교 반복 점검을 해소하고 주기 진행률(`coveragePct`)을 리포트·출력에 기록하였다.
+  3. `scripts/ops_staging.py`를 신설하여 일시별 누적 백업(`backup`, 기존 백업 무삭제), 사본·원본 SHA-256 및 원천별 구분(`neisTimetable=connection_checked_only`, `universityRecommended=out_of_batch_scope`)을 기록하는 `staging_manifest.json`(`write-manifest`), 재수집/재파싱 없는 해시 검증 반영(`publish`), 신규 생성 파일까지 제거해 SHA-256 완전 일치를 보장하는 `rollback`, 관리자 별도 `[Y/N]` 승인 기반 정적 번들 배포·운영 URL 점검(`deploy-bundle`)을 구현하였다.
+  4. `data-health.yml`에서 `listForRepo` + `createComment`로 기존 미해결 Issue에 점검 결과를 누적해 중복 Issue 생성을 차단하였으며, 기존 웹 UI·운영 `data/`·`gh-pages`(`dbba25db16e2dee01f5dd237540121263beef344`)를 무변경 유지한 채 신규 기능 개발을 종료하고 유지보수 단계로 전환한다(`W2-01`·`W6-01`은 별도 트랙으로 유지).
+- **사유**: 외부 코드 검수에서 지적된 10개 운영 안정성 결함을 해소하고, 무인 덮어쓰기·백업 유실·이슈 도배 없는 장기 운영 유지보수 체계를 확정하기 위함.

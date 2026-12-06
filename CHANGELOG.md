@@ -1,6 +1,11 @@
 # CHANGELOG.md — 과목나침반 변경 이력
 
-## [2.0.0-beta] - 2026-12-07
+## [2.0.0-beta] - 2026-12-07 (Maintenance Handoff)
+### Operational Batch Hardening & Development Freeze (`DEC-016`)
+- **자동 연도·순환 점검·차년도 확인**: `27_refresh.py`에 `--rotate`(체크포인트 순환) 및 `--rotate-weekly`(CI 46주 순환)·`--probe-next-year`(차년도 공시 확인)를 추가하고, 배치 3종과 `data-health.yml`의 `2026` 기본값 하드코딩을 제거했습니다(`AUTO` / `SC_DISCLOSURE_YEAR` / 사용자 지정 우선).
+- **스테이징 매니페스트·무재수집 반영·완전 롤백·격리 배포 (`scripts/ops_staging.py`)**: 일시별 백업 무삭제 보존(`backup`), 원본/사본 SHA-256 및 원천별 구분(`neisTimetable=connection_checked_only`, `universityRecommended=out_of_batch_scope`)을 기록하는 `staging_manifest.json`(`write-manifest`), 해시 일치 시에만 재수집 없이 반영(`publish`), 신규 생성 파일까지 제거해 이전 SHA-256과 완전히 일치시키는 `rollback`, 관리자 별도 `[Y/N]` 확인 기반 `main`/`gh-pages` 배포·URL 확인(`deploy-bundle`)을 구현했습니다.
+- **더블클릭·전국 `ALL`·중복 이슈 방지**: Windows `.bat` 3종에 `pushd "%~dp0"`와 `ALL` 전국 전체 옵션을 추가하고, `data-health.yml`이 기존 미해결 이슈에 코멘트를 누적(`listForRepo` + `createComment`)하도록 개선했습니다. 웹 UI·운영 `data/`·`gh-pages` 무변경 상태에서 유지보수 단계로 전환합니다(`W2-01`·`W6-01` 별도 관리).
+
 ### Annual Disclosure Refresh System (`W6-03` -> `VERIFIED`)
 - **`27_refresh.py` 다년도·무손실·사본 `--apply` 고도화**: `JG_YEAR='2026'` 하드코딩 제거(`--year` 연동), 4대 연도 축(`disclosureYear`/`cohortYear`/`academicYear`/`admissionYear`) 독립 관리, 학교알리미 미발표 연도 폴백 감지(`2027` → `unpublished`), SHA-1 해시 비교(`--verify-hashes`), 폐교·통폐합·교명 변경 무삭제 감지, `cohort_store.py`/`rebuild_indexes_v2.py` `--data-dir` 사본 적용 및 `versions[y].neis` 보존 구현.
 - **정기 갱신 체계 & Windows 배치 3종**: `docs/OPS_RUNBOOK.md`에 5대 데이터 원천별 갱신 주기·실행 위치 분리 명시, `.github/workflows/data-health.yml`에 `changes_detected == 'true'` 기반 변경 알림 이슈 자동 생성 구성, `check_data_updates.bat`·`refresh_data.bat`·`publish_data.bat` CRLF 배치 및 `.env` `NEIS_API_KEY` 자동 연계 구현(`build_pages_dist.py`에서 `.bat` 배포 차단).
