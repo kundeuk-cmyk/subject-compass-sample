@@ -56,6 +56,20 @@ def main():
     print('\n통과 %d / %d' % (len(results) - len(bad), len(results)))
     assert not bad, '접속 실패 링크: %s' % bad
 
+    # W2-05: 전국 16개 조회 권역 커버 및 gradingRuleId 연계 검증
+    idx_path = os.path.join(BASE, 'data', 'schools_index.json')
+    if os.path.exists(idx_path):
+        areas = {s.get('area', '') for s in json.load(open(idx_path, encoding='utf-8')).get('schools', []) if s.get('area')}
+        reg_keys = set((rem.get('regions') or {}).keys())
+        missing = sorted(areas - reg_keys)
+        assert not missing, 'remediation.json regions 누락 권역: %s' % missing
+        for inst in rem['institutions']:
+            assert inst.get('gradingRuleId'), 'missing gradingRuleId: %s' % inst.get('id')
+        for rname, links in (rem.get('regions') or {}).items():
+            for l in links:
+                assert l.get('gradingRuleId'), 'missing region gradingRuleId: %s/%s' % (rname, l.get('name'))
+        print('전국 %d개 권역 커버 및 gradingRuleId 연계 확인 완료' % len(areas))
+
 
 if __name__ == '__main__':
     main()

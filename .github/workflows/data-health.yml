@@ -1,0 +1,39 @@
+name: Scheduled Data Health Check (Dry-Run Only)
+
+on:
+  schedule:
+    - cron: '0 2 * * 1'
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  health-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check policy, schema contract, and remediation links
+        id: check
+        continue-on-error: true
+        run: |
+          python scripts/validate_policy.py
+          python scripts/build_subjects_master.py --verify
+          python scripts/validate_data_contract.py
+          python scripts/35_verify_remediation_links.py
+          python scripts/27_refresh.py --dry-run
+      - name: Open approval issue on drift or failure (never auto-apply)
+        if: steps.check.outcome == 'failure'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: '[Data Health] 공시·링크 변동 또는 검증 점검 필요',
+              body: '주간 자동 점검(dry-run)에서 변동 또는 링크 오류가 감지되었습니다. 운영 반영(--apply) 및 배포는 관리자 검토 및 명시적 승인 후 수동으로 진행하세요.'
+            });

@@ -1,0 +1,128 @@
+{
+  "schemaVersion": "2.0.0",
+  "policyVersion": "2026.2",
+  "generatedAt": "2026-12-06",
+  "policies": {
+    "totalGraduationCredits": {
+      "policyId": "KR-MOE-2022-GRAD-CREDITS",
+      "version": "2022.1",
+      "effectiveFrom": "2025-03-01",
+      "applicableCohorts": ["2025", "2026", "2027"],
+      "applicableSchoolKinds": ["일반고", "자율고", "특목"],
+      "totalCredits": 192,
+      "subjectCredits": 174,
+      "mandatorySubjectCredits": 84,
+      "electiveSubjectCredits": 90,
+      "creativeActivityCredits": 18,
+      "creativeActivityHours": 288,
+      "retroactiveRule": "2025학년도 고1 입학생부터 순차 적용(2024 이전 입학생은 2015 개정 204단위 기준)",
+      "source": {
+        "document": "교육부 고시 제2022-33호 [별책 1] 초·중등학교 교육과정 총론",
+        "clause": "Ⅲ. 고등학교 교육과정 편성·운영 기준 — 1. 기준 학점",
+        "pageOrSection": "총론 별책 1 고등학교 교육과정 기준",
+        "url": "https://www.moe.go.kr/boardCnts/listRenew.do?boardID=141",
+        "verifiedAt": "2026-12-06"
+      }
+    },
+    "mandatoryCreditsByGroup": {
+      "policyId": "KR-MOE-2022-MANDATORY-84",
+      "version": "2022.1",
+      "effectiveFrom": "2025-03-01",
+      "applicableCohorts": ["2025", "2026", "2027"],
+      "applicableSchoolKinds": ["일반고", "자율고"],
+      "specialSchoolNote": "특수목적고(외국어고·국제고·과학고) 및 영재학교는 전공 교과 필수이수 기준 등 별도 편성 기준이 적용됩니다.",
+      "totalMandatory": 84,
+      "groups": [
+        { "group": "국어", "credits": 8, "note": "공통국어1·2" },
+        { "group": "수학", "credits": 8, "note": "공통수학1·2" },
+        { "group": "영어", "credits": 8, "note": "공통영어1·2" },
+        { "group": "한국사", "credits": 6, "note": "한국사1·2 (2022 개정에서는 사회 교과군에 포함, 별도 필수 6학점 지정)" },
+        { "group": "사회", "credits": 8, "note": "통합사회1·2 등 (역사/도덕 포함, 한국사 제외 8학점)" },
+        { "group": "과학", "credits": 10, "note": "통합과학1·2(8) + 과학탐구실험1·2(2)" },
+        { "group": "체육", "credits": 10, "note": "체육1·2 및 선택 과목" },
+        { "group": "예술", "credits": 10, "note": "음악·미술·연극 등" },
+        { "group": "기술·가정/정보/제2외국어/한문/교양", "credits": 16, "note": "기술·가정, 정보, 제2외국어, 한문, 교양 합산" }
+      ],
+      "retroactiveRule": "2025학년도 입학생부터 적용(2015 개정 94단위에서 84학점으로 조정)",
+      "source": {
+        "document": "교육부 고시 제2022-33호 [별책 1] 초·중등학교 교육과정 총론",
+        "clause": "Ⅲ. 고등학교 교육과정 편성·운영 기준 — 일반 고등학교(자율고 포함) 보통교과 단위(학점) 배당 기준표",
+        "pageOrSection": "고등학교 교육과정 편제 및 학점 배당표",
+        "url": "https://www.moe.go.kr/boardCnts/listRenew.do?boardID=141",
+        "verifiedAt": "2026-12-06"
+      }
+    },
+    "koreanMathEnglishCap": {
+      "policyId": "KR-MOE-2022-KME-CAP-81",
+      "version": "2022.1",
+      "effectiveFrom": "2025-03-01",
+      "applicableCohorts": ["2025", "2026", "2027"],
+      "applicableSchoolKinds": ["일반고", "자율고", "특목"],
+      "includedGroups": ["국어", "수학", "영어"],
+      "excludedGroups": ["한국사", "사회", "과학", "체육", "예술", "기술·가정/정보/제2외국어/한문/교양"],
+      "baseCapCredits": 81,
+      "baseTotalSubjectCredits": 174,
+      "excessSubjectAllowanceRatio": 0.5,
+      "formulaDescription": "국어·수학·영어 이수 학점 총합 ≤ 81 + max(0, 교과 총 이수 학점 - 174) × 0.5",
+      "retroactiveRule": "2022 개정에서 한국사는 사회 교과군으로 이동하여 국·수·영 81학점 상한 합산에서 제외됨",
+      "source": {
+        "document": "교육부 고시 제2022-33호 [별책 1] 초·중등학교 교육과정 총론",
+        "clause": "Ⅲ. 고등학교 교육과정 편성·운영 기준 — 나. 일반 고등학교 교육과정 편성·운영",
+        "pageOrSection": "국어·수학·영어 이수학점 상한 조항",
+        "url": "https://www.moe.go.kr/boardCnts/listRenew.do?boardID=141",
+        "verifiedAt": "2026-12-06"
+      }
+    },
+    "completionRequirements": {
+      "policyId": "KR-MOE-CREDIT-COMPLETION",
+      "versions": [
+        {
+          "version": "2025.1",
+          "effectiveYear": "2025",
+          "applicableCohorts": ["2025"],
+          "applicableGradesInYear": [1],
+          "rules": {
+            "공통": { "minAttendanceRatio": 0.6667, "minAchievementRatio": 0.4, "remediation": "최소 성취수준 보장지도(미도달 시 미이수 I)" },
+            "일반선택": { "minAttendanceRatio": 0.6667, "minAchievementRatio": 0.4, "remediation": "최소 성취수준 보장지도" },
+            "진로선택": { "minAttendanceRatio": 0.6667, "minAchievementRatio": 0.4, "remediation": "최소 성취수준 보장지도" },
+            "융합선택": { "minAttendanceRatio": 0.6667, "minAchievementRatio": 0.4, "remediation": "최소 성취수준 보장지도" },
+            "창의적체험활동": { "minAttendanceRatio": 0.6667, "scope": "3년간 총 수업시수(288시간)" }
+          },
+          "retroactiveRule": "2025학년도 고1 수강분 한정 적용",
+          "source": {
+            "document": "교육부 고시 제2022-33호 및 2025학년도 고교학점제 운영 안내서",
+            "clause": "학점 이수 인정 기준(출석률 2/3 및 학업성취율 40%)",
+            "pageOrSection": "2025 시행 기준",
+            "url": "https://www.hscredit.kr",
+            "verifiedAt": "2026-12-06"
+          }
+        },
+        {
+          "version": "2026.1",
+          "effectiveYear": "2026",
+          "effectiveFrom": "2026-03-01",
+          "applicableCohorts": ["2025", "2026", "2027"],
+          "applicableGradesByYear": {
+            "2026": [1, 2],
+            "2027": [1, 2, 3]
+          },
+          "retroactiveRule": "2026학년도부터 고1(2026 입학)·고2(2025 입학)에 적용되고 2027년부터 전 학년 확대. 따라서 2025 입학생이 2026년(고2) 이후 수강하는 선택과목에는 성취율 40% 기준이 폐지되고 출석률 2/3만 적용됨.",
+          "rules": {
+            "공통": { "minAttendanceRatio": 0.6667, "minAchievementRatio": 0.4, "remediation": "최소 성취수준 보장지도 및 온라인 추가학습 연계" },
+            "일반선택": { "minAttendanceRatio": 0.6667, "minAchievementRatio": null, "remediation": "출석률 2/3 충족 시 이수 인정(학업성취율 40% 기준 폐지)" },
+            "진로선택": { "minAttendanceRatio": 0.6667, "minAchievementRatio": null, "remediation": "출석률 2/3 충족 시 이수 인정(학업성취율 40% 기준 폐지)" },
+            "융합선택": { "minAttendanceRatio": 0.6667, "minAchievementRatio": null, "remediation": "출석률 2/3 충족 시 이수 인정(학업성취율 40% 기준 폐지)" },
+            "창의적체험활동": { "minAttendanceRatio": 0.6667, "scope": "학년별 수업일수의 2/3 이상 출석" }
+          },
+          "source": {
+            "document": "국가교육위원회 제64차 회의(2026.1.15.) 의결 및 교육부 '고교학점제 안착을 위한 지원 대책'(2026.1.28.)",
+            "clause": "학점 이수 기준 개편(공통과목 출석+성취율 유지, 선택과목 출석률만 적용, 창체 학년별 출석)",
+            "pageOrSection": "2026.1.28. 교육부 발표 원문",
+            "url": "https://www.moe.go.kr",
+            "verifiedAt": "2026-12-06"
+          }
+        }
+      ]
+    }
+  }
+}

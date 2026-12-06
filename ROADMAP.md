@@ -426,3 +426,8 @@ Phase를 시작하기 전에 확정해야 하는 항목입니다. 확정 전에�
 | 2026-12-01 | v1.2 | Phase 3 구현 현황(수도권 750개교) 반영 |
 | 2026-12-01 | v1.1 | Phase 2-A 구현 현황(262개교) 반영 |
 | 2026-12-01 | v1.0 | 최초 작성(1차 실운영 기준선 85교·45교) |
+
+---
+
+## V2 마일스톤 전환 안내 (2026-12-06)
+본 v1 로드맵(Phase 1~4) 이후의 제품 재정의(고교 선택 및 대학 진학용 7페이지 교육과정 설계 플랫폼) 및 Phase 0~6(40개 작업 ID) 상세 마일스톤은 [`INTEGRATED_IMPROVEMENT_PLAN_V2.md`](INTEGRATED_IMPROVEMENT_PLAN_V2.md)와 [`IMPLEMENTATION_STATUS.md`](IMPLEMENTATION_STATUS.md)를 기준으로 관리합니다.

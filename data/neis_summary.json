@@ -1,0 +1,508 @@
+{
+  "referenceDate": "2026-12-06",
+  "totalSchools": 1811,
+  "mappedSchools": 1787,
+  "ambiguousSchools": 0,
+  "unmappedSchools": 24,
+  "classInfoSchools": 1786,
+  "timetableSchools": 1785,
+  "completeCollectionSchools": 1787,
+  "partialCollectionSchools": 0,
+  "failedCollectionSchools": 0,
+  "totalCurriculumSubjects": 126052,
+  "exactCohortTermMatchedSubjects": 45060,
+  "referenceOtherCohortTermSubjects": 37736,
+  "subjectNameAnyMatchedSubjects": 82796,
+  "matchedCurriculumSubjects": 45060,
+  "neisOnlySubjectsTotal": 141339,
+  "failureReasons": {
+    "code_or_kind_mismatch": 1,
+    "closed_school": 19,
+    "merged_or_consolidated": 3,
+    "no_timetable_in_target_windows": 2,
+    "mapping_failed": 1
+  },
+  "unmappedBreakdown": [
+    {
+      "id": "006885cc-1223-4cbe-98a8-c170e73c4a07",
+      "name": "목도고등학교",
+      "area": "충북",
+      "district": "괴산군",
+      "reasonCode": "code_or_kind_mismatch",
+      "evidence": "동일 지역 전환/개편 학교 '목도나루학교'(각종학교(고), M10/8000532) 확인",
+      "dataStatus": "needs_manual"
+    },
+    {
+      "id": "b422f6e3-b52a-4426-a229-195f48f7033f",
+      "name": "단산고등학교",
+      "area": "충북",
+      "district": "단양군",
+      "reasonCode": "closed_school",
+      "evidence": "현행 NEIS ['M10'] 미등재 및 2025·2026 공시 편제 첨부 부재(폐교/휴교/미운영 추정)",
+      "dataStatus": "needs_manual"
+    },
+    {
+      "id": "3686eca2-55d5-4bd7-a5a1-7eb9c59a7039",
+      "name": "주덕고등학교",
+      "area": "충북",
+      "district": "충주시",
+      "reasonCode": "closed_school",
+      "evidence": "현행 NEIS ['M10'] 미등재 및 2025·2026 공시 편제 첨부 부재(폐교/휴교/미운영 추정)",
+      "dataStatus": "needs_manual"
+    },
+    {
+      "id": "1d2b55f1-ae9b-43d3-89a7-a945dd9fdc0b",
+      "name": "하장고등학교",
+      "area": "강원",
+      "district": "삼척시",
+      "reasonCode": "closed_school",
+      "evidence": "현행 NEIS ['K10'] 미등재 및 2025·2026 공시 편제 첨부 부재(폐교/휴교/미운영 추정)",
+      "dataStatus": "needs_manual"
+    },
+    {
+      "id": "f95a16c0-0e5a-4f26-9d8d-29d5b8050766",
+      "name": "양양여자고등학교",
+      "area": "강원",
+      "district": "양양군",
+      "reasonCode": "merged_or_consolidated",
+      "evidence": "동일 지역(양양군)에 통합 교명 '양양고등학교'(K10/7801159) 확인",
+      "dataStatus": "needs_manual"
+    },
+    {
+      "id": "6989ef37-0cd0-4922-ba61-59eb81219666",
+      "name": "함백여자고등학교",
+      "area": "강원",
+      "district": "정선군",
+      "reasonCode": "merged_or_consolidated",
+      "evidence": "동일 지역(정선군)에 통합 교명 '함백고등학교'(K10/7801197) 확인",
+      "dataStatus": "needs_manual"
+    },
+    {
+      "id": "d799cc1e-b47d-4e60-8f81-0364bcfb968c",
+      "name": "선산여자고등학교",
+      "area": "경북",
+      "district": "구미시",
+      "reasonCode": "merged_or_consolidated",
+      "evidence": "동일 지역(구미시)에 통합 교명 '선산고등학교'(R10/8750105) 확인",
+      "dataStatus": "needs_manual"
+    },
+    {
+      "id": "639a750d-8c8d-4ff9-859e-6755e2a6512d",
+      "name": "소천고등학교",
+      "area": "경북",
+      "district": "봉화군",
+      "reasonCode": "closed_school",
+      "evidence": "현행 NEIS ['R10'] 미등재 및 2025·2026 공시 편제 첨부 부재(폐교/휴교/미운영 추정)",
+      "dataStatus": "needs_manual"
+    },
+    {
+      "id": "17eda737-1ef3-4243-9577-b9867f2a563f",
+      "name": "가천고등학교",
+      "area": "경북",
+      "district": "성주군",
+      "reasonCode": "closed_school",
+      "evidence": "현행 NEIS ['R10'] 미등재 및 2025·2026 공시 편제 첨부 부재(폐교/휴교/미운영 추정)",
+      "dataStatus": "needs_manual"
+    },
+    {
+      "id": "e7328520-52ef-429d-b80d-df21fd9ea720",
+      "name": "지보고등학교",
+      "area": "경북",
+      "district": "예천군",
+      "reasonCode": "closed_school",
+      "evidence": "현행 NEIS ['R10'] 미등재 및 2025·2026 공시 편제 첨부 부재(폐교/휴교/미운영 추정)",
+      "dataStatus": "needs_manual"
+    },
+    {
+      "id": "0958b42c-fec3-4f9b-8162-9c9852d08ab3",
+      "name": "풍양고등학교",
+      "area": "경북",
+      "district": "예천군",
+      "reasonCode": "closed_school",
+      "evidence": "현행 NEIS ['R10'] 미등재 및 2025·2026 공시 편제 첨부 부재(폐교/휴교/미운영 추정)",
+      "dataStatus": "needs_manual"
+    },
+    {
+      "id": "1fb2018f-3593-462e-b863-9fbb28d183f3",
+      "name": "안덕고등학교",
+      "area": "경북",
+      "district": "청송군",
+      "reasonCode": "closed_school",
+      "evidence": "현행 NEIS ['R10'] 미등재 및 2025·2026 공시 편제 첨부 부재(폐교/휴교/미운영 추정)",
+      "dataStatus": "needs_manual"
+    },
+    {
+      "id": "0a2bb510-2a1a-48a6-b1d7-01f040cc7bdd",
+      "name": "경호고등학교",
+      "area": "경남",
+      "district": "산청군",
+      "reasonCode": "closed_school",
+      "evidence": "현행 NEIS ['S10'] 미등재 및 2025·2026 공시 편제 첨부 부재(폐교/휴교/미운영 추정; 타 시도 동명교(C10 부산광역시 금정구 서금로 91-5)만 존재)",
+      "dataStatus": "needs_manual"
+    },
+    {
+      "id": "dd74325d-56e4-4152-85ad-66e8527df3a7",
+      "name": "생초고등학교",
+      "area": "경남",
+      "district": "산청군",
+      "reasonCode": "closed_school",
+      "evidence": "현행 NEIS ['S10'] 미등재 및 2025·2026 공시 편제 첨부 부재(폐교/휴교/미운영 추정)",
+      "dataStatus": "needs_manual"
+    },
+    {
+      "id": "d2f183d4-6f2b-457e-bf11-fc7a0f2861ed",
+      "name": "무풍고등학교",
+      "area": "전북",
+      "district": "무주군",
+      "reasonCode": "mapping_failed",
+      "evidence": "공시 편제 자료(2025학년도 무풍고 학교교육과정 편성 운영 평가 계획.hwp) 보유하나 현행 NEIS ['P10']에서 미매핑",
+      "dataStatus": "needs_manual"
+    },
+    {
+      "id": "75b5c668-1a25-4957-9d3c-6f0f06559ab8",
+      "name": "성요셉여자고등학교",
+      "area": "전남광주",
+      "district": "강진군",
+      "reasonCode": "closed_school",
+      "evidence": "현행 NEIS ['F10', 'Q10'] 미등재 및 2025·2026 공시 편제 첨부 부재(폐교/휴교/미운영 추정)",
+      "dataStatus": "needs_manual"
+    },
+    {
+      "id": "706e313e-8627-469c-a290-90f342e0aa22",
+      "name": "금산종합고등학교",
+      "area": "전남광주",
+      "district": "고흥군",
+      "reasonCode": "closed_school",
+      "evidence": "현행 NEIS ['F10', 'Q10'] 미등재 및 2025·2026 공시 편제 첨부 부재(폐교/휴교/미운영 추정)",
+      "dataStatus": "needs_manual"
+    },
+    {
+      "id": "37f3cb72-61d9-4d0c-a83a-12fb4100b0ca",
+      "name": "나로고등학교",
+      "area": "전남광주",
+      "district": "고흥군",
+      "reasonCode": "closed_school",
+      "evidence": "현행 NEIS ['F10', 'Q10'] 미등재 및 2025·2026 공시 편제 첨부 부재(폐교/휴교/미운영 추정)",
+      "dataStatus": "needs_manual"
+    },
+    {
+      "id": "38dfb77a-e849-42f4-9bff-3677277cd4b0",
+      "name": "공산고등학교",
+      "area": "전남광주",
+      "district": "나주시",
+      "reasonCode": "closed_school",
+      "evidence": "현행 NEIS ['F10', 'Q10'] 미등재 및 2025·2026 공시 편제 첨부 부재(폐교/휴교/미운영 추정)",
+      "dataStatus": "needs_manual"
+    },
+    {
+      "id": "e08c6e54-0f58-4acb-8c9f-a9d2d932001c",
+      "name": "비금고등학교",
+      "area": "전남광주",
+      "district": "신안군",
+      "reasonCode": "closed_school",
+      "evidence": "현행 NEIS ['F10', 'Q10'] 미등재 및 2025·2026 공시 편제 첨부 부재(폐교/휴교/미운영 추정)",
+      "dataStatus": "needs_manual"
+    },
+    {
+      "id": "938857b9-b558-4bc0-8743-31401a023013",
+      "name": "소안고등학교",
+      "area": "전남광주",
+      "district": "완도군",
+      "reasonCode": "closed_school",
+      "evidence": "현행 NEIS ['F10', 'Q10'] 미등재 및 2025·2026 공시 편제 첨부 부재(폐교/휴교/미운영 추정)",
+      "dataStatus": "needs_manual"
+    },
+    {
+      "id": "7a5ed515-37d3-4b75-926e-7bdb13302291",
+      "name": "나산고등학교",
+      "area": "전남광주",
+      "district": "함평군",
+      "reasonCode": "closed_school",
+      "evidence": "현행 NEIS ['F10', 'Q10'] 미등재 및 2025·2026 공시 편제 첨부 부재(폐교/휴교/미운영 추정)",
+      "dataStatus": "needs_manual"
+    },
+    {
+      "id": "32a686a5-66b0-490f-9796-d7a9b5e4ad81",
+      "name": "도봉고등학교",
+      "area": "서울",
+      "district": "도봉구",
+      "reasonCode": "closed_school",
+      "evidence": "현행 NEIS ['B10'] 미등재 및 2025·2026 공시 편제 첨부 부재(폐교/휴교/미운영 추정)",
+      "dataStatus": "needs_manual"
+    },
+    {
+      "id": "6f4b826e-91b6-4ea9-ba20-03590d1d7808",
+      "name": "세인고등학교",
+      "area": "울산",
+      "district": "울주군",
+      "reasonCode": "closed_school",
+      "evidence": "현행 NEIS ['H10'] 미등재 및 2025·2026 공시 편제 첨부 부재(폐교/휴교/미운영 추정; 타 시도 동명교(P10 전북특별자치도 완주군 화산면 화산로 1486)만 존재)",
+      "dataStatus": "needs_manual"
+    }
+  ],
+  "ambiguousBreakdown": [],
+  "areaStats": {
+    "부산": {
+      "total": 101,
+      "mapped": 101,
+      "ambiguous": 0,
+      "classInfoOk": 101,
+      "timetableOk": 101,
+      "exactMatchedSubjects": 2815,
+      "referenceHistorySubjects": 3278,
+      "neisOnlySubjects": 6806
+    },
+    "충북": {
+      "total": 58,
+      "mapped": 55,
+      "ambiguous": 0,
+      "classInfoOk": 55,
+      "timetableOk": 55,
+      "exactMatchedSubjects": 1662,
+      "referenceHistorySubjects": 1651,
+      "neisOnlySubjects": 3540
+    },
+    "충남": {
+      "total": 81,
+      "mapped": 81,
+      "ambiguous": 0,
+      "classInfoOk": 81,
+      "timetableOk": 81,
+      "exactMatchedSubjects": 1683,
+      "referenceHistorySubjects": 1591,
+      "neisOnlySubjects": 8890
+    },
+    "대구": {
+      "total": 73,
+      "mapped": 73,
+      "ambiguous": 0,
+      "classInfoOk": 73,
+      "timetableOk": 73,
+      "exactMatchedSubjects": 1507,
+      "referenceHistorySubjects": 1340,
+      "neisOnlySubjects": 6284
+    },
+    "대전": {
+      "total": 49,
+      "mapped": 49,
+      "ambiguous": 0,
+      "classInfoOk": 49,
+      "timetableOk": 49,
+      "exactMatchedSubjects": 1254,
+      "referenceHistorySubjects": 1163,
+      "neisOnlySubjects": 3785
+    },
+    "강원": {
+      "total": 91,
+      "mapped": 88,
+      "ambiguous": 0,
+      "classInfoOk": 88,
+      "timetableOk": 88,
+      "exactMatchedSubjects": 2224,
+      "referenceHistorySubjects": 1847,
+      "neisOnlySubjects": 5776
+    },
+    "경북": {
+      "total": 132,
+      "mapped": 126,
+      "ambiguous": 0,
+      "classInfoOk": 126,
+      "timetableOk": 126,
+      "exactMatchedSubjects": 2782,
+      "referenceHistorySubjects": 2606,
+      "neisOnlySubjects": 8044
+    },
+    "경기": {
+      "total": 414,
+      "mapped": 414,
+      "ambiguous": 0,
+      "classInfoOk": 414,
+      "timetableOk": 414,
+      "exactMatchedSubjects": 13408,
+      "referenceHistorySubjects": 8472,
+      "neisOnlySubjects": 30121
+    },
+    "경남": {
+      "total": 156,
+      "mapped": 154,
+      "ambiguous": 0,
+      "classInfoOk": 153,
+      "timetableOk": 153,
+      "exactMatchedSubjects": 2962,
+      "referenceHistorySubjects": 2621,
+      "neisOnlySubjects": 13705
+    },
+    "인천": {
+      "total": 96,
+      "mapped": 96,
+      "ambiguous": 0,
+      "classInfoOk": 96,
+      "timetableOk": 96,
+      "exactMatchedSubjects": 2961,
+      "referenceHistorySubjects": 1854,
+      "neisOnlySubjects": 7027
+    },
+    "제주": {
+      "total": 24,
+      "mapped": 24,
+      "ambiguous": 0,
+      "classInfoOk": 24,
+      "timetableOk": 24,
+      "exactMatchedSubjects": 868,
+      "referenceHistorySubjects": 576,
+      "neisOnlySubjects": 1385
+    },
+    "전북": {
+      "total": 99,
+      "mapped": 98,
+      "ambiguous": 0,
+      "classInfoOk": 98,
+      "timetableOk": 98,
+      "exactMatchedSubjects": 2392,
+      "referenceHistorySubjects": 1689,
+      "neisOnlySubjects": 7941
+    },
+    "전남광주": {
+      "total": 131,
+      "mapped": 124,
+      "ambiguous": 0,
+      "classInfoOk": 124,
+      "timetableOk": 124,
+      "exactMatchedSubjects": 607,
+      "referenceHistorySubjects": 1761,
+      "neisOnlySubjects": 5449
+    },
+    "세종": {
+      "total": 19,
+      "mapped": 19,
+      "ambiguous": 0,
+      "classInfoOk": 19,
+      "timetableOk": 19,
+      "exactMatchedSubjects": 412,
+      "referenceHistorySubjects": 600,
+      "neisOnlySubjects": 1529
+    },
+    "서울": {
+      "total": 240,
+      "mapped": 239,
+      "ambiguous": 0,
+      "classInfoOk": 239,
+      "timetableOk": 239,
+      "exactMatchedSubjects": 6662,
+      "referenceHistorySubjects": 5789,
+      "neisOnlySubjects": 26648
+    },
+    "울산": {
+      "total": 47,
+      "mapped": 46,
+      "ambiguous": 0,
+      "classInfoOk": 46,
+      "timetableOk": 45,
+      "exactMatchedSubjects": 861,
+      "referenceHistorySubjects": 898,
+      "neisOnlySubjects": 4409
+    }
+  },
+  "topNeisOnlyStandardSubjects": [
+    [
+      "독서",
+      1419
+    ],
+    [
+      "생명과학Ⅰ",
+      1358
+    ],
+    [
+      "사회·문화",
+      1318
+    ],
+    [
+      "화학Ⅰ",
+      1298
+    ],
+    [
+      "화법과 작문",
+      1295
+    ],
+    [
+      "물리학Ⅰ",
+      1264
+    ],
+    [
+      "생활과 윤리",
+      1261
+    ],
+    [
+      "언어와 매체",
+      1256
+    ],
+    [
+      "지구과학Ⅰ",
+      1254
+    ],
+    [
+      "생명과학Ⅱ",
+      1248
+    ],
+    [
+      "미적분",
+      1242
+    ],
+    [
+      "화학Ⅱ",
+      1227
+    ],
+    [
+      "정치와 법",
+      1178
+    ],
+    [
+      "물리학Ⅱ",
+      1168
+    ],
+    [
+      "일본어Ⅰ",
+      1153
+    ],
+    [
+      "지구과학Ⅱ",
+      1094
+    ],
+    [
+      "생활과 과학",
+      1088
+    ],
+    [
+      "한국지리",
+      1075
+    ],
+    [
+      "심화 국어",
+      1060
+    ],
+    [
+      "세계지리",
+      1049
+    ],
+    [
+      "공통영어2",
+      1032
+    ],
+    [
+      "공통수학2",
+      1030
+    ],
+    [
+      "공통영어1",
+      941
+    ],
+    [
+      "공통수학1",
+      939
+    ],
+    [
+      "영어 독해와 작문",
+      880
+    ]
+  ]
+}

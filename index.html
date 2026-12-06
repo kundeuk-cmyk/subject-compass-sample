@@ -1,450 +1,109 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>과목나침반 — 고교 선택과목 · 2028 대입 권장과목 매칭</title>
-<meta name="description" content="전국 16개 시·도(광주·전남 통합) 1,800여 개 고교의 2028 대입 대상 교육과정 편제와 대학별 핵심·권장과목을 매칭해 개설 여부를 확인합니다.">
-<link rel="stylesheet" href="css/style.css?v=20261202e">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23314ee0'/%3E%3Cpath d='M16 6l3.2 6.9 7.3.8-5.4 4.9 1.5 7.3L16 22.2 9.4 25.9l1.5-7.3L5.5 13.7l7.3-.8z' fill='%23fff'/%3E%3C/svg%3E">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>과목나침반 — 고교 선택·진학 교육과정 설계 플랫폼</title>
+  <link rel="canonical" href="https://kundeuk-cmyk.github.io/subject-compass-sample/">
+  <meta name="description" content="2022 개정 교육과정·고교학점제·2028+ 대입 권장과목 공시 자료를 바탕으로 고등학교 교육과정 구조, 동시 수강 가능성, 내신 5등급제를 사실 기반으로 설계·비교하는 플랫폼입니다.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="과목나침반 — 고교 선택·진학 교육과정 설계 플랫폼">
+  <meta property="og:description" content="전국 고교 교육과정 편제표와 대학 권장과목 원문을 대조해 수강 경로, 이수 조건, 외부 보완 방법을 확인합니다.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "과목나침반",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "description": "고교 선택 및 대학 진학을 위한 근거 기반 교육과정 설계 플랫폼"
+  }
+  </script>
+  <link rel="preload" href="data/stats_summary.json" as="fetch" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
 </head>
-<body data-mode="school">
-<header class="topbar">
-  <div class="topbar-in">
-    <a class="brand" href="./">
-      <span class="brand-mark" aria-hidden="true">◈</span>
-      <span class="brand-text"><strong>과목나침반</strong><em>고교 선택과목 · 2028 대입</em></span>
-    </a>
-    <nav class="topnav">
-      <a href="#match">매칭</a>
-      <a href="#about">데이터 안내</a>
-      <a href="#status">수집 현황</a>
-      <button class="btn btn-line btn-sm" id="btnGuide" type="button" aria-haspopup="dialog">사용설명서</button>
-      <button class="btn btn-ghost" id="btnSettings" type="button" aria-haspopup="dialog">설정</button>
-    </nav>
-  </div>
-</header>
+<body>
+  <header id="siteHeader"></header>
 
-<main class="wrap">
-
-  <section class="hero">
-    <div class="hero-copy">
-      <p class="eyebrow">2022 개정 교육과정 · 2028학년도 대입</p>
-      <h1>이 학교에서 <span class="hl">이 과목</span>을 들을 수 있을까?</h1>
-      <p class="lede">학교알리미 공시의 <b>2028 대입 대상(2025학년도 입학생)</b> 교육과정 편제와 대교협 <b>대학별 핵심·권장과목</b>을 대조해, 과목별 <b>개설 · 택1 조건부 · 미개설</b>을 보여 줍니다. 미개설 과목은 <b>공동교육과정·온라인학교의 실제 신청 경로</b>를 함께 안내합니다.<br><b>희망 모집단위는 최대 5개까지 담아 비교</b>할 수 있고, <b>학기별 수강 계획</b>을 세워 요구 과목을 얼마나 확보하는지 시뮬레이션할 수도 있습니다.</p>
-      <p class="hero-guide"><button class="btn btn-primary btn-sm" id="btnGuideHero" type="button" aria-haspopup="dialog">처음이신가요? 사용설명서 보기</button>
-        <span class="hint">30초면 무엇을 하는 곳인지 알 수 있습니다</span></p>
-      <div class="hero-stats" id="heroStats">
-        <div class="stat"><span class="stat-n" id="statSchools">–</span><span class="stat-l">학교</span></div>
-        <div class="stat"><span class="stat-n" id="statParsed">–</span><span class="stat-l">편제 파싱 완료</span></div>
-        <div class="stat"><span class="stat-n" id="statUnis">–</span><span class="stat-l">대학</span></div>
-        <div class="stat"><span class="stat-n" id="statUnits">–</span><span class="stat-l">모집단위</span></div>
+  <main id="mainContent" class="page-main stack">
+    <section class="page-hero">
+      <h1>고교 교육과정과 대입 권장과목을 원문 근거로 설계합니다</h1>
+      <p class="hero-desc">전국 고등학교 학교알리미 공시 편제표와 대학별 2028+ 교과 이수 안내를 연결해 과목 편성 현황, 선택군 제약, 이수 학점 기준, 외부 보완 경로를 사실대로 대조합니다.</p>
+      <div class="stat-strip" style="margin-top:1rem" aria-label="수록 데이터 현황">
+        <div class="stat-item"><span class="stat-label">수록 고등학교</span><span class="stat-value" id="statSchools">-</span></div>
+        <div class="stat-item"><span class="stat-label">수록 대학</span><span class="stat-value" id="statUnis">-</span></div>
+        <div class="stat-item"><span class="stat-label">대학 모집단위</span><span class="stat-value" id="statUnits">-</span></div>
+        <div class="stat-item"><span class="stat-label">조회 권역</span><span class="stat-value" id="statAreas">-</span></div>
       </div>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <div class="compass">
-        <div class="compass-ring"><span>2028</span><i class="needle"></i></div>
-        <div class="chip chip-a">개설</div>
-        <div class="chip chip-b">택1</div>
-        <div class="chip chip-c">미개설</div>
+    </section>
+
+    <section class="banner banner-info" aria-label="V2.0 Beta 안내">
+      <strong>V2.0 Beta (데이터 기준일: 2026-12-06)</strong> · 본 서비스는 학교알리미·대학 입학처·NEIS 공시 원문 기반의 베타 서비스입니다. 공시 문서 자동 추출 특성상 일부 과목·학점·선택군이 누락되거나 <code>확인 불가</code>로 표시될 수 있으므로, 최종 수강·진학 결정 전 반드시 각 고교 공식 편제표 및 대학 입학처 원문을 직접 확인하시기 바랍니다.
+    </section>
+
+    <section id="sessionPdfBanner" class="banner banner-info" hidden></section>
+
+    <section class="card" aria-labelledby="searchTitle">
+      <div class="card-header">
+        <h2 id="searchTitle" class="card-title">고교 · 대학 · 모집단위 · 과목 통합 검색</h2>
+        <span class="muted">검색어를 입력하면 고교·모집단위·과목을 즉시 찾습니다</span>
       </div>
-    </div>
-  </section>
-
-  <section id="match" class="panel">
-    <div class="mode-tabs" role="tablist" aria-label="조회 방식">
-      <button class="mode-tab is-on" type="button" data-mode-tab="school" role="tab" aria-selected="true">
-        <span class="mt-k">①</span> 학교 → 대학
-      </button>
-      <button class="mode-tab" type="button" data-mode-tab="reverse" role="tab" aria-selected="false">
-        <span class="mt-k">②</span> 대학·학과 → 고교 찾기
-      </button>
-      <span class="mode-hint hint">같은 선택을 두 방향으로 봅니다. 2곳 이상 담으면 비교 화면이 열립니다.</span>
-    </div>
-
-    <div class="stepbar" id="stepbar" role="tablist" aria-label="진행 단계">
-      <button class="step" type="button" data-step="1" role="tab" aria-selected="false"><b>1</b> 학교 선택</button>
-      <button class="step" type="button" data-step="2" role="tab" aria-selected="false"><b>2</b> 대학·모집단위 선택</button>
-      <button class="step" type="button" data-step="3" role="tab" aria-selected="false"><b>3</b> 결과·수강 설계</button>
-    </div>
-
-    <div class="reverse-bar" id="reverseBar" hidden>
-      <div class="rb-head">
-        <b>대학·학과 → 고교 찾기</b>
-        <span class="hint">먼저 ‘대학 · 모집단위’에서 희망 모집단위를 담으세요. 그 과목들을 가장 많이 열어 둔 학교부터 보여 줍니다.</span>
+      <div class="row">
+        <label for="homeUnifiedSearch" class="sr-only">고교, 대학, 모집단위 또는 과목명 입력</label>
+        <input id="homeUnifiedSearch" class="input" type="search" placeholder="예: 중동고, 서울대 의예, 미적분Ⅱ, 대구..." autocomplete="off">
       </div>
-      <div class="rb-grid">
-        <div class="rb-row"><span class="rb-l">지역</span><div class="filter-row" id="revAreaRow" role="group" aria-label="역방향 지역 필터"></div></div>
-        <div class="rb-row"><span class="rb-l">세부</span><div class="filter-row" id="revDistrictRow" role="group" aria-label="역방향 세부 지역 필터"></div></div>
-        <div class="rb-row"><span class="rb-l">유형</span><div class="filter-row" id="revKindRow" role="group" aria-label="역방향 학교 유형 필터"></div></div>
-        <label class="rb-check"><input type="checkbox" id="revManual"> 직접 확인 필요 학교도 보기 <span class="muted">(순위와 분리해 표시)</span></label>
-      </div>
-    </div>
+      <div id="homeSearchResults" class="stack" style="margin-top:0.85rem"></div>
+    </section>
 
-    <div class="grid">
-      <!-- ① 학교 -->
-      <div class="col col-school">
-        <div class="card">
-          <h2 class="card-h">학교 찾기</h2>
-          <div class="year-bar" id="yearBar">
-            <div class="yb-head">
-              <b class="yb-label">입학년도</b>
-              <span class="hint" id="yearHint">2028 대입 대상은 2025학년도 입학생입니다</span>
-            </div>
-            <div class="filter-row" id="yearRow" role="group" aria-label="입학년도 선택"></div>
-            <div id="yearNote" class="year-note"></div>
-          </div>
-          <div class="field">
-            <input type="search" id="q" placeholder="학교명으로 검색 (예: 대원외고, 휘문고)" autocomplete="off" aria-label="학교명 검색">
-          </div>
-          <p class="filter-label">① 시·도</p>
-          <div class="filter-row filter-row-scroll" id="areaRow" role="group" aria-label="시·도 필터"></div>
-          <p class="filter-label">② 시군구 <span class="muted" id="districtHint">시·도를 먼저 고르세요</span></p>
-          <div class="filter-row filter-row-scroll" id="districtRow" role="group" aria-label="시군구 필터"></div>
-          <p class="filter-label">③ 학교 유형</p>
-          <div class="filter-row" id="kindRow" role="group" aria-label="학교 유형 필터">
-            <button class="pill is-on" data-kind="all" type="button">모든 유형</button>
-            <button class="pill" data-kind="특목" type="button">특목고</button>
-            <button class="pill" data-kind="자율고" type="button">자율고</button>
-            <button class="pill" data-kind="일반고" type="button">일반고</button>
-          </div>
-          <p class="hint" id="listCount">불러오는 중…</p>
-          <ul class="school-list" id="schoolList" role="listbox" aria-label="학교 목록"></ul>
-          <div class="card-foot">
-            <button class="btn btn-line btn-sm" id="btnUploadOpen" type="button">＋ 다른 학교 PDF로 보기</button>
-          </div>
+    <section class="split-grid" aria-label="목적별 시작하기 및 최근 계획">
+      <div class="card stack">
+        <div class="card-header" style="margin-bottom:0">
+          <h2 class="card-title">목적별 시작하기</h2>
+          <span class="muted">4대 핵심 설계 흐름</span>
+        </div>
+        <div class="cols-2">
+          <a class="card" href="schools.html" style="text-decoration:none;color:inherit">
+            <h3 style="margin-top:0;font-size:1rem">고교 탐색 · 3교 구조 비교</h3>
+            <p class="muted" style="margin:0">시·도/시군구별 고교 편제표, 교과군별 과목 수, 입학년도별 변화 Diff, 로컬 PDF 업로드를 확인합니다.</p>
+          </a>
+          <a class="card" href="universities.html" style="text-decoration:none;color:inherit">
+            <h3 style="margin-top:0;font-size:1rem">대학 · 8대 계열 로드맵</h3>
+            <p class="muted" style="margin:0">대학별 핵심·권장과목 원문, 8대 계열 집계, 과목별 대학 역검색과 지역별 고교 찾기를 제공합니다.</p>
+          </a>
+          <a class="card" href="planner.html" style="text-decoration:none;color:inherit">
+            <h3 style="margin-top:0;font-size:1rem">진학 설계 · 6학기 검증</h3>
+            <p class="muted" style="margin:0">희망 5개 학과 매칭, 동시 수강 가능성, 192학점·국수영 81학점 상한 검증, 보완 경로를 연계합니다.</p>
+          </a>
+          <a class="card" href="grades.html" style="text-decoration:none;color:inherit">
+            <h3 style="margin-top:0;font-size:1rem">내신 5등급제 시뮬레이션</h3>
+            <p class="muted" style="margin:0">5등급/9등급 구간, 동석차 중간석차, 수강자 5명 이하 학교 선택 기재 규칙과 규모별 비교를 계산합니다.</p>
+          </a>
         </div>
       </div>
 
-      <!-- ② 대학 -->
-      <div class="col col-uni">
-        <div class="card">
-          <h2 class="card-h">대학 · 모집단위</h2>
-          <div class="field">
-            <label for="uniSelect">대학</label>
-            <select id="uniSelect"></select>
-          </div>
-          <div class="field">
-            <label for="unitSelect">모집단위</label>
-            <select id="unitSelect"></select>
-          </div>
-          <div class="field field-inline">
-            <label for="uniSearch">대학 검색</label>
-            <input type="search" id="uniSearch" placeholder="대학명 검색">
-          </div>
-          <div id="unitNote" class="unit-note"></div>
-          <div class="cmp" id="cmpBox">
-            <div class="cmp-head">
-              <b>비교 목록 <span id="compareCount">0</span>/5</b>
-              <button class="btn btn-ghost btn-sm" id="btnCompareClear" type="button">비우기</button>
-            </div>
-            <ul class="cmp-list" id="compareList" aria-label="비교 목록"></ul>
-            <button class="btn btn-line btn-sm cmp-add" id="btnAddTarget" type="button">＋ 현재 선택을 비교에 추가</button>
-            <p class="hint">2곳 이상 담으면 공통 핵심·공통 미개설 과목과 지원처별 충족률을 한 화면에서 비교합니다.</p>
-          </div>
-          <div class="card-foot">
-            <button class="btn btn-line btn-sm" id="btnCompare" type="button">같은 대학 다른 모집단위 비교</button>
-          </div>
+      <div class="card stack">
+        <div class="card-header" style="margin-bottom:0">
+          <h2 class="card-title">최근 작업 · 저장된 시나리오</h2>
+          <a href="my-plan.html" class="btn btn-sm btn-soft">전체 시나리오</a>
         </div>
-        <div class="card card-tip">
-          <h3 class="card-h">권장과목은 필수인가요?</h3>
-          <p>대교협 자료집은 “필수 이수 기준”이 아니라 <b>모집단위 이해를 돕는 참고 자료</b>라고 밝힙니다. 판정은 <b>개설 여부</b>만 다루고, 합격 가능성·내신 유불리는 계산하지 않습니다.</p>
-          <p class="hint" style="margin-top:8px">전국 4년제 대학 <b>206개교</b>를 모두 목록에 올렸습니다. 목록 끝의 <b>권장과목 미지정</b><button class="term" type="button" data-term="권장과목 미지정" aria-label="용어 설명: 권장과목 미지정" aria-expanded="false" aria-describedby="termPop">?</button>(대학이 공개하지 않음)과 <b>확인 필요·미확인</b><button class="term" type="button" data-term="미확인" aria-label="용어 설명: 미확인" aria-expanded="false" aria-describedby="termPop">?</button>(원문을 아직 확인하지 못함)은 서로 다른 뜻입니다. 미지정은 “이수 제한 없음”이 아닙니다.</p>
+        <div id="homeRecentBox" class="stack">
+          <div class="empty-state">저장된 시나리오를 불러오는 중입니다...</div>
         </div>
       </div>
-
-      <!-- ③ 결과 · 수강 설계 · 보완 경로 -->
-      <div class="col col-result">
-        <div class="view-tabs" id="viewTabs" role="tablist" aria-label="결과 보기 방식" hidden>
-          <button class="view-tab is-on" type="button" data-view="result" role="tab" aria-selected="true">매칭 결과</button>
-          <button class="view-tab" type="button" data-view="plan" role="tab" aria-selected="false">수강 설계</button>
-          <button class="view-tab" type="button" data-view="path" role="tab" aria-selected="false">보완 경로</button>
-        </div>
-        <div class="card card-result" id="resultCard">
-          <div class="empty" id="resultEmpty">
-            <div class="empty-icon">◇</div>
-            <p>왼쪽에서 학교를, 가운데에서 대학·모집단위를 선택하면<br>과목별 개설 여부가 여기에 표시됩니다.<br><span class="muted">모집단위를 2곳 이상 담으면 공통 과목 비교표가 열립니다.</span></p>
-          </div>
-          <div id="resultBody" hidden></div>
-        </div>
-        <div class="card card-plan" id="planCard" hidden></div>
-        <div class="card card-path" id="pathCard" hidden></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="status" class="panel panel-soft">
-    <h2 class="panel-h">수집 현황 · 이 데이터가 어디서 왔는지</h2>
-    <div class="status-grid">
-      <div class="mini"><span class="mini-n" id="st-Verified">–</span><span>공시 편제표 확인<br><small>verified</small></span></div>
-      <div class="mini"><span class="mini-n" id="st-Partial">–</span><span>부분 확인<br><small>partial</small></span></div>
-      <div class="mini"><span class="mini-n" id="st-Manual">–</span><span>직접 확인 필요<br><small>needs_manual</small></span></div>
-      <div class="mini"><span class="mini-n" id="st-Pdf">–</span><span>PDF 업로드로 보완<br><small>브라우저 내 처리</small></span></div>
-    </div>
-    <p class="hint">편제표가 스캔 이미지이거나 HWP 변환 한계로 자동 인식이 안 된 학교는 숨기지 않고 <b>‘직접 확인 필요’</b>로 표시합니다. 해당 학교는 학교알리미 원문을 열거나, PDF를 끌어다 놓아 브라우저에서 바로 매칭해 볼 수 있습니다. 자세한 사유는 <code>PARSE_REPORT.md</code>·<code>UNRESOLVED_ITEMS.md</code>에 정리했습니다.</p>
-    <p class="hint" id="dataBasis">데이터 기준일 <b>2026-12-02</b> · 2026년 정보공시 · 2028학년도 대입 대상(2025학년도 입학생) 편제 기준 · 지역별 인식률은 <a href="PARSE_REPORT.md">PARSE_REPORT.md</a></p>
-  </section>
-
-  <section id="about" class="panel">
-    <h2 class="panel-h">데이터와 한계</h2>
-    <div class="cols3">
-      <div class="doc">
-        <h3>무엇을 근거로 하나</h3>
-        <ul>
-          <li><b>학교</b> — 학교알리미 정보공시 <b>2-가 학교교육과정 편성·운영 및 평가에 관한 사항</b> 첨부 문서와 <b>3-가-1 학교 현황</b>(학년별 학생·학급 수), 2026년 공시. <b>전국 1,811개교</b>(16개 조회 지역 — 광주·전남은 통합특별시)의 일반고·특목고·자율고를 수집했습니다. 편제표 확인: 공시 확인 <b>843교</b> · 부분 확인 <b>845교</b> · 직접 확인 필요 <b>123교</b>(자동 인식률 93.2%). 특성화고·예술·체육·마이스터고는 대상에서 뺐습니다.</li>
-          <li><b>대학</b> — 한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」(대입정보포털 어디가 2025.9.30. 탑재분, 45개교)과 각 대학 입학처가 공개한 2028 권장과목 원문. 대학 <b>목록</b>은 대교협 회원대학 현황(197개교)에 비회원 과학기술원 5개교와 캠퍼스 4개를 더해 <b>206개교</b>로 잡았습니다.</li>
-          <li><b>대상 학년</b> — 2028학년도 대입 대상은 2025학년도 고등학교 입학생(2022 개정 교육과정)입니다. 학교가 2025학년도 입학생 편제표를 공시하지 않으면 2024·2026학년도 편제표로 대신하고 화면에 그 사실을 적습니다.</li>
-        </ul>
-      </div>
-      <div class="doc">
-        <h3>정직하게 밝히는 한계</h3>
-        <ul>
-          <li><b>편성 ≠ 개설</b> — 편제표에 있어도 수강 인원·교사 확보로 폐강될 수 있습니다.</li>
-          <li><b>문서 형식</b> — 학교마다 PDF·HWP·HWPX·XLSX가 섞여 있습니다. 스캔 이미지 PDF와 HWP에 박힌 스캔 그림은 <b>한국어 OCR</b>로 읽고, 표의 학기 열까지 복원되면 <b>공시 확인</b>, 과목명만 읽히면 <b>부분 확인</b>으로 구분합니다. 둘 다 안 되면 <b>직접 확인 필요</b>로 남깁니다.</li>
-          <li><b>대학 표</b> — 자료집 표의 병합 셀을 칸 단위로 다시 읽어(2026-12 재파싱) 계열·모집단위 열이 뒤섞이던 문제와 빈 모집단위를 바로잡았습니다. 그래도 원문 페이지를 함께 표시하니 중요한 판단 전에는 원문을 확인하세요.</li>
-          <li><b>대학 상태</b> — 권장과목이 확인된 대학은 46개교(자료집 45·입학처 원문 1)입니다. 나머지는 <b>미지정 7</b>·<b>확인 필요 7</b>·<b>미확인 146</b>이며, 미확인은 “권장과목이 없다”는 뜻이 아닙니다.</li>
-          <li><b>내신</b> — 5등급제 1등급 예상 인원은 학년 정원의 10% 상한 추정일 뿐, 과목별 실제 이수 인원과 다릅니다.</li>
-        </ul>
-      </div>
-      <div class="doc">
-        <h3>개인정보</h3>
-        <ul>
-          <li>로그인·회원가입이 없습니다. 선택한 학교와 설정은 <b>이 브라우저의 localStorage</b>에만 저장됩니다.</li>
-          <li>입력한 API 키는 <b>서버로 전송되지 않습니다</b>. LLM 브리핑을 실행할 때만 해당 제공자에게 직접 요청합니다.</li>
-          <li>업로드한 PDF는 브라우저 메모리에서만 읽고 <b>어디에도 저장·전송하지 않습니다.</b></li>
-        </ul>
-      </div>
-    </div>
-    <p class="hint">출처: 학교알리미(교육부·한국교육학술정보원) · 대입정보포털 어디가(한국대학교육협의회) · 고교학점제 정보센터. 공시·공개 자료를 정리한 참고 도구이며 실제 교육과정 운영과 입시 결과를 보장하지 않습니다.</p>
-  </section>
-</main>
-
-<footer class="foot">
-  <div class="wrap foot-in">
-    <span>과목나침반 · 1차 실운영 버전 · <span id="footDate"></span></span>
-    <span class="foot-links"><button class="linkish" id="btnGuideFoot" type="button" aria-haspopup="dialog">사용설명서</button> · <a href="#about">데이터 안내</a> · <a href="https://www.schoolinfo.go.kr" target="_blank" rel="noopener">학교알리미</a> · <a href="https://www.adiga.kr" target="_blank" rel="noopener">어디가</a> · <a href="https://github.com/kundeuk-cmyk/subject-compass-sample/issues/new" target="_blank" rel="noopener noreferrer" id="footReport">오류 제보</a></span>
-  </div>
-</footer>
-
-<!-- 사용설명서 팝업 -->
-<div class="modal-backdrop" id="guideBackdrop" hidden></div>
-<div class="modal modal-wide modal-guide" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideTitle" hidden>
-  <div class="modal-head">
-    <h2 id="guideTitle">사용설명서 <span class="muted small">— 처음 보는 분을 위한 30초 안내</span></h2>
-    <button class="icon-btn" id="btnGuideClose" type="button" aria-label="사용설명서 닫기">✕</button>
-  </div>
-  <div class="modal-body guide-body">
-
-    <section class="guide-sec guide-why" id="guideWhy">
-      <h3><span class="gn">왜</span> 왜 만들었나요? <span class="muted small">— 문제와 목적</span></h3>
-      <p class="guide-lede">이 사이트는 <b>“우리 학교에서 그 과목을 들을 수 있나?”</b>를 확인하려고 만든 무료 도구입니다. 입시를 잘 아는 사람만 쓸 수 있는 표가 아니라, 학부모·학생·선생님이 같은 화면을 보며 이야기할 수 있게 하려는 것입니다.</p>
-      <ol class="guide-nums">
-        <li><b>2028 대입부터 선택과목이 중요해졌습니다.</b> 2022 개정 교육과정과 고교학점제가 적용되어, 대학·학과마다 <b>이수하면 좋은 선택과목(권장과목)</b>을 안내합니다. 그런데 정작 <b>고등학교마다 실제로 편성·개설한 선택과목이 서로 다릅니다.</b> 같은 과목을 원해도 어떤 학교에는 있고 어떤 학교에는 없습니다.</li>
-        <li><b>확인하려면 자료를 일일이 대조해야 했습니다.</b> 학생·학부모가 우리 학교에 희망 대학의 권장과목이 있는지 알아보려면 <b>학교알리미 공시 파일(PDF·HWP)</b>과 <b>대교협 자료집·대학별 안내</b>를 각각 찾아 펼쳐 놓고 손으로 맞춰 봐야 합니다. 학교 수만 1,800여 곳, 대학도 200곳이 넘어 쉽지 않습니다.</li>
-        <li><b>그래서 과목나침반은 두 가지를 자동으로 합니다.</b> ① 학교별 편제표와 대학별 2028 권장과목을 <b>자동으로 대조해 개설 여부</b>를 보여 주고, ② 학교에 없는 과목은 <b>공동교육과정·온라인학교로 보완할 경로</b>까지 한눈에 안내합니다. <b>합격·불합격이나 유불리를 판정하는 곳이 아니라, 사실을 확인하는 정보 도구</b>입니다.</li>
-      </ol>
     </section>
+  </main>
 
-    <section class="guide-sec">
-      <h3><span class="gn">1</span> 무엇을 하는 곳인가요?</h3>
-      <p class="guide-quote">내 고등학교에 <b>희망 대학·학과가 권장하는 선택과목이 개설돼 있는지</b> 확인하는 곳이에요.<br>
-        <span class="muted">(합격·유불리 점수를 매기는 곳이 아닙니다. 개설 여부와 보완 경로만 보여 줍니다.)</span></p>
-    </section>
+  <nav id="mobileNav"></nav>
+  <footer id="siteFooter"></footer>
 
-    <section class="guide-sec">
-      <h3><span class="gn">2</span> 어떻게 보나요? <span class="muted small">— 3단계</span></h3>
-      <ol class="guide-steps">
-        <li class="guide-step">
-          <span class="gs-num">①</span>
-          <div><b>내 고등학교와 입학년도(2025·2026·2027)를 고릅니다.</b>
-            <p>학교명을 검색하거나 시·도 → 시군구 → 학교 유형 순서로 찾으면 됩니다. 목록에 없거나 공시 자료가 자동으로 읽히지 않는 학교는 <b>공시 PDF를 직접 올려서</b> 볼 수 있습니다(파일은 브라우저 안에서만 읽고 전송하지 않습니다).</p></div>
-        </li>
-        <li class="guide-step">
-          <span class="gs-num">②</span>
-          <div><b>희망 대학·학과를 고릅니다.</b>
-            <p>최대 <b>5곳까지 담아 한눈에 비교</b>할 수 있습니다. 반대로 <b>‘대학·학과 → 고교 찾기’</b> 탭에서는 그 과목을 가장 많이 열어 둔 학교를 지역별로 찾을 수도 있습니다.</p></div>
-        </li>
-        <li class="guide-step">
-          <span class="gs-num">③</span>
-          <div><b>결과를 읽습니다.</b>
-            <p><b>개설</b>(학교에서 들을 수 있음) · <b>택1</b>(정해진 과목 중 골라 듣기) · <b>미개설</b>(학교에 없음 → <b>‘보완 경로’ 탭</b>에서 온라인학교·공동교육과정 확인).<br>
-            <b>‘수강 설계’ 탭</b>에서는 학기별 시간표를 미리 짜 보고, 희망 모집단위의 요구 과목과 이수 조건을 얼마나 채우는지 계산해 볼 수 있습니다.</p></div>
-        </li>
-      </ol>
-    </section>
-
-    <section class="guide-sec">
-      <h3><span class="gn">3</span> 표시 배지 뜻</h3>
-      <ul class="guide-legend">
-        <li><span class="badge b-ok"><span class="b-ic" aria-hidden="true">✓</span>공시 확인</span> 학교알리미 공시 편제표에서 과목과 학기까지 확인했습니다.</li>
-        <li><span class="badge b-part"><span class="b-ic" aria-hidden="true">◐</span>부분 확인</span> 과목명은 확인했지만 학기·학년 등 일부만 읽혔습니다. ‘미개설’이 실제와 다를 수 있습니다.</li>
-        <li><span class="badge b-man"><span class="b-ic" aria-hidden="true">!</span>직접 확인 필요</span> 공시 파일을 자동으로 읽지 못했습니다. 원문을 열거나 PDF를 올려 확인하세요.</li>
-        <li><span class="badge b-none">권장과목 미지정</span> 대학이 2028 권장과목을 공개하지 않았습니다. <b>“이수 제한 없음”이 아닙니다.</b></li>
-        <li><span class="badge b-none">미확인</span> 이번 수록에서 대학 원문을 아직 확인하지 못했습니다. “권장과목이 없다”는 뜻이 아닙니다.</li>
-      </ul>
-      <p class="hint">과목 판정의 <b>개설</b>·<b>택1</b>·<b>미개설</b>은 편제표에 적힌 사실이고, <b>편성 ≠ 개설</b>입니다. 편제표에 있어도 수강 인원·교사 확보에 따라 폐강될 수 있습니다.</p>
-    </section>
-
-    <section class="guide-sec">
-      <h3><span class="gn">4</span> ‘이수 조건 2/3과목’ 같은 숫자는 무슨 뜻인가요?</h3>
-      <p>대학이 “과학 진로선택 3과목 이상”처럼 <b>숫자로 적은 조건</b>을, 이 학교에 개설된 과목(또는 수강 설계에 담은 과목)으로 세어 본 값입니다.</p>
-      <ul class="guide-ex">
-        <li><span class="cond-chip cc-ok"><span class="cc-ic" aria-hidden="true">✓</span>3/3과목 충족</span> 조건을 채울 과목이 학교에 있습니다.</li>
-        <li><span class="cond-chip cc-short"><span class="cc-ic" aria-hidden="true">!</span>2/3과목 · 1과목 부족</span> 1과목이 모자랍니다. 보완 경로(공동교육과정·온라인학교)를 확인하세요.</li>
-        <li><span class="cond-chip cc-man"><span class="cc-ic" aria-hidden="true">◐</span>개별 확인</span> 서술형 문구·학점 기준·특정 과목 포함 조건은 추측하지 않고 원문 그대로 두었습니다. 대학 모집요강을 확인하세요.</li>
-      </ul>
-      <p class="hint">개수는 <b>개설 과목 기준</b>이라 실제 수강 신청 결과와 다를 수 있고, 합격·불합격과 무관합니다.</p>
-    </section>
-
-    <section class="guide-sec">
-      <h3><span class="gn">5</span> 데이터와 개인정보</h3>
-      <ul class="guide-facts">
-        <li>학교 자료는 <b>학교알리미 정보공시 2026</b>, 대학 자료는 <b>대교협 2028 자료집과 대학 입학처 원문</b>에서 가져왔습니다.</li>
-        <li><b>로그인·회원가입이 없습니다.</b> 고른 학교·설정은 이 브라우저에만 저장되고 서버로 보내지 않습니다.</li>
-        <li>올린 PDF는 <b>브라우저 메모리에서만</b> 읽고 저장·전송하지 않습니다.</li>
-        <li>보완 경로의 기관 링크는 <b>접속이 확인된 공식 사이트</b>만 넣었습니다. 신청 일정은 학기마다 바뀌니 기관 공고를 다시 확인하세요.</li>
-      </ul>
-    </section>
-
-    <div class="guide-foot">
-      <button class="btn btn-primary" id="btnGuideStart" type="button">확인했습니다 — 시작하기</button>
-      <span class="hint">ESC 키, 바깥 배경 클릭, 오른쪽 위 ✕ 로 닫을 수 있습니다.</span>
-    </div>
-  </div>
-</div>
-
-<!-- 설정 드로어 -->
-<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
-<aside class="drawer" id="settingsDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
-  <div class="drawer-head">
-    <h2 id="drawerTitle">설정</h2>
-    <button class="icon-btn" id="btnSettingsClose" type="button" aria-label="닫기">✕</button>
-  </div>
-  <div class="drawer-body">
-    <p class="notice">🔒 입력하신 API 키는 서버로 전송되지 않고 <b>현재 브라우저의 localStorage</b>에만 저장됩니다. 공용 PC에서는 사용 후 초기화하세요.</p>
-
-    <section class="set-block">
-      <h3>공공데이터포털 API 키 <span class="tag-opt">선택</span></h3>
-      <p class="set-desc">학교알리미 학년별·학급별 학생 수 OpenAPI(<code>apiType=09</code>)를 브라우저에서 직접 호출해 실시간 모수를 확인합니다. 브라우저 교차 출처(CORS) 정책으로 막히면 내장 공시 데이터로 자동 대체합니다.</p>
-      <div class="field">
-        <input type="password" id="dataKey" placeholder="공공데이터포털 인증키(serviceKey)" autocomplete="off">
-      </div>
-      <div class="btn-row">
-        <button class="btn btn-primary btn-sm" id="btnDataSave" type="button">저장</button>
-        <button class="btn btn-line btn-sm" id="btnDataTest" type="button">연결 테스트</button>
-        <button class="btn btn-ghost btn-sm" id="btnDataClear" type="button">초기화</button>
-      </div>
-      <p class="set-status" id="dataKeyStatus"></p>
-    </section>
-
-    <section class="set-block">
-      <h3>LLM API 키 <span class="tag-opt">선택</span></h3>
-      <p class="set-desc">키를 넣으면 결과 화면의 <b>‘AI 상담 브리핑’</b>이 활성화됩니다. 선택한 학교·모집단위 매칭 결과를 학생·학부모 상담용 요약으로 만들어 줍니다.</p>
-      <div class="field">
-        <label for="llmProvider">제공자</label>
-        <select id="llmProvider">
-          <option value="none">사용 안 함</option>
-          <option value="openai">OpenAI (GPT)</option>
-          <option value="gemini">Google Gemini</option>
-        </select>
-      </div>
-      <div class="field">
-        <input type="password" id="llmKey" placeholder="API 키" autocomplete="off">
-      </div>
-      <div class="field" id="modelField" hidden>
-        <label for="llmModel">모델</label>
-        <input type="text" id="llmModel" placeholder="gpt-4o-mini / gemini-2.0-flash">
-      </div>
-      <div class="btn-row">
-        <button class="btn btn-primary btn-sm" id="btnLlmSave" type="button">저장</button>
-        <button class="btn btn-ghost btn-sm" id="btnLlmClear" type="button">초기화</button>
-      </div>
-      <p class="set-status" id="llmKeyStatus"></p>
-    </section>
-
-    <section class="set-block">
-      <h3>저장된 데이터</h3>
-      <p class="set-desc">설정과 마지막 선택만 저장합니다. 브라우저를 바꾸면 다시 선택해야 합니다.</p>
-      <div class="btn-row">
-        <button class="btn btn-ghost btn-sm" id="btnResetAll" type="button">저장된 선택·설정 모두 삭제</button>
-      </div>
-    </section>
-  </div>
-</aside>
-
-<!-- PDF 업로드 -->
-<div class="modal-backdrop" id="uploadBackdrop" hidden></div>
-<div class="modal" id="uploadModal" role="dialog" aria-modal="true" aria-labelledby="uploadTitle" hidden>
-  <div class="modal-head">
-    <h2 id="uploadTitle">PDF로 바로 보기</h2>
-    <button class="icon-btn" id="btnUploadClose" type="button" aria-label="닫기">✕</button>
-  </div>
-  <div class="modal-body">
-    <p class="set-desc">학교알리미에서 받은 <b>「학교교육과정 편성·운영·평가 계획」</b> PDF를 끌어다 놓으세요. 브라우저 안에서만 읽고, 과목명을 뽑아 바로 매칭합니다. 파일은 전송·저장되지 않습니다.</p>
-    <div class="drop" id="dropZone" tabindex="0" role="button" aria-label="PDF 파일 선택">
-      <div class="drop-icon">⇪</div>
-      <p><b>PDF를 여기로 끌어다 놓기</b><br><small>또는 클릭해서 파일 선택 (최대 30MB)</small></p>
-      <input type="file" id="fileInput" accept="application/pdf,.pdf" hidden>
-    </div>
-    <div class="pdf-flow" id="pdfFlow" hidden>
-      <ol class="pdf-steps" id="pdfSteps" aria-label="처리 단계"></ol>
-      <div class="progress"><div class="progress-bar" id="pdfProgressBar"></div></div>
-      <div class="pdf-meta-row">
-        <span class="pdf-meta" id="pdfMeta" role="status" aria-live="polite"></span>
-        <button class="btn btn-ghost btn-sm" id="btnPdfCancel" type="button" hidden>취소</button>
-      </div>
-    </div>
-    <p class="hint pdf-privacy">🔒 이 파일은 브라우저 메모리에서만 읽고 어디에도 저장·전송하지 않습니다.</p>
-    <div id="pdfResult" class="pdf-result"></div>
-  </div>
-</div>
-
-<!-- AI 브리핑 -->
-<div class="modal-backdrop" id="aiBackdrop" hidden></div>
-<div class="modal modal-wide" id="aiModal" role="dialog" aria-modal="true" aria-labelledby="aiTitle" hidden>
-  <div class="modal-head">
-    <h2 id="aiTitle">AI 상담 브리핑</h2>
-    <button class="icon-btn" id="btnAiClose" type="button" aria-label="닫기">✕</button>
-  </div>
-  <div class="modal-body">
-    <p class="set-desc">매칭 결과를 바탕으로 학생·학부모 상담용 요약을 만듭니다. FACT·RULES·TASK 구조의 프롬프트로 요청하고, 응답의 미등장 과목·수치·판정 어휘를 검증합니다.</p>
-    <div id="aiCheck" class="ai-check-wrap" role="status" aria-live="polite"></div>
-    <div id="aiOutput" class="ai-output">결과가 여기에 표시됩니다.</div>
-    <p class="ai-meta" id="aiMeta"></p>
-    <div class="btn-row">
-      <button class="btn btn-primary btn-sm" id="btnAiRun" type="button">브리핑 생성</button>
-      <button class="btn btn-line btn-sm" id="btnAiCopy" type="button">복사</button>
-    </div>
-  </div>
-</div>
-
-<!-- U4: 모바일 하단 고정 요약 바 -->
-<div class="mbar" id="mobileBar" hidden>
-  <div class="mbar-in">
-    <div class="mbar-info">
-      <span class="mbar-school" id="mbarSchool">학교를 선택하세요</span>
-      <span class="mbar-sum" id="mbarSum">희망 0/5 · 핵심 충족 –</span>
-    </div>
-    <button class="btn btn-primary" id="mbarBtn" type="button" data-mbar-step="1">학교를 먼저 선택</button>
-  </div>
-</div>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<div class="term-pop" id="termPop" role="tooltip" hidden></div>
-
-<script src="js/store.js?v=20261202e"></script>
-<script src="js/data.js?v=20261202e"></script>
-<script src="js/match.js?v=20261202e"></script>
-<script src="js/conditions.js?v=20261202e"></script>
-<script src="js/cohort.js?v=20261202e"></script>
-<script src="js/compare.js?v=20261202e"></script>
-<script src="js/remediation.js?v=20261202e"></script>
-<script src="js/simulate.js?v=20261202e"></script>
-<script src="js/ui.js?v=20261202e"></script>
-<script src="js/pdf-upload.js?v=20261202e"></script>
-<script src="js/wizard.js?v=20261202e"></script>
-<script src="js/ai.js?v=20261202e"></script>
-<script src="js/guide.js?v=20261202e"></script>
-<script src="js/app.js?v=20261202e"></script>
+  <script src="js/core/store.js"></script>
+  <script src="js/core/data-loader.js"></script>
+  <script src="js/core/url-codec.js"></script>
+  <script src="js/core/shell.js"></script>
+  <script src="js/pages/home.js"></script>
 </body>
 </html>

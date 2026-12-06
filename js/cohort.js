@@ -48,15 +48,29 @@
     if (!v) return null;
     if (school._dec && school._dec[year]) return school._dec[year];
     var dict = school._vdict || [];
-    var subs = (v.subs || []).map(function (row) {
+    var neisObj = v.neis || null;
+    var verPos = {};
+    if (neisObj && Array.isArray(neisObj.verifiedPositions)) {
+      neisObj.verifiedPositions.forEach(function (idx) { verPos[idx] = true; });
+    }
+    var refMap = (neisObj && neisObj.refHistoryByPos) || {};
+    var subs = (v.subs || []).map(function (row, idx) {
       var pair = dict[row[0]] || ['', '기타'];
       var gb = row[1] || 0, tb = row[2] || 0;
       var item = {
         name: pair[0], gua: pair[1],
         grades: [1, 2, 3].filter(function (g) { return gb & (1 << (g - 1)); }),
         terms: SEMS.filter(function (_t, i) { return tb & (1 << i); }),
-        conditional: !!row[3]
+        conditional: !!row[3],
+        actualClassStatus: verPos[idx] ? 'verified_opened' : 'unverified'
       };
+      var refs = refMap[String(idx)] || [];
+      if (verPos[idx]) {
+        item.actualClassMatchScope = 'exact_cohort_term';
+      } else if (refs.length) {
+        item.actualClassMatchScope = 'reference_other_cohort_or_term';
+        item.otherTermObservations = refs;
+      }
       if (row[4] != null && row[4] !== '' ) item.credit = row[4];
       if (row[5]) item.group = row[5];
       return item;
@@ -140,12 +154,12 @@
       if (typeof school.ym === 'number') return { kind: 'pending', year: year, alternatives: alts };
       return { kind: 'pending', year: year, alternatives: alts };
     }
-    var hasBase = !!base && (school.subjects || []).length > 0;
-    if (!hasBase && !alts.length) {
+    var hasSubjects = (school.subjects || []).length > 0;
+    if (!hasSubjects && !alts.length) {
       return { kind: 'empty', year: year, alternatives: [] };
     }
-    if (!base && hasBase) {
-      /* 기본 데이터는 있으나 입학년도 표제를 확인하지 못한 학교 */
+    if (!base && hasSubjects) {
+      /* 기본 데이터는 있으나 입학년도 표제를 확인하지 못한 학교 — 과목·부분확인 상태를 유지 */
       return { kind: 'unknown', year: year, subjects: school.subjects || [], status: school.dataStatus,
                reason: school.reason || '', sourceFile: school.sourceFile || '', alternatives: alts,
                fallback: false };
@@ -178,7 +192,6 @@
     out.yearKind = r.kind;
     out.yearFallback = !!r.fallback;
     out.yearSeen = !!r.seen;
-    if (r.pyear) out.yearShown = r.pyear;
     if (r.kind === 'base') {
       out.cohortYear = r.year;
       if (r.subjects && r.subjects.length) {
@@ -198,6 +211,10 @@
     }
     if (r.kind === 'unknown') {
       out.yearUnknown = true;
+      if (r.subjects && r.subjects.length) {
+        out.subjects = r.subjects;
+        out._subjKeys = keysOf(r.subjects);
+      }
       return out;
     }
     if (r.kind === 'missing') {

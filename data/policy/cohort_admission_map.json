@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "2.0.0",
+  "policyVersion": "2026.2",
+  "generatedAt": "2026-12-06",
+  "mappings": [
+    {
+      "cohortYear": "2024",
+      "curriculumRevision": "2015",
+      "gradingSystem": "9tier",
+      "targetAdmissionYear": "2027",
+      "universityDataPolicy": "reference_only_mismatch_revision",
+      "notice": "2024학년도 입학생은 2015 개정 교육과정·9등급제(2027 대입 대상)입니다. 2028학년도 대입(2022 개정) 권장과목은 과목 체계가 달라 참고용으로만 확인하세요.",
+      "source": { "document": "교육부 2028 대입제도 개편 확정안", "clause": "적용 대상(2025학년도 고1 입학생부터)", "pageOrSection": "2023.12 확정안", "url": "https://www.moe.go.kr", "verifiedAt": "2026-12-06" }
+    },
+    {
+      "cohortYear": "2025",
+      "curriculumRevision": "2022",
+      "gradingSystem": "5tier",
+      "targetAdmissionYear": "2028",
+      "universityDataPolicy": "direct_match",
+      "notice": "2025학년도 입학생은 2022 개정 교육과정·5등급제·2028학년도 대입 직접 대상입니다.",
+      "source": { "document": "대교협 2028학년도 권장과목 자료집 및 교육부 2028 대입 확정안", "clause": "2028 대입 적용 기준", "pageOrSection": "대입정보포털 어디가", "url": "https://www.adiga.kr", "verifiedAt": "2026-12-06" }
+    },
+    {
+      "cohortYear": "2026",
+      "curriculumRevision": "2022",
+      "gradingSystem": "5tier",
+      "targetAdmissionYear": "2029",
+      "universityDataPolicy": "exact_or_prior_year_reference",
+      "notice": "2026학년도 입학생은 2029학년도 대입 대상입니다. 2029학년도 대학별 권장과목이 미공시된 대학은 '이전 연도 참고 기준(2028 대입)'임을 명시해 조회합니다.",
+      "source": { "document": "고등교육법 시행계획 공표 주기(대입 1년 10개월 전 공표)", "clause": "2029 전형시행계획 공표 전 과도기 기준", "pageOrSection": "법령·어디가 기준", "url": "https://www.adiga.kr", "verifiedAt": "2026-12-06" }
+    },
+    {
+      "cohortYear": "2027",
+      "curriculumRevision": "2022",
+      "gradingSystem": "5tier",
+      "targetAdmissionYear": "2030",
+      "universityDataPolicy": "exact_or_prior_year_reference",
+      "notice": "2027학년도 입학생은 2030학년도 대입 대상입니다. 2030 대학 권장과목 미공시 시 '이전 연도 참고 기준(2028 대입)'을 명시하며, 2027 고교 편제표 미공시 학교는 확인된 최신 연도로 대체 안내합니다.",
+      "source": { "document": "고등교육법 시행계획 공표 주기 및 학교알리미 공시 주기", "clause": "2027.2~4 공시 반영 전 기준", "pageOrSection": "학교알리미·어디가", "url": "https://www.schoolinfo.go.kr", "verifiedAt": "2026-12-06" }
+    }
+  ]
+}

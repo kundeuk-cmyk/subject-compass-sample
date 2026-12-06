@@ -1,13 +1,52 @@
 # 과목나침반 — 공시 자료 수집·파싱 결과 보고서
 
-> **Phase 4(2026-12-02)**: **전국 1,811개교** — 16개 조회 지역(광주·전남은 2026년 행정통합으로 학교알리미가 `전남광주통합특별시` 한 지역으로 제공) · **과목 89,353건** · 시도별 분할 로딩
-> 생성 스크립트(고교): `24_nationwide_master.py` → `25_harvest_v4.py` → `15_parse_v2.py`(`tbl.py`·`gridparse.py`·`curriculum.py`) → `26_build_data_v4.py` / 연간 갱신 `27_refresh.py`
-> 생성 스크립트(대학): `07_university_master.py` → `04c_universities_v2.py` → `08_admission_2028.py` → `09_build_universities_v2.py`
->
-> 이 문서는 저장소에 함께 올라가는 **정직성 기록**입니다. 자동 인식이 안 된 학교를 '성공'으로 섞지 않았습니다.
-> 아래 §1부터는 Phase 3·2·1 시점의 기록을 그대로 남긴 이력입니다.
+> **V2 최종 품질 개선 · NEIS 실연계 최신 결과 (2026-12-06)**: **전국 1,811개교** — `verified` **1,292교 (71.3%)** · `partial` **440교 (24.3%, 과소 추출 `<15과목` 36교)** · `needs_manual` **79교 (4.36%)** · **자동 인식률 95.64%** · `coverageScope.completeness == 'full'` **1,176교** · 과목 **126,052건** · 확정 학점 `creditConfirmed` **104,870건** · `pickLimit` **28,579건 (`group` 35,067건, `extracted` 855교)** · NEIS 매핑 **1,787교(98.67%, 모호 0)** · 시간표 확인 **1,785교(98.56%)** · 입학년도·학기 엄격 일치(`verified_opened`) **45,060건**(+타 연도 참고이력 **37,736건**) · 대학 **206교 / 1,053 모집단위**(`unverified` **80교** · `needs_manual` **2교** · `serviceSubjectId` 연계 **99.85%**)
+> 상세 원인·전후 비교·NEIS·수도권 20교 증적: [`build/qa/w2_01_root_cause_analysis.md`](build/qa/w2_01_root_cause_analysis.md), [`build/qa/w2_01_early_stop_audit.md`](build/qa/w2_01_early_stop_audit.md), [`build/qa/w2_01_before_after_comparison.md`](build/qa/w2_01_before_after_comparison.md), [`build/qa/neis_collection_report.md`](build/qa/neis_collection_report.md), [`build/qa/w2_06_metro20_evidence.md`](build/qa/w2_06_metro20_evidence.md)
+> 기준 이력(아래 §0은 2026-12-02 초기 Phase 4 완료 시점의 기록, §1+은 Phase 3~1 이력입니다.)
 
-## 0. Phase 4 — 전국 확장 결과 (최신)
+## V2 최종 품질 개선 최신 결과 (2026-12-06)
+
+### 최신 요약 및 지역별 분포 (`W2-01` ~ `W2-06`)
+
+| 항목 | 2026-12-02 기준선 | 2026-12-06 V6 최종 개선 후 | 수용 기준 / 비고 |
+|---|---:|---:|---|
+| `verified` (학년·학기·연도 확인) | 843교 (46.5%) | **1,292교 (71.3%)** | 목표 ≥ 1,050교 **달성** (`cov='full'` 1,176교 분리) |
+| `partial` (<15과목 과소 추출) | 189교 | **36교** | 목표 ≤ 90교 **달성** (전체 `partial` 440교) |
+| `needs_manual` (자동 추출 불가) | 123교 (6.8%) | **79교 (4.36%)** | 목표 ≤ 90교 (≤ 5.0%) **달성** |
+| **자동 인식률**(`verified`+`partial`) | 93.2% | **95.64%** | 목표 ≥ 95.0% **달성** |
+| 확인 과목 레코드 / 사전(`subjects.json`) | 89,353 / 1,546 | **126,052 / 931** | 공식 마스터 매칭 **115,440 / 126,052** |
+| 확정 학점(`creditConfirmed`) 보유 건수 | 1,050교 | **104,870건** | 목표 ≥ 1,300교 **달성** (`defaultCreditHint` 18,451건 분리) |
+| 선택군(`pickLimit`) 실추출 현황 | 0교 (`pickSet=0`) | **28,579건 (`group` 35,067건, 855교)** | 미확인 97,473과목 `null` 유지 |
+| NEIS 실수집·엄격 교차검증 (`W2-06`) | 미수집 (`BLOCKED`) | **1,787교 / 1,785교 (98.56%, 모호 0)** | 엄격 일치 **45,060건** · 타 연도 참고 **37,736건** · 단독 **141,339건** |
+| 대학 (`unverified` / `needs_manual`) | 101교 / 6교 | **80교 / 2교** | `serviceSubjectId` 실연계 **99.85%(3,953/3,959)** · `broken=0` |
+| `W2-01` 표본 원문 감사 | 기준선 Holdout R=67.69% | **NEW_HOLDOUT50 P=99.54%·R=89.99% / FINAL_INDEPENDENT50 P=96.46%·R=89.33%** | 기준(P≥97%/R≥93%) **미달 → `IN_PROGRESS` 유지** |
+
+| 지역(시·도) | 학교 수 | `verified` | `partial` | `needs_manual` | 자동 인식률 |
+|---|---:|---:|---:|---:|---:|
+| 서울 | 240 | 192 | 43 | 5 | 97.9% |
+| 부산 | 101 | 82 | 19 | 0 | 100.0% |
+| 대구 | 73 | 54 | 19 | 0 | 100.0% |
+| 인천 | 96 | 69 | 22 | 5 | 94.8% |
+| 전남광주 | 131 | 87 | 30 | 14 | 89.3% |
+| 대전 | 49 | 38 | 11 | 0 | 100.0% |
+| 울산 | 47 | 29 | 15 | 3 | 93.6% |
+| 세종 | 19 | 13 | 5 | 1 | 94.7% |
+| 경기 | 414 | 294 | 113 | 7 | 98.3% |
+| 강원 | 91 | 60 | 24 | 7 | 92.3% |
+| 충북 | 58 | 43 | 12 | 3 | 94.8% |
+| 충남 | 81 | 59 | 19 | 3 | 96.3% |
+| 전북 | 99 | 62 | 22 | 15 | 84.8% |
+| 경북 | 132 | 76 | 48 | 8 | 93.9% |
+| 경남 | 156 | 112 | 36 | 8 | 94.9% |
+| 제주 | 24 | 22 | 2 | 0 | 100.0% |
+| **합계** | **1,811** | **1,292 (71.3%)** | **440 (24.3%)** | **79 (4.36%)** | **95.64%** |
+
+- **잔여 `needs_manual` 79교 `reasonCode` 분류**: `NARRATIVE_ONLY` 36 · `NO_ATTACHMENT` 28 · `PARTIAL_TABLE` 7 · `LOW_SCAN_QUALITY` 8.
+- **원인별 파서 개선**: `clean_data_v2.py`의 `공통수학1/2`·`공통영어1/2` 접두 오탈락 제거, `15_parse_v2.py` `fix_name()` 1음절 치환(`공통영어1`→`공통국어1`) 제거·조기종료 완화(`_has_full_pdf_coverage`), `tbl.py` 키워드 인접 OCR 우선·`ocr_budget` 확대, `recover_schools_v2.py` 동일 입학년도 분할 첨부 병합, `audit_partial_quality.py` `sourceCoverageEvidence` 도입.
+
+---
+
+## 0. Phase 4 — 전국 확장 결과 (2026-12-02 기준선 이력)
 
 ### 0.1 요약
 
@@ -555,7 +594,15 @@ python3 scripts/09_build_universities_v2.py
 
 ## 변경 이력
 
+- 2026-12-06 **(V2 Phase 1 정제·정정)**: `scripts/clean_data_v2.py`로 `data/schools/*.json`·`data/subjects.json` 내 명백한 비과목 잡음 268건 제거·표기 88건 정규화(`행성우주과학` 포함) 및 `match_index.json` 원자적 재빌드 완료. `verified` 843 · `partial` 845 · `needs_manual` 123(인위적 상향 0건). `tests/run_all.py` 전량 통과(28: 137건, 29: 32건, 31: 38건, 33: 25건, 34: 53건).
 - 2026-12-02 **(3단계)**: 주요 대학 권장과목 보완. 이화여대(25)·한국교원대(6) 모집단위별 권장과목을 입학처 원문에서 파싱해 `specified_admission` 3교(64개 모집단위)로, 2028 시행계획 전문을 확인해 권장과목이 없던 44교를 `unspecified`로 정리했습니다. `unverified` 146 → **101교**, 모집단위 982 → **1013개**. 숙명여대는 선택교과맵(그림) 사유로 `needs_manual` 유지.
 - 2026-12-01 **(Phase 3)**: 수도권 750개교(서울 240 · 인천 96 · 경기 414) 확장. HWP `row`/`col` 좌표 오류를 고쳐 HWP 115개교가 `verified`가 되었고, 블록형 학기 표 파서(`curriculum.py`)·표 페이지 선별 OCR·과목별 학점(386교)·택1 그룹(51교)을 추가했습니다. `needs_manual` 74개교(9.9%)의 사유를 §5에 기록했습니다.
 - 2026-12-01 **(Phase 2-A)**: 서울 25개 자치구 일반고 전체 확장(85 → 262개교), 스캔 PDF·HWP 삽입 이미지 OCR 파이프라인 도입(25개교 구제), 학년·학기 귀속(`terms`) 저장, 과목명 정제 강화.
 - 2026-12-01 (1차): 고교 85개교 · 대학 206개교 최초 수집·파싱 결과 정리.
+
+---
+
+## V2 데이터 정제·감사 보완 기록 (2026-12-06)
+- `W1-04` (`scripts/clean_data_v2.py`): 비과목 잡음 268건 제거·88건 정규화 후 `data/schools/*.json`(89,064과목 레코드), `data/subjects.json`(1,546건), `data/match_index.json`(971.1KB), `data/schools_index.json`(574.7KB) 재구축.
+- `W2-01` (`scripts/audit_partial_quality.py`): `partial` 845교 중 개발 50교 / 독립 검증 50교 비중복 층화 분리(`build/qa/partial_sample_audit_100.md`), 상태 수 인위 상향 0건(`verified`: 843, `partial`: 845, `needs_manual`: 123).
+- `W2-03`: 89,064과목 중 `creditConfirmed`: 53,602건, `defaultCreditHint` 참고분리: 26,954건, `pickLimit` 미확인 `null` 보존.

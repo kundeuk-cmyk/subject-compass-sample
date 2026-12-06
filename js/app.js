@@ -859,7 +859,16 @@
     document.getElementById('st-Partial').textContent = sc.partial;
     document.getElementById('st-Manual').textContent = sc.needs_manual;
     document.getElementById('st-Pdf').textContent = '∞';
-    document.getElementById('footDate').textContent = (global.Data.meta.schools.generatedAt || '2026-12-01') + ' 기준';
+    document.getElementById('footDate').textContent = (global.Data.meta.schools.generatedAt || '2026-12-06') + ' 기준';
+    var aboutUni = document.getElementById('aboutUniStats');
+    if (aboutUni && global.Data.meta && global.Data.meta.universities && global.Data.meta.universities.statusCount) {
+      var uSc = global.Data.meta.universities.statusCount;
+      var specN = (uSc.specified || 0) + (uSc.specified_admission || 0);
+      aboutUni.innerHTML = '권장과목이 확인된 대학은 <b>' + specN + '개교</b>(자료집 ' + (uSc.specified || 0) +
+        '·입학처 원문 ' + (uSc.specified_admission || 0) + ')입니다. 나머지는 <b>미지정 ' + (uSc.unspecified || 0) +
+        '</b>·<b>확인 필요 ' + (uSc.needs_manual || 0) + '</b>·<b>미확인 ' + (uSc.unverified || 0) +
+        '</b>이며, 미확인은 “권장과목이 없다”는 뜻이 아닙니다.';
+    }
   }
 
   function trimPlan(sc) {
