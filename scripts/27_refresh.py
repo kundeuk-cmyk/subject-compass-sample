@@ -260,31 +260,193 @@ def parse_school_name_from_html(html):
     return txt or None
 
 
-def pick_sample(schools, limit, area=None, pub=None):
-    """지역별로 고르게, 상태가 낮은 학교를 우선해 표본을 만든다(결정적)."""
+def build_ordered_pool(schools, area=None, pub=None):
+    """지역별로 고르게, 상태가 낮은 학교를 우선해 전체 풀 순서를 결정적으로 구성한다."""
     pool = [s for s in schools if not area or s['area'] == area]
-    if not limit or limit >= len(pool):
-        return pool
     by_area = {}
     for s in pool:
         by_area.setdefault(s['area'], []).append(s)
     rank = {'needs_manual': 0, 'partial': 1, 'verified': 2}
     pub = pub or {}
     for a in by_area:
-        by_area[a].sort(key=lambda s: (rank.get((pub.get(s['shlIdfCd']) or {}).get('dataStatus'), 3), s['name']))
+        by_area[a].sort(key=lambda s: (rank.get((pub.get(s['shlIdfCd']) or {}).get('dataStatus'), 3), s['name'], s['shlIdfCd']))
+    areas = [a for a in AREA_ORDER if a in by_area] + sorted(a for a in by_area if a not in AREA_ORDER)
     out, i = [], 0
-    areas = [a for a in AREA_ORDER if a in by_area]
-    while len(out) < limit and areas:
+    while areas:
         for a in list(areas):
             lst = by_area[a]
             if i < len(lst):
                 out.append(lst[i])
-                if len(out) >= limit:
-                    break
             else:
                 areas.remove(a)
         i += 1
     return out
+
+
+def pick_sample(schools, limit, area=None, pub=None):
+    """지역별로 고르게, 상태가 낮은 학교를 우선해 표본을 만든다(결정적)."""
+    ordered = build_ordered_pool(schools, area=area, pub=pub)
+    if not limit or limit <= 0 or limit >= len(ordered):
+        return ordered
+    return ordered[:limit]
+
+
+def load_checkpoint(path, year, total_schools):
+    if path and os.path.exists(path):
+        try:
+            ck = json.load(open(path, encoding='utf-8'))
+            if int(ck.get('year') or 0) == int(year) and int(ck.get('totalSchools') or 0) == int(total_schools):
+                return ck
+        except Exception:
+            pass
+    return {
+        'year': int(year),
+        'totalSchools': int(total_schools),
+        'cursor': 0,
+        'inspectedIds': [],
+        'cycleCount': 0,
+        'coveragePct': 0.0,
+        'lastRunAt': None,
+    }
+
+
+def save_checkpoint(path, ck):
+    if not path:
+        return
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    with open(path, 'w', encoding='utf-8') as f:
+        json.dump(ck, f, ensure_ascii=False, indent=2)
+
+
+def select_targets(pool, limit, rotate=False, rotate_weekly=False, rotation_slot=None,
+                   checkpoint_path=None, year=None):
+    """전체/순환(체크포인트)/주간슬롯(CI)/고정표본 대상 학교를 선정하고 진행 정보를 반환한다."""
+    total = len(pool)
+    if total == 0:
+        return [], {'mode': 'empty', 'totalSchools': 0, 'windowStart': 0, 'windowEnd': 0,
+                    'slot': 0, 'totalSlots': 0, 'checkedInCycle': 0, 'coveragePct': 0.0, 'cycleCount': 0}, None
+
+    if not limit or limit <= 0 or limit >= total:
+        return pool, {
+            'mode': 'full', 'totalSchools': total, 'windowStart': 0, 'windowEnd': total,
+            'slot': 0, 'totalSlots': 1, 'checkedInCycle': total, 'coveragePct': 100.0, 'cycleCount': 1,
+        }, None
+
+    if rotate_weekly:
+        total_slots = max(1, (total + limit - 1) // limit)
+        if rotation_slot is None:
+            iso_y, iso_w, _ = datetime.date.today().isocalendar()
+            slot = ((iso_y * 53 + iso_w) - 1) % total_slots
+        else:
+            slot = int(rotation_slot) % total_slots
+        start = slot * limit
+        end = min(total, start + limit)
+        targets = pool[start:end]
+        return targets, {
+            'mode': 'weekly_slot',
+            'slot': slot,
+            'totalSlots': total_slots,
+            'totalSchools': total,
+            'windowStart': start,
+            'windowEnd': end,
+            'checkedInCycle': end,
+            'coveragePct': round(end * 100.0 / total, 1),
+            'cycleCount': None,
+        }, None
+
+    if rotate:
+        ck = load_checkpoint(checkpoint_path, year or datetime.date.today().year, total)
+        cursor = int(ck.get('cursor') or 0) % total
+        end = min(total, cursor + limit)
+        targets = pool[cursor:end]
+        inspected = list(dict.fromkeys((ck.get('inspectedIds') or []) + [s['shlIdfCd'] for s in targets]))
+        completed_cycle = end >= total or len(inspected) >= total
+        cycle_count = int(ck.get('cycleCount') or 0) + (1 if completed_cycle else 0)
+        cov_pct = round(min(total, len(inspected)) * 100.0 / total, 1)
+        next_ck = {
+            'year': int(year or datetime.date.today().year),
+            'totalSchools': total,
+            'cursor': 0 if completed_cycle else end,
+            'inspectedIds': [] if completed_cycle else inspected,
+            'cycleCount': cycle_count,
+            'lastCycleCoveragePct': cov_pct,
+            'coveragePct': 0.0 if completed_cycle else cov_pct,
+            'lastRunAt': datetime.datetime.now().isoformat(timespec='seconds'),
+        }
+        info = {
+            'mode': 'checkpoint',
+            'slot': cursor // limit,
+            'totalSlots': max(1, (total + limit - 1) // limit),
+            'totalSchools': total,
+            'windowStart': cursor,
+            'windowEnd': end,
+            'checkedInCycle': len(inspected),
+            'coveragePct': cov_pct,
+            'cycleCount': cycle_count,
+            'checkpointCompletedCycle': completed_cycle,
+        }
+        return targets, info, next_ck
+
+    targets = pool[:limit]
+    return targets, {
+        'mode': 'sample',
+        'slot': 0,
+        'totalSlots': max(1, (total + limit - 1) // limit),
+        'totalSchools': total,
+        'windowStart': 0,
+        'windowEnd': len(targets),
+        'checkedInCycle': len(targets),
+        'coveragePct': round(len(targets) * 100.0 / total, 1),
+        'cycleCount': 0,
+    }, None
+
+
+def probe_next_year_disclosure(harvest, next_year, pool, offline=False):
+    """차년도(year+1) 공시 발표 여부를 대표 2개교 조회로 점검한다(미발표 시 임의 생성 금지)."""
+    probe_targets = []
+    seen_areas = set()
+    for s in pool:
+        if s['area'] not in seen_areas:
+            probe_targets.append(s)
+            seen_areas.add(s['area'])
+        if len(probe_targets) >= 2:
+            break
+    if offline:
+        p = build_curr_params(next_year)
+        assert p['JG_YEAR'] == str(next_year)
+        return {
+            'year': next_year,
+            'disclosureStatus': 'offline_skipped',
+            'checked': 0,
+            'attachmentsSeen': 0,
+            'targets': [s['shlIdfCd'] for s in probe_targets],
+        }
+    curr_p = build_curr_params(next_year)
+    checked, att_total, errs = 0, 0, 0
+    for s in probe_targets:
+        try:
+            html = harvest.post_html('https://www.schoolinfo.go.kr/ei/pp/Pneipp_b14_s0p.do',
+                                     dict(curr_p, SHL_IDF_CD=s['shlIdfCd']))
+            actual_y = parse_actual_jg_year(html)
+            raw_files = harvest.parse_attachments(html)
+            files = [] if (actual_y and actual_y != str(next_year)) else raw_files
+            checked += 1
+            att_total += len(files)
+        except Exception:
+            errs += 1
+    if checked == 0 and errs > 0:
+        status = 'error'
+    elif att_total > 0:
+        status = 'published'
+    else:
+        status = 'unpublished'
+    return {
+        'year': next_year,
+        'disclosureStatus': status,
+        'checked': checked,
+        'attachmentsSeen': att_total,
+        'targets': [s['shlIdfCd'] for s in probe_targets],
+    }
 
 
 def _as_list(v):
@@ -320,26 +482,49 @@ def write_github_outputs(report):
     gh_out = os.environ.get('GITHUB_OUTPUT')
     if not gh_out:
         return
+    next_probe = report.get('nextYearProbe') or {}
+    rot = report.get('rotationProgress') or {}
+    next_published = next_probe.get('disclosureStatus') == 'published'
     changes_detected = (
         int(report.get('changedSchools') or 0) > 0
         or len(report.get('failures') or []) > 0
+        or next_published
     )
+    window_str = f"{rot.get('windowStart', 0)}..{rot.get('windowEnd', 0)}/{rot.get('totalSchools', 0)}"
     with open(gh_out, 'a', encoding='utf-8') as f:
         f.write(f"changes_detected={'true' if changes_detected else 'false'}\n")
         f.write(f"changed_schools={int(report.get('changedSchools') or 0)}\n")
         f.write(f"failures={len(report.get('failures') or [])}\n")
         f.write(f"disclosure_status={report.get('disclosureStatus', 'unknown')}\n")
+        f.write(f"target_year={report.get('year', '')}\n")
+        f.write(f"next_year={next_probe.get('year', '')}\n")
+        f.write(f"next_year_status={next_probe.get('disclosureStatus', 'skipped')}\n")
+        f.write(f"rotation_mode={rot.get('mode', 'sample')}\n")
+        f.write(f"rotation_window={window_str}\n")
+        f.write(f"coverage_pct={rot.get('coveragePct', 0.0)}\n")
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--year', type=int, default=datetime.date.today().year,
-                    help='조회할 학교알리미 공시 연도(기본: 당해 연도, 예: 2026 / 2027)')
+    env_year = os.environ.get('SC_DISCLOSURE_YEAR', '').strip()
+    default_year = int(env_year) if env_year.isdigit() else datetime.date.today().year
+    ap.add_argument('--year', type=int, default=default_year,
+                    help='조회할 학교알리미 공시 연도(기본: 당해 연도 자동 인식, 예: 2026 / 2027)')
     ap.add_argument('--dry-run', action='store_true', default=True)
     ap.add_argument('--apply', dest='dry_run', action='store_false')
     ap.add_argument('--limit', type=int, default=24, help='표본 학교 수(0=전체)')
     ap.add_argument('--area', default=None, help='시·도 하나만')
     ap.add_argument('--budget', type=float, default=240.0, help='네트워크 작업 시간 상한(초)')
+    ap.add_argument('--rotate', action='store_true',
+                    help='체크포인트(build/yearly/<연도>/checkpoint.json) 기반 전국 순환 점검')
+    ap.add_argument('--rotate-weekly', action='store_true',
+                    help='ISO 주차 기반 무상태 전국 순환 점검(CI 주간 배치용)')
+    ap.add_argument('--rotation-slot', type=int, default=None,
+                    help='--rotate-weekly 슬롯 강제 지정(테스트용)')
+    ap.add_argument('--checkpoint-file', default=None,
+                    help='--rotate 체크포인트 JSON 경로 오버라이드')
+    ap.add_argument('--probe-next-year', action='store_true',
+                    help='대상 연도의 차년도(year+1) 공시 발표 여부 추가 점검')
     ap.add_argument('--bootstrap', action='store_true', help='현재 수집/배포 데이터로 기준 매니페스트 생성 후 종료')
     ap.add_argument('--report-only', action='store_true', help='저장된 diff.json 으로 리포트만 다시 쓴다')
     ap.add_argument('--reparse', action='store_true',
@@ -349,13 +534,14 @@ def main():
     ap.add_argument('--data-dir', default=None,
                     help='사본 검증/적용 대상 data 디렉토리(기본: data/)')
     ap.add_argument('--offline-preflight', action='store_true',
-                    help='외부 네트워크 호출 없이 모듈 로드·1,811교 색인·diff 로직만 오프라인 점검')
+                    help='외부 네트워크 호출 없이 모듈 로드·1,811교 색인·순환·diff 로직만 오프라인 점검')
     a = ap.parse_args()
 
     year = a.year
     d = paths_for(year)
     man_path = os.path.join(d, 'manifest.json')
     diff_path = os.path.join(d, 'diff.json')
+    ckpt_path = a.checkpoint_file or os.path.join(d, 'checkpoint.json')
     data_root = os.path.abspath(a.data_dir) if a.data_dir else DATA
 
     if a.bootstrap:
@@ -379,14 +565,25 @@ def main():
 
     schools = base_schools(data_dir=data_root)
     pub = published_data(data_dir=data_root)
-    sample = pick_sample(schools, a.limit, a.area, pub)
+    ordered_pool = build_ordered_pool(schools, a.area, pub)
+    sample, rotation_info, next_checkpoint = select_targets(
+        ordered_pool, a.limit,
+        rotate=a.rotate, rotate_weekly=a.rotate_weekly,
+        rotation_slot=a.rotation_slot, checkpoint_path=ckpt_path, year=year,
+    )
+
     if a.offline_preflight:
         assert len(pub) == 1811 and len(schools) == 1811, f'unexpected schools count: pub={len(pub)}, base={len(schools)}'
         assert hasattr(harvest, 'parse_attachments') and hasattr(parse, 'parse_file')
         curr_p = build_curr_params(year)
         dl_p = build_download_params('TEST_ID', '1', year)
         assert curr_p['JG_YEAR'] == str(year) and dl_p['JG_YEAR'] == str(year)
-        print(f'OFFLINE_PREFLIGHT_OK: year={year}, schools={len(pub)}, sample={len(sample)}, mode={"dry-run" if a.dry_run else "apply"}')
+        next_probe = probe_next_year_disclosure(harvest, year + 1, ordered_pool, offline=True) if a.probe_next_year else None
+        print(
+            f'OFFLINE_PREFLIGHT_OK: year={year}, schools={len(pub)}, sample={len(sample)}, '
+            f'rot={rotation_info.get("mode")}({rotation_info.get("windowStart")}..{rotation_info.get("windowEnd")}), '
+            f'nextProbe={next_probe.get("disclosureStatus") if next_probe else "off"}, mode={"dry-run" if a.dry_run else "apply"}'
+        )
         return
 
     man = json.load(open(man_path, encoding='utf-8')) if os.path.exists(man_path) else manifest_from_harvest(year, data_dir=data_root)
@@ -397,7 +594,12 @@ def main():
     stud_params = build_student_params(year)
     lifecycle_events = detect_lifecycle_events(pub)
 
-    print(f'공시년도 {year} · 대상 {len(sample)}교 · {"모의(dry-run)" if a.dry_run else f"적용(apply:{os.path.relpath(data_root, BASE)})"} · 기준 매니페스트 {len(man_schools)}교')
+    print(
+        f'공시년도 {year} · 대상 {len(sample)}교(모드={rotation_info.get("mode")} '
+        f'{rotation_info.get("windowStart")}..{rotation_info.get("windowEnd")}/{rotation_info.get("totalSchools")}, '
+        f'진행률 {rotation_info.get("coveragePct")}%) · '
+        f'{"모의(dry-run)" if a.dry_run else f"적용(apply:{os.path.relpath(data_root, BASE)})"} · 기준 매니페스트 {len(man_schools)}교'
+    )
 
     t0 = time.time()
     changes, failures, skipped, checked, unchanged = [], [], [], 0, 0
@@ -553,6 +755,10 @@ def main():
     else:
         disclosure_status = 'unknown'
 
+    next_probe = probe_next_year_disclosure(harvest, year + 1, ordered_pool, offline=False) if a.probe_next_year else None
+    if next_checkpoint is not None:
+        save_checkpoint(ckpt_path, next_checkpoint)
+
     report = {
         'generatedAt': datetime.datetime.now().isoformat(timespec='seconds'),
         'year': year,
@@ -561,6 +767,8 @@ def main():
         'totalAttachmentsSeen': total_attachments_seen,
         'mode': 'dry-run' if a.dry_run else 'apply',
         'dataDir': os.path.relpath(data_root, BASE).replace('\\', '/'),
+        'rotationProgress': rotation_info,
+        'nextYearProbe': next_probe,
         'targets': len(sample),
         'checked': checked,
         'unchanged': unchanged,
@@ -594,7 +802,8 @@ def main():
     elif not a.dry_run and disclosure_status == 'unpublished':
         print(f'[INFO] {year}학년도 공시 미발표(첨부 0건) — 데이터 변경 없이 종료합니다.')
 
-    print(f'공시상태={disclosure_status} | 확인 {checked}교 · 변경 없음 {unchanged}교 · 변경 {len(changes)}교 · 실패 {len(failures)}교 · 예산 미확인 {len(skipped)}교 · 생애주기 {len(lifecycle_events)}건')
+    next_msg = (f" | 차년도({next_probe['year']})={next_probe['disclosureStatus']}" if next_probe else '')
+    print(f'공시상태={disclosure_status}{next_msg} | 확인 {checked}교 · 변경 없음 {unchanged}교 · 변경 {len(changes)}교 · 실패 {len(failures)}교 · 예산 미확인 {len(skipped)}교 · 생애주기 {len(lifecycle_events)}건')
     print('리포트', os.path.join(d, 'diff_report.md'))
 
 
@@ -671,10 +880,14 @@ def archive_years(changes, disclosure_year=2026, data_dir=None):
 
 
 def write_report(d, report, year):
+    rot = report.get('rotationProgress') or {}
+    np = report.get('nextYearProbe') or {}
     lines = [
         f'# 연간 갱신 diff 리포트 — {year}학년도 공시 기준',
         '',
         f"- 실행: {report['generatedAt']} ({report['mode']}) · 공시 상태: **{report.get('disclosureStatus', 'unknown')}**",
+        f"- 차년도({np.get('year', year + 1)}) 공시 확인: **{np.get('disclosureStatus', 'not_probed')}** (확인 {np.get('checked', 0)}교 · 첨부 {np.get('attachmentsSeen', 0)}건)",
+        f"- 순환 점검: `{rot.get('mode', 'sample')}` · 구간 `{rot.get('windowStart', 0)}..{rot.get('windowEnd', 0)}/{rot.get('totalSchools', 0)}` · 주기 진행률 **{rot.get('coveragePct', 0.0)}%**",
         f"- 연도 축: 공시년도 `{year}` · 입학년도(파싱별) · 수강 학년도(NEIS/수업) · 대입학년도(`cohortYear+3`)",
         f"- 대상 {report['targets']}교 · 확인 {report['checked']}교 · 변경 없음 {report['unchanged']}교 · "
         f"변경 {report['changedSchools']}교 · 실패 {len(report['failures'])}교 · 예산 미확인 {len(report.get('skipped') or [])}교 · 생애주기 이벤트 {len(report.get('lifecycleEvents') or [])}건",

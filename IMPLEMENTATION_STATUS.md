@@ -1,6 +1,6 @@
 # 과목나침반 V2 구현 현황 추적표 (`IMPLEMENTATION_STATUS.md`)
 
-> **최종 갱신일**: 2026-12-06 · **기준 문서**: `INTEGRATED_IMPROVEMENT_PLAN_V2.md` (40개 작업 ID)
+> **최종 갱신일**: 2026-12-07 · **기준 문서**: `INTEGRATED_IMPROVEMENT_PLAN_V2.md` (40개 작업 ID) · **운영 단계**: **신규 기능 개발 종료 / 유지보수 전환** (`DEC-016`, `W2-01`·`W6-01` 별도 트랙)
 > **상태 범례**: `NOT_STARTED` | `IN_PROGRESS` | `IMPLEMENTED` | `VERIFIED` | `BLOCKED`
 
 ## 요약 카운터

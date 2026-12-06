@@ -313,3 +313,18 @@
   - `cmd /c "echo N| publish_data.bat 2027"` -> `[ABORT]` 정상 중단 및 `data/` 무변경.
   - `python scripts/build_pages_dist.py` -> `PAGES_DIST_OK: files=80, bytes=143337737, leak_count=0`.
   - `python tests/run_all.py --mode full` -> `ALL INTEGRATED CHECKS PASSED (mode=full)` (37개 스위트 전체, 실제 `.env` NEIS API 및 3개 브라우저·axe-core 포함).
+
+## 13. 운영 배치 10대 안정화 보완 및 유지보수 전환 검증 (`DEC-016`)
+
+- **연도 자동화·순환 점검·차년도 확인 (`scripts/27_refresh.py`)**:
+  - `python scripts/27_refresh.py --offline-preflight --rotate --probe-next-year --limit 40` -> `year=2026`, `rot=checkpoint(0..40)`, `nextProbe=offline_skipped`.
+  - `python scripts/27_refresh.py --offline-preflight --rotate-weekly --rotation-slot 3 --probe-next-year --limit 40` -> `rot=weekly_slot(120..160)`.
+  - `python scripts/27_refresh.py --offline-preflight --limit 0 --probe-next-year` -> `sample=1811, rot=full(0..1811)`.
+- **격리 파이프라인 단위·통합 검증 (`tests/test_ops_batch_pipeline.py`)**:
+  - 연속 2회 실행 PASS (`check_point` 46회=1,811교 100% 무중복 순환·`cycleCount=1`, 주간 슬롯 46개=1,811교 100% 분리 커버, 일시별 다중 백업 보존, `staging_manifest.json` 원천 구분 기록, 변조·드리프트 해시 차단, 무재수집 `publish`, 신규 생성 파일 삭제 포함 SHA-256 완전 롤백, 격리 bare 원격+HTTP 로컬 서버 `deploy-bundle --push --verify-url` `LIVE_URL_VERIFY_OK` 전수 통과).
+- **비루트 경로 Windows `.bat` 3종 & 38개 전체 통합 검증**:
+  - `cmd /c "cd /d build && ..\check_data_updates.bat AUTO 2 세종"` -> `pushd` 루트 복원, `대상 연도=2026`, `공시상태=published | 차년도(2027)=unpublished`, `통과 41 / 41`, exit 0.
+  - `cmd /c "cd /d build && ..\refresh_data.bat AUTO 2 제주"` -> 일시별 백업(`data_pre_refresh_20261207_075716`, 기존 백업 보존), `--probe-next-year` 유지(`차년도(2027)=unpublished`), `ALL LIVE-API CHECKS PASSED` (API 연결 확인 전용 명시), `staging_manifest.json`(`e527342f...`) 생성, exit 0.
+  - `cmd /c "cd /d build && echo N| ..\publish_data.bat"` -> 매니페스트·리포트 출력 및 `[ABORT]` 정상 중단(exit 2, 운영 `data/` 무변경).
+  - `python scripts/build_pages_dist.py` -> `PAGES_DIST_OK: files=80, bytes=143337737, leak_count=0`.
+  - `python tests/run_all.py --mode full` -> `ALL INTEGRATED CHECKS PASSED (mode=full)` (`38`개 스위트 전수 통과).

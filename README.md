@@ -110,20 +110,21 @@ npm ci                                    # axe-core 4.14.1 접근성 검증
 python scripts/verify_doc_sync.py
 ```
 
-### 연간 갱신 배치 및 Windows 실행 스크립트
+### 연간 갱신 배치 및 Windows 실행 스크립트 (유지보수 운영 체계)
 
 ```bash
-# Windows 관리자용 배치 (UTF-8 CRLF · .env NEIS_API_KEY 자동 로드 · 승인 게이트)
-check_data_updates.bat 2026 24          # 신규 공시 및 보완경로 URL 변경 확인 (data/ 무변경)
-refresh_data.bat 2026 24                # 백업 · 실수집 해시검증 · 사본 apply · NEIS 실API 검증 · 리포트 생성
-publish_data.bat 2026 24                # diff_report.md 확인 및 관리자 [Y/N] 승인 시에만 운영 반영
+# Windows 관리자용 배치 (더블클릭 루트 고정 pushd · UTF-8 CRLF · .env 자동 로드 · 승인 게이트)
+check_data_updates.bat                  # 당해 연도 자동 인식 · 순환 40교 · 차년도 발표 확인 · 링크 41건 (data/ 무변경)
+check_data_updates.bat AUTO ALL         # 당해 연도 전국 1,811교 전체 점검
+refresh_data.bat AUTO ALL               # 일시별 백업 보존 · 전국 수집/사본 검증 · NEIS 연결확인 · staging_manifest.json 생성
+refresh_data.bat 2027 24 서울           # 지정 연도·표본·지역별 격리 사본 갱신
+publish_data.bat                        # staging_manifest.json 해시 검증 후 무재수집 운영 반영 · SHA-256 완전 롤백 · 별도 [Y/N] 승인 배포
 
 # Python CLI 직접 실행
-python scripts/27_refresh.py --bootstrap --year 2026            # 1,811교 기준 매니페스트 생성
-python scripts/27_refresh.py --dry-run --year 2026 --verify-hashes --limit 30   # 실시간 해시/첨부 diff(원본 유지)
-python scripts/27_refresh.py --dry-run --year 2027 --limit 5    # 2027 미발표(unpublished) 여부 확인
-python scripts/rehearse_refresh.py                              # 격리 사본 누적·롤백 리허설
-# python scripts/27_refresh.py --apply --year 2026 --data-dir build/qa/w6_03_apply_sandbox/data
+python scripts/27_refresh.py --bootstrap                                         # 당해 연도 기준 1,811교 매니페스트 생성
+python scripts/27_refresh.py --dry-run --rotate --limit 40 --probe-next-year     # 체크포인트 순환 + 차년도 확인
+python scripts/27_refresh.py --dry-run --rotate-weekly --limit 40 --probe-next-year  # CI 주간 슬롯 순환 (46주 100%)
+python scripts/rehearse_refresh.py                                               # 격리 사본 누적·롤백 리허설
 ```
 
 ## 데이터 출처 및 유의사항

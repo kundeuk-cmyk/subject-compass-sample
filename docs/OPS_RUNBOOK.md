@@ -20,19 +20,28 @@
 
 | 데이터 원천 | 갱신 주기 | 자동 감지 (GitHub Actions `data-health.yml`) | 로컬 실행 작업 (원문/OCR/NEIS/반영) |
 |---|---|---|---|
-| **1) 학교알리미 교육과정 편제표** | 연 1회(4~5월 정기) + 주간 표본 점검 | `27_refresh.py --dry-run --year <연도> --limit 16` 변동 감지 시 자동 이슈 생성 (`exit 0` 포함) | `check_data_updates.bat` / `refresh_data.bat` / `publish_data.bat` (`--apply`, Windows OCR·원문 재파싱) |
-| **2) NEIS 학교정보·학기별 시간표** | 학기별(4월·10월) | 비실행 (인증키 비보관 원칙) | 로컬 `.env` `NEIS_API_KEY` 기반 `collect_neis_nationwide.py` + `tests/run_all.py --mode live-api` |
-| **3) 대학별 대입 시행계획·권장과목** | 연 1회(4~5월 발표 후) | `validate_data_contract.py` 계약 검증 | `harvest_univ_2028_v2.py` · `apply_univ_expand_v2.py` · `clean_universities_v2.py` |
+| **1) 학교알리미 교육과정 편제표** | 연 1회(4~5월 정기) + 주간 순환 점검 | `27_refresh.py --dry-run --rotate-weekly --limit 40 --probe-next-year` (46주 순환으로 1,811교 연간 100% 점검 + 차년도 확인, 기존 미해결 이슈 누적 댓글) | `check_data_updates.bat` (`AUTO`/`ALL`/지역) · `refresh_data.bat` · `publish_data.bat` (`staging_manifest.json` 해시 검증 반영, Windows OCR·원문 재파싱) |
+| **2) NEIS 학교정보·학기별 시간표** | 학기별(4월·10월) | 비실행 (인증키 비보관 원칙) | 로컬 `.env` `NEIS_API_KEY` 기반 `collect_neis_nationwide.py` (**배치의 `live-api`는 연결 점검 전용이며 신규 시간표 수집과 구분됨**) |
+| **3) 대학별 대입 시행계획·권장과목** | 연 1회(4~5월 발표 후) | `validate_data_contract.py` 계약 검증 | `harvest_univ_2028_v2.py` · `apply_univ_expand_v2.py` · `clean_universities_v2.py` (**공시 배치 범위 외 별도 갱신**) |
 | **4) 교육부 교육과정·내신 정책** | 고시·훈령 개정 시(수시) | `validate_policy.py` 원문 규칙·산술 검증 | `data/policy/*.json` 원문 근거 대조 갱신 |
 | **5) 공동교육과정 등 외부 이수 경로** | 반기별 + 주간 생존 점검 | `35_verify_remediation_links.py` (41개 URL HTTP 2xx/3xx 점검) | `data/remediation.json` 신규 권역 URL·성적규칙 갱신 |
 
-- **4대 연도 축 독립 관리**: `disclosureYear`(공시년도 `--year`), `cohortYear`(고교 입학년도), `academicYear`(실제 수강 학년도), `admissionYear`(대입학년도)는 상호 혼용하지 않고 `27_refresh.py`·`cohort_store.py`에서 독립 추적합니다. 2027학년도 등 미발표 연도 조회 시 서버가 이전 연도로 폴백하면 `disclosureStatus: unpublished`로 기록하며 임의 데이터를 생성하지 않습니다.
+- **4대 연도 축 및 자동 연도 인식**: `--year` 미지정 시 시스템 당해 연도(`SC_DISCLOSURE_YEAR` 환경변수 또는 `datetime.date.today().year`)를 자동 사용하며, 사용자 지정 연도를 우선합니다. `disclosureYear`·`cohortYear`·`academicYear`·`admissionYear`를 독립 추적하고, `--probe-next-year`로 차년도(`year+1`) 공시 발표 여부도 함께 점검합니다. 미발표 연도 폴백 시 `disclosureStatus: unpublished`로 기록하며 임의 데이터를 생성하지 않습니다.
 - **학교 생애주기 무삭제 원칙**: 폐교(`closed_school`)·통폐합(`merged_or_consolidated`)·교명 변경·수집 실패 시에도 기존 영구 UUID 1,811개와 과거 편제 기록은 절대 삭제하지 않고 보존합니다.
 
 ### 2-2. Windows 로컬 실행 배치 (`check_data_updates` · `refresh_data` · `publish_data`)
-1. **변경사항 확인 전용**: `check_data_updates.bat [연도] [표본수] [지역]` (`--dry-run` + 링크 41건 점검, `data/` 무변경)
-2. **실수집·사본 검증·리포트 생성**: `refresh_data.bat [연도] [표본수] [지역]` (사전 백업 + `--verify-hashes` + 격리 사본 `--apply` + `.env` NEIS 실검증 + `diff_report.md` 생성)
-3. **관리자 승인 기반 운영 반영**: `publish_data.bat [연도] [표본수] [지역]` (`diff_report.md` 확인 후 `Y/N` 명시적 승인 시에만 `data/` 백업·`--apply`·색인 재구축·전체 검증·`build_pages_dist.py` 실행, 무인 자동 푸시 금지)
+모든 `.bat` 파일은 최상단 `pushd "%~dp0"`가 적용되어 탐색기 더블클릭으로도 프로젝트 루트에서 실행되며, 일시별 백업(`build/backups/data_<label>_YYYYMMDD_HHMMSS/`)을 덮어쓰거나 삭제하지 않고 누적 보존합니다.
+
+1. **변경사항 확인 전용**: `check_data_updates.bat [연도|AUTO] [표본수|ALL] [지역]`
+   - 기본값(`AUTO`): 당해 연도 자동 인식, 체크포인트(`--rotate`) 40교 순환 + 차년도(`year+1`) 발표 확인 + 링크 41건 점검(`data/` 무변경).
+   - 전국 전체 확인: `check_data_updates.bat AUTO ALL` (`--limit 0`).
+2. **실수집·사본 검증·매니페스트 생성**: `refresh_data.bat [연도|AUTO] [표본수|ALL] [지역]`
+   - 일시별 `pre_refresh` 백업 보존 → `--verify-hashes --probe-next-year` 수집 → 격리 사본(`build/qa/staged_refresh/data`) `--apply` 및 `rebuild_indexes_v2.py --verify` → NEIS API **연결 확인**(신규 수집 아님) → `build/qa/staged_refresh/staging_manifest.json` 생성(대상 연도·지역·범위·원본 해시·사본 해시·원천별 갱신 구분·검증 결과 기록).
+   - 전국 전체 수집: `refresh_data.bat AUTO ALL`.
+3. **해시 검증 반영 · 완전 롤백 · 별도 승인 배포**: `publish_data.bat [매니페스트_경로]`
+   - 공시자료를 재수집·재파싱하지 않고, `staging_manifest.json`의 `sourceTreeSha256` 및 `stagedTreeSha256`이 현재 `data/`·사본과 모두 일치할 때만 `pre_publish` 일시별 백업 생성 후 반영합니다.
+   - 검증 실패 시 `ops_staging.py rollback`으로 반영 이후 **신규 생성된 파일까지 제거**하여 이전 `treeSha256`과 완전히 일치하도록 복원합니다.
+   - 반영 완료 후 **별도 2차 관리자 `[Y/N]` 확인**을 거쳐 `ops_staging.py deploy-bundle`로 `main` 및 `gh-pages` 배포와 운영 URL 확인을 진행할 수 있습니다(거부 시 로컬 상태 유지, 무인 자동 푸시 금지).
 
 ### 2-3. CLI 직접 실행 절차
 1. **기준 매니페스트 & Dry-Run(감지 전용 — 원본 무변경)**:
