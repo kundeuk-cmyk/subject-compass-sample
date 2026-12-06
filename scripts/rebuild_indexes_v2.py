@@ -23,11 +23,16 @@ STATS_PATH = os.path.join(DATA, 'stats_summary.json')
 UUID_RE = re.compile(r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$', re.I)
 
 
-def run(verify_only=False):
-    prev_idx = json.load(open(IDX_PATH, encoding='utf-8'))
+def run(verify_only=False, data_dir=None, updated_at=None):
+    data_root = os.path.abspath(data_dir) if data_dir else DATA
+    idx_path = os.path.join(data_root, 'schools_index.json')
+    match_path = os.path.join(data_root, 'match_index.json')
+    stats_path = os.path.join(data_root, 'stats_summary.json')
+
+    prev_idx = json.load(open(idx_path, encoding='utf-8'))
     prev_ids = {s['id'] for s in prev_idx.get('schools', [])}
 
-    school_files = sorted(glob.glob(os.path.join(DATA, 'schools', '*.json')))
+    school_files = sorted(glob.glob(os.path.join(data_root, 'schools', '*.json')))
     by_id = {}
     for p in school_files:
         doc = json.load(open(p, encoding='utf-8'))
@@ -57,18 +62,18 @@ def run(verify_only=False):
     assert not bad_uuid, f'invalid UUID format: {bad_uuid[:5]}'
 
     if verify_only:
-        sz_idx = os.path.getsize(IDX_PATH)
-        sz_mat = os.path.getsize(MATCH_PATH)
+        sz_idx = os.path.getsize(idx_path)
+        sz_mat = os.path.getsize(match_path)
         assert sz_idx <= 600 * 1024, f'schools_index.json too large: {sz_idx}'
         assert sz_mat <= int(1.3 * 1024 * 1024), f'match_index.json too large: {sz_mat}'
-        assert os.path.exists(STATS_PATH) and os.path.getsize(STATS_PATH) <= 2048, 'stats_summary.json missing or >2KB'
-        sz_st = os.path.getsize(STATS_PATH)
+        assert os.path.exists(stats_path) and os.path.getsize(stats_path) <= 2048, 'stats_summary.json missing or >2KB'
+        sz_st = os.path.getsize(stats_path)
         for s in prev_idx['schools']:
             assert s.get('shortId') and s.get('cov') in ('F', 'P', 'N') and s.get('grpExt') in ('E', 'S', 'N')
         print(f'OK — W2-07 verified: 1811 permanent UUIDs intact, schools_index={sz_idx/1024:.1f}KB (<=600KB), match_index={sz_mat/1024:.1f}KB (<=1331KB), stats_summary={sz_st}B')
         return
 
-    subj_doc = json.load(open(os.path.join(DATA, 'subjects.json'), encoding='utf-8'))
+    subj_doc = json.load(open(os.path.join(data_root, 'subjects.json'), encoding='utf-8'))
     def _k(s):
         return re.sub(r'[\s·ㆍ・()\[\]]+', '', str(s or '')).replace('Ⅰ', 'I').replace('Ⅱ', 'II').replace('Ⅲ', 'III').upper()
     subj_order = {_k(x['name']): i for i, x in enumerate(subj_doc.get('subjects', []))}
@@ -139,7 +144,7 @@ def run(verify_only=False):
 
     prev_idx['schools'] = new_schools
     prev_idx['meta']['version'] = 'v4.2'
-    prev_idx['meta']['updatedAt'] = '2026-12-06'
+    prev_idx['meta']['updatedAt'] = updated_at or prev_idx['meta'].get('updatedAt') or '2026-12-06'
     prev_idx['meta']['totalSchools'] = len(new_schools)
     prev_idx['meta']['statusCount'] = status_count
     prev_idx['meta']['statusByArea'] = status_by_area
@@ -148,24 +153,30 @@ def run(verify_only=False):
     prev_idx['meta']['subjectsWithCredit'] = cred_occ
     prev_idx['meta']['subjectsWithGroup'] = grp_occ
 
-    tmp = IDX_PATH + '.tmp'
+    tmp = idx_path + '.tmp'
     with open(tmp, 'w', encoding='utf-8') as f:
         json.dump(prev_idx, f, ensure_ascii=False, separators=(',', ':'))
-    os.replace(tmp, IDX_PATH)
+    os.replace(tmp, idx_path)
 
-    mtmp = MATCH_PATH + '.tmp'
+    mtmp = match_path + '.tmp'
     with open(mtmp, 'w', encoding='utf-8') as f:
         json.dump({'meta': {'subjectsFrom': 'data/subjects.json', 'grades': 'bit1=1학년,bit2=2학년,bit4=3학년'},
                    'schools': match_schools}, f, ensure_ascii=False, separators=(',', ':'))
-    os.replace(mtmp, MATCH_PATH)
+    os.replace(mtmp, match_path)
 
-    unis_doc = json.load(open(os.path.join(DATA, 'universities.json'), encoding='utf-8'))
+    unis_doc = json.load(open(os.path.join(data_root, 'universities.json'), encoding='utf-8'))
     unis_list = unis_doc.get('universities', [])
     unit_count = sum(len(u.get('units') or []) for u in unis_list)
     full_cov_count = sum(1 for sc in by_id.values() if (sc.get('coverageScope') or {}).get('completeness') == 'full')
     neis_mapped = sum(1 for sc in by_id.values() if (sc.get('neis') or {}).get('mappedStatus') == 'mapped')
     neis_timetable = sum(1 for sc in by_id.values() if ((sc.get('neis') or {}).get('timetableSubjectCount') or 0) > 0)
     neis_ref_date = next(((sc.get('neis') or {}).get('referenceDate') for sc in by_id.values() if (sc.get('neis') or {}).get('referenceDate')), None)
+    prev_gen_at = '2026-12-06'
+    if os.path.exists(stats_path):
+        try:
+            prev_gen_at = json.load(open(stats_path, encoding='utf-8')).get('generatedAt') or prev_gen_at
+        except Exception:
+            pass
     stats_payload = {
         'schoolCount': len(new_schools),
         'areaCount': len(status_by_area),
@@ -176,22 +187,24 @@ def run(verify_only=False):
         'neisMappedCount': neis_mapped,
         'neisTimetableCount': neis_timetable,
         'neisReferenceDate': neis_ref_date,
-        'generatedAt': '2026-12-06',
+        'generatedAt': updated_at or prev_gen_at,
     }
-    stmp = STATS_PATH + '.tmp'
+    stmp = stats_path + '.tmp'
     with open(stmp, 'w', encoding='utf-8') as f:
         json.dump(stats_payload, f, ensure_ascii=False, separators=(',', ':'))
-    os.replace(stmp, STATS_PATH)
+    os.replace(stmp, stats_path)
 
-    sz_idx = os.path.getsize(IDX_PATH)
-    sz_mat = os.path.getsize(MATCH_PATH)
+    sz_idx = os.path.getsize(idx_path)
+    sz_mat = os.path.getsize(match_path)
     assert sz_idx <= 600 * 1024, f'schools_index.json exceeded 600KB budget: {sz_idx}'
     assert sz_mat <= int(1.3 * 1024 * 1024), f'match_index.json exceeded 1.3MB budget: {sz_mat}'
-    print(f'W2-07 complete: schools_index={sz_idx/1024:.1f}KB, match_index={sz_mat/1024:.1f}KB, stats_summary={os.path.getsize(STATS_PATH)}B')
+    print(f'W2-07 complete: schools_index={sz_idx/1024:.1f}KB, match_index={sz_mat/1024:.1f}KB, stats_summary={os.path.getsize(stats_path)}B')
 
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('--verify', action='store_true')
+    ap.add_argument('--data-dir', default=None, help='검증/재구축할 데이터 디렉토리 경로(기본: data/)')
+    ap.add_argument('--updated-at', default=None, help='실제 변경 반영 시 갱신 기준일(YYYY-MM-DD)')
     args = ap.parse_args()
-    run(verify_only=args.verify)
+    run(verify_only=args.verify, data_dir=args.data_dir, updated_at=args.updated_at)

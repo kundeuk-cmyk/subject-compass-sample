@@ -14,15 +14,36 @@
 
 보완 경로 URL 생존 확인은 `python scripts/35_verify_remediation_links.py`로 별도 실행합니다.
 
-## 2. 연간·정기 공시 데이터 갱신 절차 (`W6-03`)
-1. **Dry-Run(감지 전용 — 원본 무변경)**:
+## 2. 데이터 원천별 정기 갱신 체계 및 연간 갱신 절차 (`W6-03`)
+
+### 2-1. 5대 데이터 원천별 갱신 주기 · 실행 위치 구분
+
+| 데이터 원천 | 갱신 주기 | 자동 감지 (GitHub Actions `data-health.yml`) | 로컬 실행 작업 (원문/OCR/NEIS/반영) |
+|---|---|---|---|
+| **1) 학교알리미 교육과정 편제표** | 연 1회(4~5월 정기) + 주간 표본 점검 | `27_refresh.py --dry-run --year <연도> --limit 16` 변동 감지 시 자동 이슈 생성 (`exit 0` 포함) | `check_data_updates.bat` / `refresh_data.bat` / `publish_data.bat` (`--apply`, Windows OCR·원문 재파싱) |
+| **2) NEIS 학교정보·학기별 시간표** | 학기별(4월·10월) | 비실행 (인증키 비보관 원칙) | 로컬 `.env` `NEIS_API_KEY` 기반 `collect_neis_nationwide.py` + `tests/run_all.py --mode live-api` |
+| **3) 대학별 대입 시행계획·권장과목** | 연 1회(4~5월 발표 후) | `validate_data_contract.py` 계약 검증 | `harvest_univ_2028_v2.py` · `apply_univ_expand_v2.py` · `clean_universities_v2.py` |
+| **4) 교육부 교육과정·내신 정책** | 고시·훈령 개정 시(수시) | `validate_policy.py` 원문 규칙·산술 검증 | `data/policy/*.json` 원문 근거 대조 갱신 |
+| **5) 공동교육과정 등 외부 이수 경로** | 반기별 + 주간 생존 점검 | `35_verify_remediation_links.py` (41개 URL HTTP 2xx/3xx 점검) | `data/remediation.json` 신규 권역 URL·성적규칙 갱신 |
+
+- **4대 연도 축 독립 관리**: `disclosureYear`(공시년도 `--year`), `cohortYear`(고교 입학년도), `academicYear`(실제 수강 학년도), `admissionYear`(대입학년도)는 상호 혼용하지 않고 `27_refresh.py`·`cohort_store.py`에서 독립 추적합니다. 2027학년도 등 미발표 연도 조회 시 서버가 이전 연도로 폴백하면 `disclosureStatus: unpublished`로 기록하며 임의 데이터를 생성하지 않습니다.
+- **학교 생애주기 무삭제 원칙**: 폐교(`closed_school`)·통폐합(`merged_or_consolidated`)·교명 변경·수집 실패 시에도 기존 영구 UUID 1,811개와 과거 편제 기록은 절대 삭제하지 않고 보존합니다.
+
+### 2-2. Windows 로컬 실행 배치 (`check_data_updates` · `refresh_data` · `publish_data`)
+1. **변경사항 확인 전용**: `check_data_updates.bat [연도] [표본수] [지역]` (`--dry-run` + 링크 41건 점검, `data/` 무변경)
+2. **실수집·사본 검증·리포트 생성**: `refresh_data.bat [연도] [표본수] [지역]` (사전 백업 + `--verify-hashes` + 격리 사본 `--apply` + `.env` NEIS 실검증 + `diff_report.md` 생성)
+3. **관리자 승인 기반 운영 반영**: `publish_data.bat [연도] [표본수] [지역]` (`diff_report.md` 확인 후 `Y/N` 명시적 승인 시에만 `data/` 백업·`--apply`·색인 재구축·전체 검증·`build_pages_dist.py` 실행, 무인 자동 푸시 금지)
+
+### 2-3. CLI 직접 실행 절차
+1. **기준 매니페스트 & Dry-Run(감지 전용 — 원본 무변경)**:
    ```bash
-   python scripts/27_refresh.py --dry-run
+   python scripts/27_refresh.py --bootstrap --year 2026
+   python scripts/27_refresh.py --dry-run --year 2026 --verify-hashes
    ```
-2. **임시 사본 리허설**:
-   - 실제 `data/` 폴더를 덮어쓰지 않고 임시 사본 디렉토리에서 빌드 결과를 확인하고 `python scripts/audit_partial_quality.py --verify` 및 `python scripts/rebuild_indexes_v2.py --verify`로 무결성·용량 예산(`schools_index.json <= 600KB`, `match_index.json <= 1.3MB`)을 검증한다.
+2. **격리 사본 `--apply` 리허설 (`--data-dir`)**:
+   - 실제 `data/` 폴더를 덮어쓰지 않고 사본(`build/qa/w6_03_apply_sandbox/data`)에서 `27_refresh.py --apply --year <연도> --data-dir ...`와 `python scripts/rebuild_indexes_v2.py --verify --data-dir ...`로 무결성·용량 예산(`schools_index.json <= 600KB`, `match_index.json <= 1.3MB`)을 검증합니다.
 3. **승인 기반 반영(`--apply`)**:
-   - 관리자 승인 확보 후에만 `--apply`를 실행하며 실행 전 `data/` 전체 백업을 생성한다.
+   - 관리자 승인 확보 후에만 `--apply`를 실행하며 실행 전 `data/` 전체 백업을 생성합니다.
 
 ## 3. NEIS 실개설 시간표 검증 (`NEIS_API_KEY`)
 - 인증키는 절대 소스코드/저장소에 저장하지 않고 실행 셸 환경변수 `NEIS_API_KEY`로만 주입한다.

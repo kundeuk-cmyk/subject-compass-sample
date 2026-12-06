@@ -294,3 +294,22 @@
 - **운영 보존 확인**:
   - 운영 `gh-pages` 브랜치 최신 커밋 `dbba25db16e2dee01f5dd237540121263beef344` 및 V1 롤백 백업(`backup/v1-pre-v2-beta` / `v1-pre-v2-beta` @ `0c60bda`) 무변경 보존.
   - `docs/OPS_RUNBOOK.md`에 "`main` revert만으로는 `gh-pages` 운영 서비스가 복원되지 않음"과 `gh-pages` 기준 롤백 절차를 명시(`DECISION_LOG.md` `DEC-014`).
+
+## 12. W6-03 연간 공시 데이터 갱신 실검증 및 운영체계 구축
+
+- **핵심 코드·워크플로우 개선**:
+  - `scripts/27_refresh.py`의 `JG_YEAR='2026'` 하드코딩을 제거하고 `--year` 기반 동적 조회(`build_curr_params`, `build_student_params`, `build_download_params`), 4개 독립 연도 축(`disclosureYear`, `cohortYear`, `academicYear`, `admissionYear`), HTML 응답의 실제 `JG_YEAR` 검증(`parse_actual_jg_year` -> 미공시 시 `unpublished` 판정 및 허위 수집 방지), 생애주기 이벤트 탐지(`closed_school`/`merged_or_consolidated`/`name_changed`/`fetch_failed`), `--verify-hashes` SHA-1 대조, `--data-dir` 샌드박스 `--apply` 및 `GITHUB_OUTPUT` 출력을 구현.
+  - `scripts/cohort_store.py`와 `scripts/rebuild_indexes_v2.py`에 `--data-dir` 격리 지원 및 `versions[y].neis` 보존을 추가하고, `scripts/build_pages_dist.py`의 `FORBIDDEN_EXTS`에 `.bat`/`.cmd`/`.ps1`를 추가.
+- **실공시 및 샌드박스 검증 결과**:
+  - 오프라인 프리플라이트(`--year 2026`, `2027`): `OFFLINE_PREFLIGHT_OK` / 부트스트랩(`--bootstrap --year 2026`): 1,811교 기준 매니페스트 생성.
+  - 전체 운영 데이터 백업: `build/backups/data_v2_beta_20261207/` (`BACKUP_OK: files=30`, `data_v2_beta_20261207_sha256.json`).
+  - 제주 2026 실조회(`--area 제주 --limit 24 --verify-hashes`): `공시상태=published | 확인 24교 · 변경 없음 24교 · 변경 0교 · 실패 0교`.
+  - 세종 2027 미공시 실조회(`--area 세종 --limit 5`): `공시상태=unpublished | 확인 5교 · 변경 없음 5교 · 변경 0교 · 실패 0교`.
+  - 전국 16개 시·도 2026 실조회(`--limit 160 --budget 200 --verify-hashes`): `공시상태=published | 확인 160교 · 변경 없음 146교 · 변경 14교 · 실패 0교 · 생애주기 24건`. 차이 학교(`diff_report.md`) 확인 결과 기존 V6 `data/` 대비 신규 품질 개선 근거가 없어 운영 `data/` 및 `gh-pages`는 무변경 유지(`DEC-015`).
+  - 샌드박스 `--apply` 및 롤백 검증(`--area 경북 --limit 10 --data-dir build/qa/w6_03_apply_sandbox/data`): `OK — W2-07 verified: 1811 permanent UUIDs intact`, `SANDBOX_APPLY_INTEGRITY_OK: 132 Gyeongbuk schools UUID/subjects/NEIS intact`, `SANDBOX_ROLLBACK_SHA256_OK: 30/30 files exact match`.
+- **Windows 운영 배치 3종 & 통합 스위트 검증**:
+  - `cmd /c "check_data_updates.bat 2027 2 세종"` -> `.env` `NEIS_API_KEY` 자동 로드(값 비노출), `공시상태=unpublished`, `통과 41 / 41`, exit 0, 한글 깨짐 0건.
+  - `cmd /c "refresh_data.bat 2026 3 제주"` -> 백업, `--verify-hashes`, 샌드박스 `--apply`, `W2-07 verified`, `ALL LIVE-API CHECKS PASSED`, exit 0, 한글 깨짐 0건.
+  - `cmd /c "echo N| publish_data.bat 2027"` -> `[ABORT]` 정상 중단 및 `data/` 무변경.
+  - `python scripts/build_pages_dist.py` -> `PAGES_DIST_OK: files=80, bytes=143337737, leak_count=0`.
+  - `python tests/run_all.py --mode full` -> `ALL INTEGRATED CHECKS PASSED (mode=full)` (37개 스위트 전체, 실제 `.env` NEIS API 및 3개 브라우저·axe-core 포함).
