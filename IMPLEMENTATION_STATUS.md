@@ -5,9 +5,9 @@
 
 ## 요약 카운터
 - 전체 작업: **40건** (Phase 0: 4 · Phase 1: 6 · Phase 2: 7 · Phase 3: 6 · Phase 4: 9 · Phase 5: 5 · Phase 6: 3)
-- **`VERIFIED` (수용 기준 충족·검증 완료)**: **37건** (`W0-01`~`W0-04`, `W1-01`~`W1-06`, `W2-02`~`W2-07`, `W3-01`~`W3-06`, `W4-01`~`W4-09`, `W5-01`~`W5-05`, `W6-02`)
+- **`VERIFIED` (수용 기준 충족·검증 완료)**: **38건** (`W0-01`~`W0-04`, `W1-01`~`W1-06`, `W2-02`~`W2-07`, `W3-01`~`W3-06`, `W4-01`~`W4-09`, `W5-01`~`W5-05`, `W6-02`, `W6-03`)
 - **`IN_PROGRESS` (정량 기준 일부 달성 · 표본 재현율 목표 미달 보류)**: **1건** (`W2-01` — `verified=1,292`·`partial<15=36`·`cov='full'=1,176` / `NEW_HOLDOUT50 P=99.54%·R=89.99%` · `FINAL_INDEPENDENT50 P=96.46%·R=89.33%`로 기준 `97%/93%` 미달)
-- **`BLOCKED` (실환경·사용자 승인 대기)**: **2건** (`W6-01` 외부 실사용자 시범운영, `W6-03` 실운영 `--apply`)
+- **`BLOCKED` (실환경·사용자 승인 대기)**: **1건** (`W6-01` 외부 실사용자 시범운영)
 - `NOT_STARTED`: **0건**
 
 ---
@@ -55,4 +55,4 @@
 | `W5-05` | Phase 5 | 공식 원문 정합성 감사 및 전체 문서 동기화 | `VERIFIED` | `scripts/verify_doc_sync.py`, `README.md`, `TEST_EVIDENCE.md`, `DECISION_LOG.md` | `python scripts/verify_doc_sync.py` | V1 모순 제거, 동적 과목수 검증, 0 금지어휘 PASS |
 | `W6-01` | Phase 6 | 로컬 4대 페르소나 E2E 검증 (외부 실사용자 시범운영 승인 대기) | `BLOCKED` | `docs/PILOT_PROTOCOL.md`, `docs/LOCAL_VERIFICATION_REPORT.md`, `tests/test_e2e_4personas.py` | `python tests/test_e2e_4personas.py` | **로컬 E2E 5/5 흐름 PASS** / **외부 실사용자 시범운영 승인 대기 `BLOCKED`** |
 | `W6-02` | Phase 6 | V2.0 Beta GitHub Pages 공개 배포 및 운영 라이브 16개 기능 검증 | `VERIFIED` | `scripts/{build_pages_dist,verify_live_v2_beta,36_verify_live}.py`, `gh-pages` (`dbba25db16e2dee01f5dd237540121263beef344`) | `python scripts/verify_live_v2_beta.py --url https://kundeuk-cmyk.github.io/subject-compass-sample/` | **운영 URL 16/16 전 항목 PASS (`LIVE_16_VERIFY_PROD_OK`), 공개 정적 자산 80파일 분리 배포·민감파일 404 차단·V1 롤백 태그(`v1-pre-v2-beta`) 확보** |
-| `W6-03` | Phase 6 | 연간 갱신 배치 dry-run·롤백 리허설 (실 `--apply` 승인 대기) | `BLOCKED` | `scripts/rehearse_refresh.py`, `docs/OPS_RUNBOOK.md` | `python scripts/rehearse_refresh.py` | **사본 리허설·롤백 PASS** / **실운영 `--apply` 승인 대기 `BLOCKED`** |
+| `W6-03` | Phase 6 | 연간 공시 데이터 갱신 실검증 · 정기 체계 · Windows 배치 3종 | `VERIFIED` | `scripts/{27_refresh,cohort_store,rebuild_indexes_v2}.py`, `{check_data_updates,refresh_data,publish_data}.bat`, `.github/workflows/data-health.yml` | `python scripts/27_refresh.py --dry-run --year 2026 --limit 160 --verify-hashes`, `refresh_data.bat`, `gh workflow run data-health.yml` | **2026 제주 24교·전국 16권역 160교 해시 실검증(실패 0) · 2027 미발표(`unpublished`) 확인 · 격리 사본 `--apply` & 30/30 SHA-256 롤백 PASS · 배치 3종·주간 감지 체계 완료(기존 운영 `data/`·`gh-pages` 무변경 유지)** |

@@ -20,24 +20,34 @@ DATA = os.path.join(BASE, 'data')
 SEMS = ['1-1', '1-2', '2-1', '2-2', '3-1', '3-2']
 
 
-def _slug(area):
-    idx = json.load(open(os.path.join(DATA, 'schools_index.json'), encoding='utf-8'))
+def _resolve_data_dir(data_dir=None):
+    return os.path.abspath(data_dir) if data_dir else DATA
+
+
+def _slug(area, data_dir=None):
+    base_data = _resolve_data_dir(data_dir)
+    idx = json.load(open(os.path.join(base_data, 'schools_index.json'), encoding='utf-8'))
     return idx['meta']['areaSlug'][area]
 
 
-def load_area(area, slug=None):
-    slug = slug or _slug(area)
-    p = os.path.join(DATA, 'schools', slug + '.json')
+def load_area(area, slug=None, data_dir=None):
+    base_data = _resolve_data_dir(data_dir)
+    slug = slug or _slug(area, data_dir=base_data)
+    p = os.path.join(base_data, 'schools', slug + '.json')
     doc = json.load(open(p, encoding='utf-8'))
     doc.setdefault('vdict', [])
     return doc
 
 
-def save_area(area, doc):
-    slug = doc.get('_slug') or _slug(area)
+def save_area(area, doc, data_dir=None):
+    base_data = _resolve_data_dir(data_dir)
+    slug = doc.get('_slug') or _slug(area, data_dir=base_data)
     doc.pop('_slug', None)
-    p = os.path.join(DATA, 'schools', slug + '.json')
-    json.dump(doc, open(p, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    p = os.path.join(base_data, 'schools', slug + '.json')
+    tmp = p + '.tmp'
+    with open(tmp, 'w', encoding='utf-8') as f:
+        json.dump(doc, f, ensure_ascii=False, separators=(',', ':'))
+    os.replace(tmp, p)
     return p
 
 
@@ -104,9 +114,12 @@ def set_versions(doc, school, versions, seen=None, base_year=None):
         v = cur[y]
         if base_year and str(y) == str(base_year):
             continue
-        enc[str(y)] = {'st': v.get('st') or 'partial', 'r': v.get('r') or '',
-                       'f': v.get('f') or '',
-                       'subs': [encode_item(doc, x) for x in (v.get('subjects') or [])]}
+        ver_entry = {'st': v.get('st') or 'partial', 'r': v.get('r') or '',
+                     'f': v.get('f') or '',
+                     'subs': [encode_item(doc, x) for x in (v.get('subjects') or [])]}
+        if v.get('neis'):
+            ver_entry['neis'] = v['neis']
+        enc[str(y)] = ver_entry
     school['versions'] = enc
     years = set(enc)
     if base_year:
@@ -123,13 +136,16 @@ def set_versions(doc, school, versions, seen=None, base_year=None):
 def decode_versions(doc, school):
     out = {}
     for y, v in (school.get('versions') or {}).items():
-        out[y] = {'st': v.get('st'), 'r': v.get('r'), 'f': v.get('f'),
-                  'subjects': [decode_item(doc, row) for row in (v.get('subs') or [])]}
+        item = {'st': v.get('st'), 'r': v.get('r'), 'f': v.get('f'),
+                'subjects': [decode_item(doc, row) for row in (v.get('subs') or [])]}
+        if v.get('neis'):
+            item['neis'] = v['neis']
+        out[y] = item
     return out
 
 
 def year_bits(years):
-    """색인용 압축 표기 — 2023~2027 을 1·2·4·8·16 비트로."""
+    """색인용 압축 표기 — 2023~2028+ 을 비트로."""
     base = 2023
     m = 0
     for y in years or []:
@@ -137,28 +153,29 @@ def year_bits(years):
             i = int(y) - base
         except Exception:
             continue
-        if 0 <= i <= 4:
+        if 0 <= i <= 7:
             m |= 1 << i
     return m
 
 
 def bits_years(m):
     base = 2023
-    return [str(base + i) for i in range(5) if (m or 0) & (1 << i)]
+    return [str(base + i) for i in range(8) if (m or 0) & (1 << i)]
 
 
 NOTE = ('연도별 편제 버전: 실제 공시 첨부에 그 입학년도 표가 있는 학교만 담는다. '
         '2028학년도 대입 대상은 2025학년도 고등학교 입학생(2022 개정 교육과정).')
 
 
-def refresh_index():
+def refresh_index(data_dir=None):
     """색인(schools_index.json)의 연도 비트·연도별 학교 수를 상세 파일 기준으로 다시 맞준다."""
-    p = os.path.join(DATA, 'schools_index.json')
+    base_data = _resolve_data_dir(data_dir)
+    p = os.path.join(base_data, 'schools_index.json')
     idx = json.load(open(p, encoding='utf-8'))
     meta = idx['meta']
     detail = {}
     for area, slug in meta['areaSlug'].items():
-        doc = json.load(open(os.path.join(DATA, 'schools', slug + '.json'), encoding='utf-8'))
+        doc = json.load(open(os.path.join(base_data, 'schools', slug + '.json'), encoding='utf-8'))
         for s in doc['schools']:
             detail[s['id']] = s
     cnt = Counter()
@@ -168,8 +185,11 @@ def refresh_index():
         row['ym'] = year_bits(years)
         for y in years:
             cnt[y] += 1
-    meta['cohortYears'] = ['2025', '2026', '2027']
+    meta['cohortYears'] = sorted({y for y in cnt if y >= '2025'} | {'2025', '2026', '2027'})
     meta['cohortCount'] = dict(sorted(cnt.items()))
     meta['cohortNote'] = NOTE
-    json.dump(idx, open(p, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    tmp = p + '.tmp'
+    with open(tmp, 'w', encoding='utf-8') as f:
+        json.dump(idx, f, ensure_ascii=False, separators=(',', ':'))
+    os.replace(tmp, p)
     return dict(sorted(cnt.items()))

@@ -92,3 +92,10 @@
   3. `scripts/tbl.py`에 `_win_ocr_available()` (`sys.platform == 'win32'`) 분기를 적용하고 `scripts/27_refresh.py --offline-preflight`를 신설했으며, `tests/run_all.py --mode {full,ci,live-api}`로 일반 결정적 CI(`--mode ci`)·로컬 원문 감사·실 NEIS API 통합(`--mode live-api`)을 분리하였다.
   4. `docs/OPS_RUNBOOK.md`에 "`main` revert만으로는 `gh-pages` 운영 서비스가 복원되지 않는다"는 점과 `gh-pages`/`backup/v1-pre-v2-beta` 기준 롤백 절차를 명시하였다.
 - **사유**: 빈 파일이나 테스트 삭제로 회피하지 않고 Ubuntu CI에서 실제 37스위트를 재현 가능하게 통과시키면서, 운영 `gh-pages` 서비스 동결 및 `.env` 키 보호 원칙을 동시에 만족하기 위함.
+
+## DEC-015: W6-03 연간 공시 갱신 실검증 완료 및 조건부 운영 데이터 보존 결정 (2026-12-07)
+- **결정**:
+  1. `scripts/27_refresh.py`에서 `JG_YEAR='2026'` 하드코딩을 완전히 제거해 `--year` 인자와 일치시키고, `disclosureYear`·`cohortYear`·`academicYear`·`admissionYear` 4개 축을 독립 관리하며, 학교알리미 서버가 미발표 연도 요청 시 이전 연도로 폴백하는 특성(`name="JG_YEAR" value="2026"`)을 탐지해 2027학년도 미발표(`disclosureStatus: unpublished`) 시 임의 데이터 생성 없이 원형을 유지하도록 구현하였다.
+  2. `scripts/cohort_store.py`와 `scripts/rebuild_indexes_v2.py`에 `--data-dir` 격리 사본 적용 및 `versions[y].neis` 보존을 반영하고, Windows 전용 실행 배치 3종(`check_data_updates.bat`, `refresh_data.bat`, `publish_data.bat`)과 `.github/workflows/data-health.yml` 변경 감지 이슈 자동 생성(exit 0 + `changes_detected == 'true'`)을 구성하였다.
+  3. 2026 공시 실시간 제주 24교·전국 16권역 160교 `--verify-hashes` 대조 및 격리 사본 경북 10교 `--apply` + 30/30 SHA-256 롤백 검증을 완료했으나, 감지된 차이(`한영외고` OCR 잡음 등)가 이미 V6 정제 및 NEIS 엄격 매칭을 거친 기존 운영 `data/` 대비 실질적 품질 향상을 제공하지 않으므로 **운영 `data/`와 `gh-pages`(`dbba25d`)는 불필요하게 변경·재배포하지 않고 기존 기준일(`2026-12-06`)을 유지**하기로 결정하였다.
+- **사유**: 실제 변경 감지·재파싱·사본 적용·롤백·정기 워크플로우·배치 체계(`W6-03`)는 모두 실검증을 통과했으나, 무의미한 재배포와 데이터 품질 저하를 방지하라는 승인 조건(원칙 5)을 준수하기 위함.

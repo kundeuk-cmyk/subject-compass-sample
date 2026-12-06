@@ -24,7 +24,7 @@ PUBLIC_ROOT_FILES = [
 ]
 PUBLIC_DIRS = ['css', 'js', 'data']
 FORBIDDEN_NAMES = {'.env', '.env.example', 'AGENTS.md', 'package.json', 'package-lock.json'}
-FORBIDDEN_EXTS = {'.py', '.md', '.pdf', '.hwp', '.hwpx', '.pyc', '.log', '.bak', '.tmp'}
+FORBIDDEN_EXTS = {'.py', '.md', '.pdf', '.hwp', '.hwpx', '.pyc', '.log', '.bak', '.tmp', '.bat', '.cmd', '.ps1'}
 FORBIDDEN_DIRS = {'scripts', 'tests', 'docs', 'build', 'out', 'node_modules', '.git', '.github', '__pycache__'}
 
 

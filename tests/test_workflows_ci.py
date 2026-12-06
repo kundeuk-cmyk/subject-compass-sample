@@ -52,17 +52,19 @@ def main():
 
     # 4. Simulate drift/failure issue creation payload (verifies github-script step structure without calling GitHub API)
     issue_step = next(s for s in dh_steps if 'actions/github-script' in str(s.get('uses', '')))
-    assert "steps.check.outcome == 'failure'" in str(issue_step.get('if', ''))
+    cond_if = str(issue_step.get('if', ''))
+    assert "steps.check.outcome == 'failure'" in cond_if and "steps.check.outputs.changes_detected == 'true'" in cond_if
     js_body = issue_step['with']['script']
     title_m = re.search(r"title:\s*'([^']+)'", js_body)
-    body_m = re.search(r"body:\s*'([^']+)'", js_body)
-    assert title_m and body_m, 'issue payload title/body missing'
-    assert '--apply' in body_m.group(1) and '승인' in body_m.group(1)
+    body_m = re.search(r"body:\s*(?:`([^`]+)`|'([^']+)')", js_body)
+    body_txt = (body_m.group(1) or body_m.group(2)) if body_m else ''
+    assert title_m and body_txt, 'issue payload title/body missing'
+    assert '--apply' in body_txt and '승인' in body_txt
 
     sim_payload = {
-        'triggeredBy': 'steps.check.outcome == failure',
+        'triggeredBy': cond_if,
         'issueTitle': title_m.group(1),
-        'issueBody': body_m.group(1),
+        'issueBody': body_txt,
         'autoApplied': False,
     }
     os.makedirs(os.path.join(BASE, 'build', 'qa'), exist_ok=True)

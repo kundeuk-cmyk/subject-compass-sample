@@ -1,6 +1,11 @@
 # CHANGELOG.md — 과목나침반 변경 이력
 
 ## [2.0.0-beta] - 2026-12-07
+### Annual Disclosure Refresh System (`W6-03` -> `VERIFIED`)
+- **`27_refresh.py` 다년도·무손실·사본 `--apply` 고도화**: `JG_YEAR='2026'` 하드코딩 제거(`--year` 연동), 4대 연도 축(`disclosureYear`/`cohortYear`/`academicYear`/`admissionYear`) 독립 관리, 학교알리미 미발표 연도 폴백 감지(`2027` → `unpublished`), SHA-1 해시 비교(`--verify-hashes`), 폐교·통폐합·교명 변경 무삭제 감지, `cohort_store.py`/`rebuild_indexes_v2.py` `--data-dir` 사본 적용 및 `versions[y].neis` 보존 구현.
+- **정기 갱신 체계 & Windows 배치 3종**: `docs/OPS_RUNBOOK.md`에 5대 데이터 원천별 갱신 주기·실행 위치 분리 명시, `.github/workflows/data-health.yml`에 `changes_detected == 'true'` 기반 변경 알림 이슈 자동 생성 구성, `check_data_updates.bat`·`refresh_data.bat`·`publish_data.bat` CRLF 배치 및 `.env` `NEIS_API_KEY` 자동 연계 구현(`build_pages_dist.py`에서 `.bat` 배포 차단).
+- **2026/2027 실검증 & 조건부 운영 무변경 유지 (`DEC-015`)**: 2026 제주 24교·전국 16권역 160교 실시간 해시 조회 및 격리 사본 경북 10교 `--apply`·`30/30` SHA-256 롤백 통과. 기존 운영 `data/`·`gh-pages`(`dbba25d`)는 품질 저하/불필요한 재배포 방지를 위해 무변경 유지, `2027` 공시는 미발표(`unpublished`)로 기록.
+
 ### CI Stabilization & Freeze Policy (운영 gh-pages 무변경)
 - **GitHub Actions CI 정상화 (`ci-verify.yml`)**: `tests/fixtures/qa/{sample_split.json,partial_sample_audit_100.md}` 추적 관리(`audit_partial_quality.py`), `requirements-ci.txt` / `requirements-local-audit.txt` / `package.json` / `package-lock.json`(`axe-core@4.14.1`) 의존성 고정, Ubuntu `fonts-noto-cjk`·3브라우저 Playwright 구성.
 - **검증 3단계 분리 및 플랫폼 분기**: `scripts/tbl.py` `_win_ocr_available()` (`win32` 한정), `scripts/27_refresh.py --offline-preflight` (`test_workflows_ci.py`), `tests/run_all.py --mode {full,ci,live-api}`로 결정적 일반 CI·로컬 원문 감사·실 NEIS API 통합 검증을 분리.
