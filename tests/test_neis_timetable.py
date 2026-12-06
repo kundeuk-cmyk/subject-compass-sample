@@ -213,7 +213,8 @@ def main():
     assert ns['totalSchools'] == 1811 and ns['mappedSchools'] >= 1750 and ns['timetableSchools'] >= 1700
     assert 'exactCohortTermMatchedSubjects' in ns and 'referenceOtherCohortTermSubjects' in ns
     assert ns['exactCohortTermMatchedSubjects'] > 0 and ns['referenceOtherCohortTermSubjects'] > 0
-    assert api_key not in json.dumps(ns), 'NEIS_API_KEY leaked in data/neis_summary.json!'
+    if api_key:
+        assert api_key not in json.dumps(ns), 'NEIS_API_KEY leaked in data/neis_summary.json!'
 
     assert jd['neis']['mappedStatus'] == 'mapped' and jd['neis']['schoolCode'] == '7010238'
     assert jd['neis'].get('exactMatchedCount', 0) > 0
