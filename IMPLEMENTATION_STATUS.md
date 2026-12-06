@@ -5,9 +5,9 @@
 
 ## 요약 카운터
 - 전체 작업: **40건** (Phase 0: 4 · Phase 1: 6 · Phase 2: 7 · Phase 3: 6 · Phase 4: 9 · Phase 5: 5 · Phase 6: 3)
-- **`VERIFIED` (수용 기준 충족·검증 완료)**: **36건** (`W0-01`~`W0-04`, `W1-01`~`W1-06`, `W2-02`~`W2-07`, `W3-01`~`W3-06`, `W4-01`~`W4-09`, `W5-01`~`W5-05`)
+- **`VERIFIED` (수용 기준 충족·검증 완료)**: **37건** (`W0-01`~`W0-04`, `W1-01`~`W1-06`, `W2-02`~`W2-07`, `W3-01`~`W3-06`, `W4-01`~`W4-09`, `W5-01`~`W5-05`, `W6-02`)
 - **`IN_PROGRESS` (정량 기준 일부 달성 · 표본 재현율 목표 미달 보류)**: **1건** (`W2-01` — `verified=1,292`·`partial<15=36`·`cov='full'=1,176` / `NEW_HOLDOUT50 P=99.54%·R=89.99%` · `FINAL_INDEPENDENT50 P=96.46%·R=89.33%`로 기준 `97%/93%` 미달)
-- **`BLOCKED` (실환경·사용자 승인 대기)**: **3건** (`W6-01` 외부 실사용자 시범운영, `W6-02` 실운영 배포·라이브 검증, `W6-03` 실운영 `--apply`)
+- **`BLOCKED` (실환경·사용자 승인 대기)**: **2건** (`W6-01` 외부 실사용자 시범운영, `W6-03` 실운영 `--apply`)
 - `NOT_STARTED`: **0건**
 
 ---
@@ -34,11 +34,11 @@
 | `W2-06` | Phase 2 | NEIS 시간표(`hisTimetable`) 전국 실수집·엄격 매칭·수도권20 증적 | `VERIFIED` | `scripts/{37_neis_timetable,collect_neis_nationwide}.py`, `js/services/neis-live.js`, `data/neis_summary.json`, `build/qa/{neis_collection_report,w2_06_metro20_evidence}.md` | `python tests/test_neis_timetable.py`, `python tests/test_neis_browser_live.py` | **매핑 1,787/1,811교(모호 0·24교 근거분류)·학급 1,786·시간표 1,785 · 입학년도·학기 엄격일치 45,060건(타 연도 참고 37,736건 분리)** · 수도권20·CORS PASS |
 | `W2-07` | Phase 2 | 경량 색인 최적화 및 영구 UUID 무손실 검증 | `VERIFIED` | `scripts/rebuild_indexes_v2.py`, `data/{schools_index,match_index,stats_summary}.json` | `python scripts/rebuild_indexes_v2.py --verify` | UUID 1,811개 불변, `schools_index` 572.2KB, `match_index` 1,290.1KB, `stats_summary` 222B |
 | `W3-01` | Phase 3 | 정책 평가 엔진 | `VERIFIED` | `js/engines/policy-engine.js`, `tests/test_policy_engine.js`, `tests/test_engines_nationwide.js` | `node tests/test_policy_engine.js`, `test_engines_nationwide.js` | 단위 36/36 PASS + 전국 1,811교 통합 PASS |
-| `W3-02` | Phase 3 | 과목 매칭·비교·역방향 엔진 | `VERIFIED` | `js/engines/match-engine.js`, `tests/test_match_engine.js`, `tests/test_engines_nationwide.js` | `node tests/test_match_engine.js`, `test_engines_nationwide.js` | 단위 45/45 PASS + 전국 1,811교 통합 PASS |
-| `W3-03` | Phase 3 | 제약조건 기반 동시 수강 가능성·6학기 검증 엔진 | `VERIFIED` | `js/engines/constraint-engine.js`, `tests/{test_constraint_engine.js,test_engines_nationwide.js,test_engine_ui_parity.py}` | `node tests/test_constraint_engine.js`, `test_engines_nationwide.js`, `test_engine_ui_parity.py` | 단위 35/35 + 8대 계열×1,811교(`totalFeasible=2,937`, `totalInfeasible=4,759`, `pickLimit=738교`) + Planner·보고서 UI 일치 PASS |
+| `W3-02` | Phase 3 | 과목 매칭·비교·역방향 엔진 | `VERIFIED` | `js/engines/match-engine.js`, `tests/test_match_engine.js`, `tests/test_engines_nationwide.js` | `node tests/test_match_engine.js`, `test_engines_nationwide.js` | 단위 47/47 PASS (`sourceCoverageEvidence`·`versions[cy].st` 비편성 방어 포함) + 전국 1,811교 통합 PASS |
+| `W3-03` | Phase 3 | 제약조건 기반 동시 수강 가능성·6학기 검증 엔진 | `VERIFIED` | `js/engines/constraint-engine.js`, `tests/{test_constraint_engine.js,test_engines_nationwide.js,test_engine_ui_parity.py}` | `node tests/test_constraint_engine.js`, `test_engines_nationwide.js`, `test_engine_ui_parity.py` | 단위 36/36 (`sourceCoverageEvidence`·`partial` 연도 비단정 방어 포함) + 8대 계열×1,811교(`totalFeasible=2,886`, `totalInfeasible=4,812`, `pickSchools=771`) + Planner·보고서 UI 일치 PASS |
 | `W3-04` | Phase 3 | 내신 등급 계산·시뮬레이션 엔진 | `VERIFIED` | `js/engines/grade-engine.js`, `tests/test_grade_engine.js`, `tests/test_engines_nationwide.js` | `node tests/test_grade_engine.js`, `test_engines_nationwide.js` | 단위 25/25 PASS + 전국 실데이터 통합 PASS |
 | `W3-05` | Phase 3 | 보완 경로 분석 엔진 | `VERIFIED` | `js/engines/remediation-engine.js`, `tests/test_remediation_engine.js`, `tests/test_engines_nationwide.js` | `node tests/test_remediation_engine.js`, `test_engines_nationwide.js` | 단위 20/20 PASS + 전국 16권역 통합 PASS |
-| `W3-06` | Phase 3 | 비LLM 결정적 상담 보고서 생성 엔진 | `VERIFIED` | `js/engines/report-engine.js`, `tests/test_report_engine.js`, `tests/test_engines_nationwide.js` | `node tests/test_report_engine.js`, `test_engines_nationwide.js` | 단위 25/25 PASS + 전국 실데이터 원문/정합성 PASS |
+| `W3-06` | Phase 3 | 비LLM 결정적 상담 보고서 생성 엔진 | `VERIFIED` | `js/engines/report-engine.js`, `tests/test_report_engine.js`, `tests/test_engines_nationwide.js` | `node tests/test_report_engine.js`, `test_engines_nationwide.js` | 단위 26/26 PASS (`V2.0 Beta`·기준일·원문확인 안내 포함) + 전국 실데이터 원문/정합성 PASS |
 | `W4-01` | Phase 4 | Impeccable 디자인 시스템 · 공통 셸 · 코어 · 세션 저장 | `VERIFIED` | `css/*.css`, `js/core/*.js`, `js/services/*.js` | `python tests/test_ui_exhaustive_browser.py` | 북마크·최근조회·이름변경·단축URL·데이터 초기화(`<dialog>`)·세션 저장 PASS |
 | `W4-02` | Phase 4 | 페이지 1: 홈 | `VERIFIED` | `index.html`, `js/pages/home.js` | `python tests/test_ui_exhaustive_browser.py` | 초성검색·최근조회 카드·4해상도 시각 QA PASS |
 | `W4-03` | Phase 4 | 페이지 2: 고교 탐색 | `VERIFIED` | `schools.html`, `js/pages/schools.js` | `python tests/test_ui_exhaustive_browser.py` | 3단 드릴다운·3교 비교·연도Diff·북마크·PDF 업로드·단축URL PASS |
@@ -54,5 +54,5 @@
 | `W5-04` | Phase 5 | 선택적 LLM 브리핑(S3) Mock 검증 | `VERIFIED` | `js/services/ai-briefing.js`, `tests/test_ai_mock.js` | `node tests/test_ai_mock.js` | Mock 12종·키 전송 범위 안내·메모/URL 비유출 검증 PASS |
 | `W5-05` | Phase 5 | 공식 원문 정합성 감사 및 전체 문서 동기화 | `VERIFIED` | `scripts/verify_doc_sync.py`, `README.md`, `TEST_EVIDENCE.md`, `DECISION_LOG.md` | `python scripts/verify_doc_sync.py` | V1 모순 제거, 동적 과목수 검증, 0 금지어휘 PASS |
 | `W6-01` | Phase 6 | 로컬 4대 페르소나 E2E 검증 (외부 실사용자 시범운영 승인 대기) | `BLOCKED` | `docs/PILOT_PROTOCOL.md`, `docs/LOCAL_VERIFICATION_REPORT.md`, `tests/test_e2e_4personas.py` | `python tests/test_e2e_4personas.py` | **로컬 E2E 5/5 흐름 PASS** / **외부 실사용자 시범운영 승인 대기 `BLOCKED`** |
-| `W6-02` | Phase 6 | 라이브 검증 스크립트 7페이지 확장 (실배포 승인 대기) | `BLOCKED` | `scripts/36_verify_live.py` | `python scripts/36_verify_live.py --local` | **로컬 7페이지 드라이런 PASS** / **실운영 배포·라이브 검증 승인 대기 `BLOCKED`** |
+| `W6-02` | Phase 6 | V2.0 Beta GitHub Pages 공개 배포 및 운영 라이브 16개 기능 검증 | `VERIFIED` | `scripts/{build_pages_dist,verify_live_v2_beta,36_verify_live}.py`, `gh-pages` (`dbba25db16e2dee01f5dd237540121263beef344`) | `python scripts/verify_live_v2_beta.py --url https://kundeuk-cmyk.github.io/subject-compass-sample/` | **운영 URL 16/16 전 항목 PASS (`LIVE_16_VERIFY_PROD_OK`), 공개 정적 자산 80파일 분리 배포·민감파일 404 차단·V1 롤백 태그(`v1-pre-v2-beta`) 확보** |
 | `W6-03` | Phase 6 | 연간 갱신 배치 dry-run·롤백 리허설 (실 `--apply` 승인 대기) | `BLOCKED` | `scripts/rehearse_refresh.py`, `docs/OPS_RUNBOOK.md` | `python scripts/rehearse_refresh.py` | **사본 리허설·롤백 PASS** / **실운영 `--apply` 승인 대기 `BLOCKED`** |

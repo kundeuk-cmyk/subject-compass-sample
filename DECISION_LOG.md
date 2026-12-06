@@ -77,3 +77,10 @@
   4. `tests/test_neis_timetable.py`·`tests/test_match_engine.js`·`scripts/eval_w2_01_tp_fp_fn.py`: 기존 `test_neis_timetable.py` fixture의 2024입학 고3-1 `기하` 기대값을 신규 엄격 매칭 기준(`unverified` + `otherTermObservations`)으로 정정하고, `FINAL_INDEPENDENT50` 신규 비중복 표본(`sample_split_v3.json`, `50/50`, `P=96.46% / R=89.33%`) 미달에 따라 `W2-01`을 `IN_PROGRESS`로 유지하였다.
   5. `scripts/safe_static_server.py` & `scripts/38_build_seo.py`: `.env`·`build/`·`scripts/`·`tests/`에 HTTP 403을 반환하는 보안 미리보기 서버와 XML·JSON-LD·`canonical` 정확 일치 검증을 도입하였다.
 - **사유**: 외부 코드 검수에서 확인된 NEIS P0 입학년도·학기 오매칭 결함 해소, 파서 조기종료 및 공통과목 탈락 결함 시정, 로컬 미리보기 노출 차단을 통한 출시 준비 완료.
+
+## DEC-013: V2.0 Beta GitHub Pages 공개 정적 자산 분리 배포(`gh-pages`) 및 안전판정 강화 (2026-12-07)
+- **결정**:
+  1. `match-engine.js` 및 `constraint-engine.js`에서 `coverageScope` 누락·`sourceCoverageEvidence` 미충족·연도별 버전 `versions[cy].st !== 'verified'`·fallback 코호트를 모두 불완전 범위로 간주하여 `not_offered_confirmed` 및 `infeasible` 오판정을 원천 차단하였다.
+  2. UI(`shell.js`, `index.html`, `guide.html`)와 상담 보고서(`report-engine.js`)에 `V2.0 Beta`, 데이터 기준일(`2026-12-06`), 자동 추출 한계 및 원문 확인 필요 안내를 추가하였다.
+  3. GitHub 저장소 `main`의 V1 직전 HEAD(`0c60bdae131c04ac51c7059f2cf1f6dd7ba4807d`)를 `backup/v1-pre-v2-beta` 브랜치 및 `v1-pre-v2-beta` 태그로 보존한 뒤 `release/v2.0-beta` → `main`으로 병합하고, GitHub Pages는 `scripts/build_pages_dist.py`로 공개 런타임 정적 자산 80개 파일만 추출한 전용 orphan 브랜치 `gh-pages`에서 서빙하도록 전환하였다.
+- **사유**: 기존 `main /` 레거시 서빙 방식에서는 개발 스크립트·테스트·문서·`.env.example`이 웹 경로로 노출될 수 있으므로 `gh-pages` 분리를 통해 공개 런타임 외 경로 HTTP 404 차단을 보장하고, 언제든 `v1-pre-v2-beta`로 즉시 복원할 수 있는 안전한 V2.0 Beta 운영 환경을 확보하기 위함.

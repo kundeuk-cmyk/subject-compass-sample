@@ -1,6 +1,12 @@
 # CHANGELOG.md — 과목나침반 변경 이력
 
-## [Unreleased - v2.0.0 개발 진행 중] (2026-12-06~)
+## [2.0.0-beta] - 2026-12-07
+### V2.0 Beta GitHub Pages Deployment & Safety Hardening
+- **비편성·수강불가능 오판정 안전장치 강화**: `js/engines/match-engine.js`·`js/engines/constraint-engine.js`에서 `coverageScope` 누락, `sourceCoverageEvidence` 미충족, `versions[cy].st !== 'verified'`, fallback 코호트인 경우 `not_offered_confirmed`·`infeasible`을 절대 반환하지 않고 `data_unavailable`·`indeterminate`를 유지하도록 강화(`test_match_engine.js` 47/47, `test_constraint_engine.js` 36/36).
+- **V2.0 Beta 표시 · 데이터 기준일 · 원문 확인 안내**: `js/core/shell.js`, `index.html`, `guide.html`, `js/engines/report-engine.js`에 `V2.0 Beta` 배지, 기준일(`2026-12-06`), 베타 추출 한계(독립 표본 `FINAL_INDEPENDENT50 P=96.46%/R=89.33%`) 및 원문 확인 안내 추가(`test_report_engine.js` 26/26).
+- **공개 정적 자산 분리 배포 및 라이브 16개 검증 (`W6-02` `VERIFIED`)**: `scripts/build_pages_dist.py`로 공개 정적 자산 80개 파일만 추출해 `gh-pages` 브랜치(`dbba25db16e2dee01f5dd237540121263beef344`)에 배포하고, V1 롤백 기준점(`v1-pre-v2-beta` / `backup/v1-pre-v2-beta` @ `0c60bda`)과 `release/v2.0-beta` → `main` (`v2.0-beta`)을 연계. `scripts/verify_live_v2_beta.py`로 운영 주소(`https://kundeuk-cmyk.github.io/subject-compass-sample/`) 16개 항목 전수 통과 확인(민감 파일 `.env`/`scripts/`/`tests/` HTTP 404 차단 및 CORS 실시간 NEIS 조회 포함).
+
+## [V2.0 Beta Development History] (2026-12-06~)
 ### Governance & Planning
 - `AGENTS.md`, `IMPLEMENTATION_STATUS.md`, `DECISION_LOG.md`, `TEST_EVIDENCE.md`, `CHANGELOG.md` 구축.
 - `INTEGRATED_IMPROVEMENT_PLAN_V2.md` 부록으로 착수 전 12대 보완사항 반영.
