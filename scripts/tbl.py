@@ -22,6 +22,11 @@ _engine = None
 WIN_OCR_SCRIPT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'win_ocr.ps1')
 
 
+def _win_ocr_available():
+    """Windows 전용 native WinRT OCR은 win32 플랫폼에서만 활성화한다."""
+    return sys.platform == 'win32' and os.path.exists(WIN_OCR_SCRIPT)
+
+
 def _has_korean_onnx():
     return os.path.exists(OCR_MODEL) and os.path.exists(OCR_DICT)
 
@@ -41,7 +46,7 @@ def engine():
 def _win_ocr_files(paths):
     """Run Windows native Korean OCR (win_ocr.ps1) over a batch of PNG paths."""
     import subprocess
-    if not paths or not os.path.exists(WIN_OCR_SCRIPT):
+    if not paths or not _win_ocr_available():
         return {}
     cmd = ['powershell', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', WIN_OCR_SCRIPT] + list(paths)
     try:
@@ -59,7 +64,7 @@ def _win_ocr_files(paths):
 
 def _ocr_tokens(pix):
     import numpy as np
-    if not _has_korean_onnx() and os.path.exists(WIN_OCR_SCRIPT):
+    if not _has_korean_onnx() and _win_ocr_available():
         import tempfile
         from PIL import Image
         os.makedirs(CACHE, exist_ok=True)
@@ -214,7 +219,7 @@ def page_tokens(path, dpi=300, use_cache=True, max_pages=None):
             pages.append({'page': i + 1, 'tokens': text_toks, 'source': 'text'})
             continue
         pix = pg.get_pixmap(dpi=dpi)
-        if not _has_korean_onnx() and os.path.exists(WIN_OCR_SCRIPT):
+        if not _has_korean_onnx() and _win_ocr_available():
             import tempfile
             os.makedirs(CACHE, exist_ok=True)
             with tempfile.NamedTemporaryFile(suffix='.png', dir=CACHE, delete=False) as tf:
@@ -281,7 +286,7 @@ def hwp_image_pages(path, scale=1.6, cache=True):
     ole.close()
     cands.sort(key=lambda x: x[0], reverse=True)
     pages = []
-    if cands and not _has_korean_onnx() and os.path.exists(WIN_OCR_SCRIPT):
+    if cands and not _has_korean_onnx() and _win_ocr_available():
         os.makedirs(CACHE, exist_ok=True)
         tmp_items = []
         try:
@@ -349,7 +354,7 @@ def hwpx_image_pages(path, scale=1.4, cache=True):
             continue
         cands.append((w * h, nm, img))
     cands.sort(key=lambda x: x[0], reverse=True)
-    if cands and not _has_korean_onnx() and os.path.exists(WIN_OCR_SCRIPT):
+    if cands and not _has_korean_onnx() and _win_ocr_available():
         os.makedirs(CACHE, exist_ok=True)
         tmp_items = []
         try:

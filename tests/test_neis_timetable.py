@@ -188,9 +188,10 @@ def main():
     assert r2.returncode == 2 and 'BLOCKED' in r2.stderr, r2.stderr
 
     # 2) 프로젝트 루트 .env 자동 로드 + 실제 NEIS API 호출 검증(인증키 비노출 확인)
+    verify_mode = os.environ.get('SC_VERIFY_MODE', '').lower()
     api_key = neis.load_neis_api_key()
-    if os.environ.get('CI', '').lower() == 'true' and not api_key:
-        print('[CI_SKIP_LIVE_NO_KEY] GitHub Actions CI without NEIS_API_KEY: live CLI call skipped')
+    if verify_mode == 'ci' or (os.environ.get('CI', '').lower() == 'true' and not api_key):
+        print('[MODE=ci] 일반 CI 결정적 검증 모드: 외부 실 NEIS API 호출 서브검증 분리(픽스처·P0·정적 NEIS·--no-dotenv 통과)')
     else:
         assert api_key, 'NEIS_API_KEY missing in environment or .env'
         r3 = subprocess.run(

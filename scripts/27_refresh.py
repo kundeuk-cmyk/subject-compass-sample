@@ -168,6 +168,8 @@ def main():
     ap.add_argument('--report-only', action='store_true', help='저장된 diff.json 으로 리포트만 다시 쓴다')
     ap.add_argument('--reparse', action='store_true',
                     help='첨부가 그대로여도 현재 공시 파일을 다시 파싱해 배포 데이터와 대조한다(파서 개선 점검)')
+    ap.add_argument('--offline-preflight', action='store_true',
+                    help='외부 네트워크 호출 없이 모듈 로드·1,811교 색인·diff 로직만 오프라인 점검')
     a = ap.parse_args()
 
     year = a.year
@@ -196,6 +198,11 @@ def main():
     schools = base_schools()
     pub = published_data()
     sample = pick_sample(schools, a.limit, a.area, pub)
+    if a.offline_preflight:
+        assert len(pub) == 1811 and len(schools) == 1811, f'unexpected schools count: pub={len(pub)}, base={len(schools)}'
+        assert hasattr(harvest, 'parse_attachments') and hasattr(parse, 'parse_file')
+        print(f'OFFLINE_PREFLIGHT_OK: schools={len(pub)}, sample={len(sample)}, mode={"dry-run" if a.dry_run else "apply"}')
+        return
     man = json.load(open(man_path)) if os.path.exists(man_path) else {'schools': {}}
     man_schools = man.setdefault('schools', {})
 

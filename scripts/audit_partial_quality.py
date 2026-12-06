@@ -21,6 +21,9 @@ DATA = os.path.join(BASE, 'data')
 QA_DIR = os.path.join(BASE, 'build', 'qa')
 SPLIT_PATH = os.path.join(QA_DIR, 'sample_split.json')
 AUDIT_MD_PATH = os.path.join(QA_DIR, 'partial_sample_audit_100.md')
+FIXTURE_QA_DIR = os.path.join(BASE, 'tests', 'fixtures', 'qa')
+FIXTURE_SPLIT_PATH = os.path.join(FIXTURE_QA_DIR, 'sample_split.json')
+FIXTURE_AUDIT_MD_PATH = os.path.join(FIXTURE_QA_DIR, 'partial_sample_audit_100.md')
 
 ROMAN = {'Ⅰ': '1', 'Ⅱ': '2', 'Ⅲ': '3', 'Ⅳ': '4', 'Ⅴ': '5', 'Ⅵ': '6', 'ⅰ': '1', 'ⅱ': '2'}
 
@@ -187,13 +190,17 @@ def run(verify_only=False):
             all_schools.append((path, doc, sc))
 
     if verify_only:
-        assert os.path.exists(SPLIT_PATH), f'missing {SPLIT_PATH}'
-        assert os.path.exists(AUDIT_MD_PATH), f'missing {AUDIT_MD_PATH}'
-        split = json.load(open(SPLIT_PATH, encoding='utf-8'))
+        split_file = FIXTURE_SPLIT_PATH if os.path.exists(FIXTURE_SPLIT_PATH) else SPLIT_PATH
+        audit_file = FIXTURE_AUDIT_MD_PATH if os.path.exists(FIXTURE_AUDIT_MD_PATH) else AUDIT_MD_PATH
+        assert os.path.exists(split_file), f'missing {FIXTURE_SPLIT_PATH} or {SPLIT_PATH}'
+        assert os.path.exists(audit_file), f'missing {FIXTURE_AUDIT_MD_PATH} or {AUDIT_MD_PATH}'
+        split = json.load(open(split_file, encoding='utf-8'))
         dev_ids = set(split['dev_sample_ids'])
         hold_ids = set(split['qa_holdout_ids'])
         assert len(dev_ids) == 50 and len(hold_ids) == 50
         assert not (dev_ids & hold_ids), 'dev/holdout 겹침 발견'
+        all_ids = {sc['id'] for _, _, sc in all_schools}
+        assert dev_ids.issubset(all_ids) and hold_ids.issubset(all_ids), 'split UUID not in dataset'
         missing_cov = 0
         missing_grp = 0
         for _, _, sc in all_schools:
@@ -202,7 +209,7 @@ def run(verify_only=False):
             if sc.get('groupExtractionStatus') not in ('none_in_source', 'extracted', 'not_extracted'):
                 missing_grp += 1
         assert missing_cov == 0 and missing_grp == 0, f'missing_cov={missing_cov}, missing_grp={missing_grp}'
-        print(f'OK — W2-01 verified: {len(all_schools)} schools, statuses={dict(status_counts)}, split=50+50 disjoint')
+        print(f'OK — W2-01 verified: {len(all_schools)} schools, statuses={dict(status_counts)}, split=50+50 disjoint ({os.path.relpath(split_file, BASE).replace(chr(92), "/")})')
         return
 
     os.makedirs(QA_DIR, exist_ok=True)
@@ -215,8 +222,10 @@ def run(verify_only=False):
         'dev_samples': [{'id': s['id'], 'name': s['name'], 'area': s['area'], 'kind': s['kind']} for s in dev_list],
         'qa_holdout': [{'id': s['id'], 'name': s['name'], 'area': s['area'], 'kind': s['kind']} for s in holdout_list],
     }
-    with open(SPLIT_PATH, 'w', encoding='utf-8') as f:
-        json.dump(split_payload, f, ensure_ascii=False, indent=2)
+    for sp_path in (SPLIT_PATH, FIXTURE_SPLIT_PATH):
+        os.makedirs(os.path.dirname(sp_path), exist_ok=True)
+        with open(sp_path, 'w', encoding='utf-8') as f:
+            json.dump(split_payload, f, ensure_ascii=False, indent=2)
 
     docs_by_path = {}
     master_matched = 0
@@ -313,8 +322,11 @@ def run(verify_only=False):
         '- 3개 학년 또는 입학생 연도가 확인되지 않은 `partial` 교 및 일부 학년만 확인된 `verified` 23교(`completeness="partial"`)에서는 미발견 과목을 `not_offered_confirmed`로 단정하지 않고 `data_unavailable`로 처리한다.',
         '- 개발 표본 ID와 독립 검증 표본 ID의 교집합은 0건이다(`build/qa/sample_split.json`).',
     ])
-    with open(AUDIT_MD_PATH, 'w', encoding='utf-8') as f:
-        f.write('\n'.join(lines) + '\n')
+    audit_body = '\n'.join(lines) + '\n'
+    for md_path in (AUDIT_MD_PATH, FIXTURE_AUDIT_MD_PATH):
+        os.makedirs(os.path.dirname(md_path), exist_ok=True)
+        with open(md_path, 'w', encoding='utf-8') as f:
+            f.write(audit_body)
 
     print(f'W2-01 complete: {len(all_schools)} schools enriched; master matched {master_matched}/{total_subs}; cov={dict(cov_dist)}; grp={dict(grp_dist)}')
 
