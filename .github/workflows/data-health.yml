@@ -27,11 +27,19 @@ jobs:
         id: check
         continue-on-error: true
         run: |
+          set +e
+          rc=0
           python scripts/validate_policy.py
+          if [ $? -ne 0 ]; then rc=1; fi
           python scripts/build_subjects_master.py --verify
+          if [ $? -ne 0 ]; then rc=1; fi
           python scripts/validate_data_contract.py
+          if [ $? -ne 0 ]; then rc=1; fi
           python scripts/35_verify_remediation_links.py
+          if [ $? -ne 0 ]; then rc=1; fi
           python scripts/27_refresh.py --dry-run --year 2026 --limit 16 --budget 90
+          if [ $? -ne 0 ]; then rc=1; fi
+          exit $rc
       - name: Open approval issue on failure or detected changes (never auto-apply)
         if: steps.check.outcome == 'failure' || steps.check.outputs.changes_detected == 'true'
         uses: actions/github-script@v7
