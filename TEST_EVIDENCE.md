@@ -240,3 +240,37 @@
     - `test_perf_3g.py`: `index.html DCL=632ms / TTI=673ms (<=1500ms) / idle=2330ms`, `schools.html DCL=868ms / TTI=2123ms`, `planner.html DCL=835ms / TTI=2090ms`.
   - `python scripts/capture_inspection_pack.py` → `18` PNG + `build/qa/sample_report_a4.pdf` (`273KB`) 및 [02_schools_profile_desktop.png](build/shots/inspection/02_schools_profile_desktop.png)·[08_my_plan_report_desktop.png](build/shots/inspection/08_my_plan_report_desktop.png) 육안 점검 완료 (`18과목 개설확인` + `26과목 타 연도·학기 참고 이력` 분리 표출 확인).
   - `BLOCKED` 유지(사전 승인 필요): `W6-01` 외부 실사용자 시범운영, `W6-02` GitHub Pages 실배포, `W6-03` 운영 `--apply`.
+
+---
+
+## 10. V2.0 Beta GitHub Pages 배포 · 보안 감사 · 운영 URL 16개 기능 실검증 (2026-12-07 실측)
+
+- **배포 전 안전조치 & 단위·통합 검증**:
+  - `js/engines/match-engine.js` · `js/engines/constraint-engine.js`: `coverageScope` 누락, `sourceCoverageEvidence` 미충족, `versions[cy].st !== 'verified'`, fallback 코호트에서 절대 `not_offered_confirmed` 또는 `infeasible`을 도출하지 않도록 방어 강화(`test_match_engine.js` 47/47 PASS, `test_constraint_engine.js` 36/36 PASS).
+  - UI(`js/core/shell.js`, `index.html`, `guide.html`) 및 상담 보고서(`js/engines/report-engine.js`): `V2.0 Beta` 배지, 데이터 기준일(`2026-12-06`), 자동 추출 한계 및 학교·입학처 원문 확인 필요 안내 반영(`test_report_engine.js` 26/26 PASS).
+  - 배포 직전 `python tests/run_all.py` → **`ALL INTEGRATED CHECKS PASSED`** (37개 전수 스위트 PASS, `test_perf_3g` `index.html` TTI=`669ms`, `test_a11y_axe` 14/14 0 critical/serious, `test_print_crossbrowser` A4 PDF `316,956 bytes`).
+- **GitHub 저장소 연계 · 백업 · 공개 정적 자산 분리 · 보안 감사**:
+  - V1 롤백 기준점 확보: `0c60bdae131c04ac51c7059f2cf1f6dd7ba4807d`에 `backup/v1-pre-v2-beta` 브랜치 + `v1-pre-v2-beta` 태그 선행 푸시 (`1,811/1,811` 영구 UUID 및 학교명 100% 일치 확인).
+  - `release/v2.0-beta` (`130ce57`) 커밋 및 `main` `--no-ff` 병합 (`ed743a8`, 태그 `v2.0-beta`) 푸시.
+  - 보안 감사: staged 197개 tracked 파일·staged diff·전체 커밋 이력(`git log --all -S`) 기준 `NEIS_API_KEY` 0건(`GIT_SECURITY_AUDIT_PASS`, `HISTORY_SECRET_AUDIT_PASS`), `.env`/`build/`/`node_modules/`/`*.pdf` 비포함 확인.
+  - 공개 정적 자산 분리 배포(`scripts/build_pages_dist.py` → `gh-pages` orphan `dbba25db16e2dee01f5dd237540121263beef344`): 오직 7개 `*.html`, `css/`, `js/`, `data/`, `sitemap.xml`, `robots.txt`, `.nojekyll` 총 80개 파일만 `gh-pages`에 배포(`PAGES_DIST_OK: files=80, bytes=143337737, leak_count=0`)하고 GitHub Pages 소스를 `gh-pages` (`/`)로 전환 (`status: "built"`).
+- **운영 URL 16개 기능 라이브 검증 (`python scripts/verify_live_v2_beta.py --url https://kundeuk-cmyk.github.io/subject-compass-sample/`)**:
+  - **`LIVE_16_VERIFY_PROD_OK` (16/16 PASS)**:
+    1. 7페이지 HTTP 200 + `V2.0 Beta` 배지·기준일·메뉴 전환 PASS
+    2. 고교·대학 초성/키워드 검색(`ㅈㄷㄱ→중동고등학교`, `ㅅㅇㄷ→서울대학교`, `의예`) PASS
+    3. 고교 3개교 병렬 비교 테이블 (`th=4`) PASS
+    4. 입학년도별 편제표 (`휘문고등학교` Diff + 코호트 전환) PASS
+    5. 대학 권장 과목 매칭 (`중동고등학교×서울대 의예과`, 금지 어휘 0건) PASS
+    6. 동시 수강 가능성 분석 + `partial` 고교 비단정(`확인 불가`) 방어 PASS
+    7. 6학기 수강계획 자동 배치 + `174학점`·`국수영 81학점` 검증 PASS
+    8. 내신 5등급 시뮬레이션 (`5명 이하` 특수 규칙 + `5등급/9등급` 전환) PASS
+    9. 시나리오 저장·A/B 비교 (`2건`) PASS
+    10. NEIS 정적 데이터 표시 (`guide.html`, `schools.html` `7010238` 입학년도·학기 일치 vs 참고이력 구분) PASS
+    11. 운영 URL 브라우저 CORS `open.neis.go.kr` 실시간 연결·조회·`sessionStorage` 격리·삭제 PASS
+    12. 공유 URL 복원(새 컨텍스트 무손실 복원) PASS
+    13. 상담 보고서(`V2.0 Beta`·기준일·원문확인 포함) 및 A4 PDF 출력(`306,704 bytes`) PASS
+    14. 모바일 뷰포트(`360x800`) 7페이지 가로 오버플로 0건 + 하단 5탭/더보기 Popover PASS
+    15. 콘솔 오류·페이지 오류·앱 요청 오류 0건 PASS
+    16. 민감/개발 파일 HTTP 404 차단(`.env`, `.env.example`, `build/neis_cache/school_mapping.json`, `scripts/37_neis_timetable.py`, `tests/run_all.py`, `AGENTS.md` 모두 `404`) PASS
+  - 미완료/보류 유지: `W2-01` `IN_PROGRESS` (`FINAL_INDEPENDENT50 P=96.46%/R=89.33%`), `W6-01`(외부 실사용자 시범운영) · `W6-03`(연간 갱신 실 `--apply`) `BLOCKED`.
+  - 참고: `main` 푸시 시 GitHub Actions `ci-verify.yml` run `47665925420`은 `.gitignore` 대상인 `build/qa/sample_split.json` 미존재로 `audit_partial_quality.py --verify` 단계에서 실패 확인됨(운영 배포 `gh-pages`와는 별도).
