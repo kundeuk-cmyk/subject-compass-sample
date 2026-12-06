@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kundeuk-cmyk.github.io/subject-compass-sample/sitemap.xml

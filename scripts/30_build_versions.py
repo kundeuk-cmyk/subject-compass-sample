@@ -97,6 +97,9 @@ def clean(raw, dict_keys):
             g = str(v['group'])
             if re.fullmatch(r'T[1-3]-[12]-[가-힣·]{1,6}', g):
                 item['group'] = g
+        pk = v.get('pickLimit')
+        if isinstance(pk, int) and 0 < pk <= 20:
+            item['pickLimit'] = pk
         old = out.get(kk)
         if old:
             old['grades'] = sorted(set(old['grades']) | set(item['grades']))

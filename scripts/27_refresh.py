@@ -48,19 +48,32 @@ def published_data():
     idx_path = os.path.join(DATA, 'schools_index.json')
     slugs = {}
     if os.path.exists(idx_path):
-        meta = json.load(open(idx_path)).get('meta', {})
+        meta = json.load(open(idx_path, encoding='utf-8')).get('meta', {})
         slugs = meta.get('areaSlug') or {}
     for area, slug in slugs.items():
         p = os.path.join(DATA, 'schools', slug + '.json')
         if not os.path.exists(p):
             continue
-        for s in json.load(open(p)).get('schools', []):
+        for s in json.load(open(p, encoding='utf-8')).get('schools', []):
             out[s['id']] = s
     return out
 
 
 def base_schools():
-    return json.load(open(os.path.join(BUILD, 'schools_base_v4.json')))
+    p = os.path.join(BUILD, 'schools_base_v4.json')
+    if os.path.exists(p):
+        return json.load(open(p, encoding='utf-8'))
+    pub = published_data()
+    return [
+        {
+            'shlIdfCd': s['id'],
+            'name': s['name'],
+            'area': s.get('area', ''),
+            'district': s.get('district', ''),
+            'kind': s.get('kind', ''),
+        }
+        for s in pub.values()
+    ]
 
 
 def manifest_from_harvest(year, harvest_path=None):

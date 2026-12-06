@@ -1,0 +1,144 @@
+{
+  "schemaVersion": "2.0.0",
+  "policyVersion": "2026.2",
+  "generatedAt": "2026-12-06",
+  "systems": {
+    "5tier": {
+      "policyId": "KR-MOE-2022-GRADING-5TIER",
+      "version": "2025.1",
+      "effectiveFrom": "2025-03-01",
+      "applicableCohorts": ["2025", "2026", "2027"],
+      "label": "내신 5등급제 (2022 개정 교육과정)",
+      "tiers": [
+        { "tier": 1, "sharePct": 10, "cumPct": 10, "label": "1등급" },
+        { "tier": 2, "sharePct": 24, "cumPct": 34, "label": "2등급" },
+        { "tier": 3, "sharePct": 32, "cumPct": 66, "label": "3등급" },
+        { "tier": 4, "sharePct": 24, "cumPct": 90, "label": "4등급" },
+        { "tier": 5, "sharePct": 10, "cumPct": 100, "label": "5등급" }
+      ],
+      "roundingRule": "수강자 수 × 등급별 누적비율의 소수 첫째 자리에서 반올림(round half away from zero 기준 참고). 동석차는 중간석차 = 석차 + (동석차 인원 - 1) / 2 적용 후 누적 인원 구간 배정.",
+      "smallClassThreshold": 5,
+      "smallClassRule": {
+        "mode": "school_choice_rank_or_dot",
+        "summary": "수강자 수 5명 이하 과목은 원점수·과목평균·성취도·분포비율·수강자수를 정상 입력하되, '석차등급'란에는 '석차등급' 또는 'ㆍ' 중 학교가 선택 입력(동일 입학년도 내 동일 과목은 한 가지 방법으로 통일).",
+        "clause": "학교생활기록 작성 및 관리지침(교육부훈령) 제15조 제10항"
+      },
+      "retroactiveRule": "2025학년도 고1부터 전 학년 순차 적용",
+      "source": {
+        "document": "학교생활기록 작성 및 관리지침(교육부훈령) 제15조 및 별표 9",
+        "clause": "제15조(교과학습발달상황) 제4항·제10항 및 별표 9(교과학습발달상황 평가 및 관리)",
+        "pageOrSection": "2025·2026 학교생활기록부 기재요령",
+        "url": "https://www.moe.go.kr",
+        "verifiedAt": "2026-12-06"
+      }
+    },
+    "9tier": {
+      "policyId": "KR-MOE-2015-GRADING-9TIER",
+      "version": "2015.1",
+      "effectiveFrom": "2018-03-01",
+      "applicableCohorts": ["2024"],
+      "label": "내신 9등급제 (2015 개정 교육과정 참고용)",
+      "tiers": [
+        { "tier": 1, "sharePct": 4, "cumPct": 4, "label": "1등급" },
+        { "tier": 2, "sharePct": 7, "cumPct": 11, "label": "2등급" },
+        { "tier": 3, "sharePct": 12, "cumPct": 23, "label": "3등급" },
+        { "tier": 4, "sharePct": 17, "cumPct": 40, "label": "4등급" },
+        { "tier": 5, "sharePct": 20, "cumPct": 60, "label": "5등급" },
+        { "tier": 6, "sharePct": 17, "cumPct": 77, "label": "6등급" },
+        { "tier": 7, "sharePct": 12, "cumPct": 89, "label": "7등급" },
+        { "tier": 8, "sharePct": 7, "cumPct": 96, "label": "8등급" },
+        { "tier": 9, "sharePct": 4, "cumPct": 100, "label": "9등급" }
+      ],
+      "smallClassThreshold": 13,
+      "smallClassRule": {
+        "mode": "school_choice_rank_or_dot",
+        "summary": "2015 개정(9등급제)에서는 수강자 수 13명 이하 과목에 대해 '석차등급' 또는 'ㆍ' 선택 입력(진로선택 과목은 성취도 A·B·C만 산출).",
+        "clause": "학교생활기록 작성 및 관리지침(구 9등급제 적용 학년)"
+      },
+      "retroactiveRule": "2024학년도 입학생까지 적용",
+      "source": {
+        "document": "학교생활기록 작성 및 관리지침(교육부훈령) 별표 9",
+        "clause": "2015 개정 교육과정 적용 학년 성적 산출 기준",
+        "pageOrSection": "2024~2026 기재요령 2015 개정 적용분",
+        "url": "https://www.moe.go.kr",
+        "verifiedAt": "2026-12-06"
+      }
+    }
+  },
+  "subjectGradingRules": [
+    {
+      "ruleId": "KR-MOE-2025-COMMON-GENERAL-CAREER",
+      "label": "공통(과학탐구실험 제외)·일반·진로·일반 융합선택",
+      "achievementScale": "5단계 (A·B·C·D·E)",
+      "rankGrade": "5등급 산출 (1~5등급 병기)",
+      "isRankComputed": true,
+      "note": "단, 수강자 5명 이하인 경우 학교 학업성적관리규정에 따라 '석차등급' 또는 'ㆍ' 선택 통일 기재.",
+      "source": { "document": "학교생활기록 작성 및 관리지침", "clause": "제15조 제4항·제10항 및 별표 9", "pageOrSection": "보통교과 성적 산출", "url": "https://www.moe.go.kr", "verifiedAt": "2026-12-06" }
+    },
+    {
+      "ruleId": "KR-MOE-2025-FUSION9-NO-RANK",
+      "label": "사회·과학 융합선택 지정 9과목",
+      "achievementScale": "5단계 (A·B·C·D·E)",
+      "rankGrade": "석차등급 미산출 (절대평가)",
+      "isRankComputed": false,
+      "subjectNames": [
+        "여행지리", "역사로 탐구하는 현대 세계", "사회문제 탐구",
+        "금융과 경제생활", "윤리문제 탐구", "기후변화와 지속가능한 세계",
+        "과학의 역사와 문화", "기후변화와 환경생태", "융합과학 탐구"
+      ],
+      "serviceSubjectIds": [
+        "SC-2022-SOC-FUS-TRAVEL", "SC-2022-SOC-FUS-HISTMOD", "SC-2022-SOC-FUS-SOCPROB",
+        "SC-2022-SOC-FUS-FINANCE", "SC-2022-SOC-FUS-ETHICSPROB", "SC-2022-SOC-FUS-CLIMATESOC",
+        "SC-2022-SCI-FUS-HISTCULT", "SC-2022-SCI-FUS-CLIMATEECO", "SC-2022-SCI-FUS-CONVERGE"
+      ],
+      "note": "사회 6과목·과학 3과목 총 9개 융합선택 과목은 성취도 5단계만 산출하고 석차등급을 산출하지 않음.",
+      "source": { "document": "학교생활기록 작성 및 관리지침 및 2028 대입제도 개편안", "clause": "제15조 제4항 관련 사회·과학 융합선택 9과목 석차등급 미산출", "pageOrSection": "2025 기재요령", "url": "https://www.moe.go.kr", "verifiedAt": "2026-12-06" }
+    },
+    {
+      "ruleId": "KR-MOE-2025-SCI-EXP-NO-RANK",
+      "label": "과학탐구실험 (과학탐구실험1·2)",
+      "achievementScale": "3단계 (A·B·C)",
+      "rankGrade": "석차등급 미산출",
+      "isRankComputed": false,
+      "subjectNames": ["과학탐구실험1", "과학탐구실험2", "과학탐구실험"],
+      "note": "교과·과목·학점·성취도(3단계)만 입력하며 원점수/과목평균/수강자수/석차등급 미기재.",
+      "source": { "document": "학교생활기록 작성 및 관리지침", "clause": "제15조 제4항 제2호", "pageOrSection": "과학탐구실험 성적 처리", "url": "https://www.moe.go.kr", "verifiedAt": "2026-12-06" }
+    },
+    {
+      "ruleId": "KR-MOE-2025-PE-ART-NO-RANK",
+      "label": "체육·예술 교과(군) (보통교과)",
+      "achievementScale": "3단계 (A·B·C)",
+      "rankGrade": "석차등급 미산출",
+      "isRankComputed": false,
+      "note": "특수목적고(체고·예고) 등 전문교과 편성 예외 외 일반 보통교과 체육·예술은 3단계 성취도만 기재.",
+      "source": { "document": "학교생활기록 작성 및 관리지침", "clause": "제15조 제4항 제3호", "pageOrSection": "체육·예술 교과 평가", "url": "https://www.moe.go.kr", "verifiedAt": "2026-12-06" }
+    },
+    {
+      "ruleId": "KR-MOE-2025-LIBERAL-P",
+      "label": "교양 교과(군)",
+      "achievementScale": "미적용 · 이수여부(P)",
+      "rankGrade": "석차등급 미산출",
+      "isRankComputed": false,
+      "note": "교과·과목·학점·이수여부('P')만 입력.",
+      "source": { "document": "학교생활기록 작성 및 관리지침", "clause": "제15조 제4항 제4호", "pageOrSection": "교양 교과 평가", "url": "https://www.moe.go.kr", "verifiedAt": "2026-12-06" }
+    },
+    {
+      "ruleId": "KR-MOE-2025-JOINT-ONLINE",
+      "label": "공동교육과정 및 온라인학교 개설 과목",
+      "achievementScale": "원점수·과목평균·성취도 산출 (과목 유형에 따름)",
+      "rankGrade": "석차등급 미기재 ('ㆍ' 입력)",
+      "isRankComputed": false,
+      "note": "고등학교에서 공동교육과정 및 온라인학교 개설 과목으로 이수한 경우 성적은 산출하되 '석차등급'란에는 'ㆍ' 입력.",
+      "source": { "document": "학교생활기록 작성 및 관리지침(교육부훈령)", "clause": "제15조 공동교육과정 및 온라인학교 성적 처리", "pageOrSection": "제15조 본문 및 별표 9", "url": "https://www.moe.go.kr", "verifiedAt": "2026-12-06" }
+    },
+    {
+      "ruleId": "KR-MOE-2025-OUT-SCHOOL",
+      "label": "학교 밖 교육 (지역대학 연계 등)",
+      "achievementScale": "미산출 ('ㆍ' 일괄 입력)",
+      "rankGrade": "석차등급 미기재 ('ㆍ' 입력)",
+      "isRankComputed": false,
+      "note": "지역사회·대학 연계 학교 밖 교육으로 이수한 과목은 성적 항목(원점수·성취도·석차등급 등)에 'ㆍ' 입력 및 학점·객관적 학습내용 기재.",
+      "source": { "document": "학교생활기록 작성 및 관리지침(교육부훈령)", "clause": "제15조 제5항(학교 밖 교육)", "pageOrSection": "학교 밖 교육 성적 처리", "url": "https://www.moe.go.kr", "verifiedAt": "2026-12-06" }
+    }
+  ]
+}

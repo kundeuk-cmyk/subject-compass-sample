@@ -1,0 +1,67 @@
+:root {
+  /* Light editorial neutral surface palette (WCAG AA >= 4.5:1) */
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-subtle: #f1f5f9;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  --ink: #0f172a;
+  --ink-secondary: #334155;
+  --ink-muted: #475569;
+
+  /* Restrained accent: cobalt blue */
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --accent-soft: #eff6ff;
+  --accent-border: #bfdbfe;
+
+  /* 6-state semantic badges (high contrast on light bg) */
+  --st-offered-bg: #ecfdf5;
+  --st-offered-ink: #065f46;
+  --st-offered-bd: #a7f3d0;
+
+  --st-cond-bg: #fffbeb;
+  --st-cond-ink: #92400e;
+  --st-cond-bd: #fde68a;
+
+  --st-missing-bg: #fef2f2;
+  --st-missing-ink: #991b1b;
+  --st-missing-bd: #fecaca;
+
+  --st-unavail-bg: #f1f5f9;
+  --st-unavail-ink: #334155;
+  --st-unavail-bd: #cbd5e1;
+
+  --st-actual-bg: #eef2ff;
+  --st-actual-ink: #3730a3;
+  --st-actual-bd: #c7d2fe;
+
+  --st-remedy-bg: #f0f9ff;
+  --st-remedy-ink: #075985;
+  --st-remedy-bd: #bae6fd;
+
+  /* Type scale */
+  --font-sans: "Pretendard Variable", "Pretendard", "Noto Sans KR", "Malgun Gothic", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "Consolas", monospace;
+
+  --text-xs: 0.8125rem;  /* 13px floor for small labels/badges */
+  --text-sm: 0.875rem;   /* 14px */
+  --text-base: 1rem;     /* 16px */
+  --text-lg: 1.125rem;   /* 18px */
+  --text-xl: 1.375rem;   /* 22px */
+  --text-2xl: 1.75rem;   /* 28px */
+
+  /* Radii & Shadows */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.1), 0 4px 10px -6px rgba(15, 23, 42, 0.06);
+
+  /* Layout */
+  --container-max: 1200px;
+  --header-h: 62px;
+  --bottom-bar-h: 64px;
+}

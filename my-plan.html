@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>나의 계획 · 시나리오 · 상담 보고서 — 과목나침반</title>
+  <link rel="canonical" href="https://kundeuk-cmyk.github.io/subject-compass-sample/my-plan.html">
+  <meta name="description" content="진로별 최대 10개 수강계획 시나리오 저장·복제·비교, 외부 LLM 없이 생성하는 상담 보고서(A4 인쇄·Markdown·공유 링크), 로컬 전용 메모 및 세션 API 설정을 관리합니다.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="나의 계획 · 시나리오 · 상담 보고서 — 과목나침반">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "나의 계획 — 과목나침반",
+    "description": "다중 진로 시나리오 관리, 비LLM 상담 보고서 스튜디오, 로컬 메모 및 세션 설정"
+  }
+  </script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <main id="mainContent" class="page-main stack">
+    <section class="page-hero no-print">
+      <h1>나의 계획 · 시나리오 비교 및 상담 보고서</h1>
+      <p class="hero-desc">진로별 시나리오를 최대 10개까지 보관·비교하고, 외부 유료 API 없이 즉시 상담 보고서를 작성·인쇄·공유합니다. 상담 메모와 API 키는 외부로 유출되지 않습니다.</p>
+    </section>
+
+    <section class="split-grid no-print">
+      <div class="card stack">
+        <div class="card-header" style="margin-bottom:0">
+          <h2 class="card-title">저장된 진로 시나리오 (최대 10개)</h2>
+          <button type="button" id="btnSaveCurAsNew" class="btn btn-sm btn-primary">현재 설계 새로 저장</button>
+        </div>
+        <div id="scenarioListBox" class="stack"></div>
+
+        <hr style="border:0;border-top:1px solid var(--border);width:100%">
+        <h3 style="margin:0">2개 시나리오 병렬 비교</h3>
+        <div class="cols-2">
+          <select id="cmpScnA" class="select" aria-label="비교 기준 시나리오 A"></select>
+          <select id="cmpScnB" class="select" aria-label="비교 대상 시나리오 B"></select>
+        </div>
+        <div id="scenarioCompareOut"></div>
+      </div>
+
+      <div class="card stack">
+        <div class="card-header" style="margin-bottom:0">
+          <h2 class="card-title">로컬 상담 메모 · 설정 (보안 경계)</h2>
+          <span class="badge badge-unavail">공유 URL · LLM 미포함</span>
+        </div>
+        <div class="field">
+          <label for="localMemoInput">상담 메모 (현재 브라우저 로컬 저장소 전용)</label>
+          <textarea id="localMemoInput" class="textarea" placeholder="학생 질문, 학교 확인 필요 사항 등을 메모하세요. 공유 링크 생성 시 자동 제외됩니다."></textarea>
+        </div>
+        <div class="row">
+          <button type="button" id="btnSaveMemo" class="btn btn-sm btn-soft">메모 저장</button>
+          <button type="button" id="btnOpenAiBriefing" class="btn btn-sm">선택적 AI 요약 (동의 필요)</button>
+        </div>
+
+        <hr style="border:0;border-top:1px solid var(--border);width:100%">
+        <h3 style="margin:0">세션 API 키 및 설정 백업</h3>
+        <p class="muted" style="margin:0">API 키는 <code>sessionStorage</code>에만 보관되며 설정 JSON 내보내기와 공유 URL에 절대 포함되지 않습니다. AI 브리핑 실행 시에만 브라우저에서 사용자가 선택한 LLM 제공자로 직접 전송됩니다.</p>
+        <div class="cols-2">
+          <div class="field">
+            <label for="setLlmProvider">LLM 제공자 (선택)</label>
+            <select id="setLlmProvider" class="select">
+              <option value="none">사용 안 함 (오프라인 보고서만)</option>
+              <option value="openai">OpenAI</option>
+              <option value="gemini">Google Gemini</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="setLlmKey">세션 API 키</label>
+            <input id="setLlmKey" class="input" type="password" placeholder="브라우저 탭 닫기 시 자동 삭제" autocomplete="off">
+          </div>
+        </div>
+        <div class="row">
+          <button type="button" id="btnSaveSessionKey" class="btn btn-sm btn-soft">세션 키 저장</button>
+          <button type="button" id="btnClearSessionKey" class="btn btn-sm">세션 키 지우기</button>
+          <button type="button" id="btnExportSettings" class="btn btn-sm">설정 JSON 내보내기</button>
+          <label class="btn btn-sm" style="margin:0">설정 불러오기<input id="inpImportSettings" type="file" accept=".json,application/json" class="sr-only"></label>
+          <button type="button" id="btnOpenResetAll" class="btn btn-sm btn-danger">전체 로컬 데이터 초기화</button>
+        </div>
+        <div id="shareUrlPreview" class="banner banner-info" hidden></div>
+      </div>
+    </section>
+
+    <section class="card stack">
+      <div class="card-header no-print" style="margin-bottom:0">
+        <div>
+          <h2 class="card-title">비LLM 상담 보고서 스튜디오</h2>
+          <span class="muted">외부 API 호출 없이 공시·입학처·정책 원문 데이터로 결정적 생성</span>
+        </div>
+        <div class="row">
+          <button type="button" id="btnPrintReport" class="btn btn-sm btn-primary">A4 인쇄 / PDF</button>
+          <button type="button" id="btnCopyMd" class="btn btn-sm btn-soft">Markdown 복사</button>
+          <button type="button" id="btnCopyText" class="btn btn-sm">텍스트 복사</button>
+          <button type="button" id="btnGenShareUrl" class="btn btn-sm">무손실 공유 URL 생성</button>
+          <button type="button" id="btnShareShortReport" class="btn btn-sm btn-soft">단축 URL · Web Share</button>
+        </div>
+      </div>
+      <div id="reportSectionToggles" class="row no-print" style="font-size:0.85rem">
+        <span class="muted">표시 섹션:</span>
+        <label class="row" style="gap:0.25rem"><input type="checkbox" data-rsec="1" checked> 1. 대상 고등학교</label>
+        <label class="row" style="gap:0.25rem"><input type="checkbox" data-rsec="2" checked> 2. 모집단위 대조</label>
+        <label class="row" style="gap:0.25rem"><input type="checkbox" data-rsec="3" checked> 3. 미확인·확인불가</label>
+        <label class="row" style="gap:0.25rem"><input type="checkbox" data-rsec="4" checked> 4. 동시수강·학점</label>
+        <label class="row" style="gap:0.25rem"><input type="checkbox" data-rsec="5" checked> 5. 보완 경로</label>
+      </div>
+      <div id="reportStudioBody"></div>
+    </section>
+  </main>
+
+  <dialog id="renameScenarioDialog" class="v2-dialog" aria-labelledby="renameDlgTitle">
+    <div class="dialog-head">
+      <h2 id="renameDlgTitle" style="margin:0;font-size:1.125rem">시나리오 이름 변경</h2>
+      <button type="button" class="btn btn-sm" id="btnCloseRenameDlg" aria-label="창 닫기">×</button>
+    </div>
+    <div class="dialog-body stack">
+      <div class="field">
+        <label for="inpRenameTitle">새 시나리오 이름</label>
+        <input id="inpRenameTitle" class="input" type="text" maxlength="60" placeholder="예: 중동고 서울대 의예 1안">
+      </div>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" id="btnConfirmRename" class="btn btn-primary">저장</button>
+      <button type="button" id="btnCancelRenameDlg" class="btn">취소</button>
+    </div>
+  </dialog>
+
+  <dialog id="resetAllDialog" class="v2-dialog" aria-labelledby="resetAllTitle">
+    <div class="dialog-head">
+      <h2 id="resetAllTitle" style="margin:0;font-size:1.125rem">전체 로컬 데이터 초기화</h2>
+      <button type="button" class="btn btn-sm" id="btnCloseResetDlg" aria-label="창 닫기">×</button>
+    </div>
+    <div class="dialog-body stack">
+      <div class="banner banner-warn">현재 브라우저에 저장된 선택 학교·목표 학과·시나리오·상담 메모·즐겨찾기·최근 조회 이력 및 세션 API 키·PDF 업로드 데이터를 모두 삭제합니다.</div>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" id="btnConfirmResetAll" class="btn btn-danger">전체 초기화 실행</button>
+      <button type="button" id="btnCancelResetDlg" class="btn">취소</button>
+    </div>
+  </dialog>
+
+  <dialog id="aiBriefingDialog" class="v2-dialog" aria-labelledby="aiDlgTitle">
+    <div class="dialog-head">
+      <h2 id="aiDlgTitle" style="margin:0;font-size:1.125rem">선택적 LLM 상담 브리핑 (명시적 동의 게이트)</h2>
+      <button type="button" class="btn btn-sm" id="btnCloseAiDlg" aria-label="창 닫기">×</button>
+    </div>
+    <div class="dialog-body stack">
+      <div class="banner banner-info">구조화된 FACTS(학교·과목·수치)만 외부 LLM으로 전송하며, 상담 메모와 자유 텍스트는 자동 제거됩니다.</div>
+      <label class="row" style="align-items:flex-start">
+        <input type="checkbox" id="chkAiConsent" style="width:18px;height:18px;margin-top:2px">
+        <span>선택한 고교·모집단위 과목 데이터를 본인이 입력한 세션 API 키로 외부 LLM에 전송하는 데 동의합니다.</span>
+      </label>
+      <div id="aiBriefingOut" class="banner">동의 체크 후 ‘요약 생성’을 누르세요.</div>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" id="btnRunAiBriefing" class="btn btn-primary" disabled>요약 생성</button>
+      <button type="button" id="btnCancelAiDlg" class="btn">닫기</button>
+    </div>
+  </dialog>
+
+  <nav id="mobileNav"></nav>
+  <footer id="siteFooter"></footer>
+
+  <script src="js/engines/policy-engine.js"></script>
+  <script src="js/engines/match-engine.js"></script>
+  <script src="js/engines/constraint-engine.js"></script>
+  <script src="js/engines/grade-engine.js"></script>
+  <script src="js/engines/remediation-engine.js"></script>
+  <script src="js/engines/report-engine.js"></script>
+  <script src="js/core/store.js"></script>
+  <script src="js/core/data-loader.js"></script>
+  <script src="js/core/url-codec.js"></script>
+  <script src="js/core/shell.js"></script>
+  <script src="js/services/ai-briefing.js"></script>
+  <script src="js/pages/my-plan.js"></script>
+</body>
+</html>

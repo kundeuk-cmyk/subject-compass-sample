@@ -31,16 +31,8 @@ def _records(stream):
 
 
 def _para_text(payload):
-    out = []
-    i, n = 0, len(payload)
-    while i + 1 < n:
-        ch = struct.unpack('<H', payload[i:i + 2])[0]
-        i += 2
-        if ch < 32:
-            if ch in (1, 2, 3, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23):
-                continue
-        out.append(chr(ch))
-    return ''.join(out)
+    from hwp_native import clean_para_text
+    return clean_para_text(payload)
 
 
 def extract(path):

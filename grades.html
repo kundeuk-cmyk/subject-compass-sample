@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>내신 5등급제 시뮬레이션 · 성적 산출 규칙 — 과목나침반</title>
+  <link rel="canonical" href="https://kundeuk-cmyk.github.io/subject-compass-sample/grades.html">
+  <meta name="description" content="2022 개정 교육과정 내신 5등급제(10/24/32/24/10%)와 9등급제 구간 계산, 동석차 중간석차, 수강자 5명 이하 학교 선택 기재 규칙, 과목별 등급 산출 여부를 제공합니다.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="내신 5등급제 시뮬레이션 — 과목나침반">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "내신 시뮬레이션 — 과목나침반",
+    "description": "5등급·9등급 경계, 중간석차, 수강자 5명 이하 규칙 및 과목별 성적 산출 기준"
+  }
+  </script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <main id="mainContent" class="page-main stack">
+    <section class="page-hero">
+      <h1>내신 5등급제 시뮬레이션 · 과목별 등급 산출 규칙</h1>
+      <p class="hero-desc">교육부훈령 「학교생활기록 작성 및 관리지침」 제15조·별표 9 원문 기준으로 수강자 수별 등급 인원 경계, 동석차 중간석차, 소인수 과목(5명 이하) 규정을 계산합니다.</p>
+    </section>
+
+    <section class="split-grid">
+      <div class="card stack">
+        <div class="card-header" style="margin-bottom:0">
+          <h2 class="card-title">등급 경계 및 중간석차 계산기</h2>
+          <div class="row">
+            <label for="grSystem" class="sr-only">등급제 선택</label>
+            <select id="grSystem" class="select" style="width:auto">
+              <option value="5tier" selected>내신 5등급제 (2025 입학생~)</option>
+              <option value="9tier">내신 9등급제 (2024 이전 참고)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="cols-3">
+          <div class="field">
+            <label for="grCount">수강자 수 (명)</label>
+            <input id="grCount" class="input" type="number" min="1" max="1000" value="120">
+          </div>
+          <div class="field">
+            <label for="grRank">본인 석차 (등)</label>
+            <input id="grRank" class="input" type="number" min="1" max="1000" value="12">
+          </div>
+          <div class="field">
+            <label for="grTies">동석차 인원 (명)</label>
+            <input id="grTies" class="input" type="number" min="1" max="500" value="1">
+          </div>
+        </div>
+
+        <div id="grSmallClassBanner" class="banner banner-warn" hidden></div>
+        <div id="grEvalResult" class="banner banner-info"></div>
+        <div id="grBoundaryTable"></div>
+      </div>
+
+      <div class="card stack">
+        <div class="card-header" style="margin-bottom:0">
+          <h2 class="card-title">학교 규모(수강자 수)별 등급 인원 병렬 비교</h2>
+          <span class="muted">점수·손익 판정 미제공</span>
+        </div>
+        <div class="cols-3">
+          <div class="field"><label for="pool1">A 규모 (명)</label><input id="pool1" class="input" type="number" min="1" value="5"></div>
+          <div class="field"><label for="pool2">B 규모 (명)</label><input id="pool2" class="input" type="number" min="1" value="120"></div>
+          <div class="field"><label for="pool3">C 규모 (명)</label><input id="pool3" class="input" type="number" min="1" value="300"></div>
+        </div>
+        <div id="grPoolCompare"></div>
+      </div>
+    </section>
+
+    <section class="card stack">
+      <div class="card-header" style="margin-bottom:0">
+        <h2 class="card-title">과목별 성취도·석차등급 산출 규칙 검색</h2>
+        <span class="muted">융합선택 9과목 · 과학탐구실험 · 체예 · 교양 · 공동/온라인 반영</span>
+      </div>
+      <div class="field" style="max-width:420px">
+        <label for="grSubjSearch">과목명 또는 개설 방식 검색</label>
+        <input id="grSubjSearch" class="input" type="search" placeholder="예: 여행지리, 과학탐구실험1, 미적분Ⅱ, 공동교육과정">
+      </div>
+      <div id="grRuleLookupOut" class="banner"></div>
+      <div id="grAllRulesTable"></div>
+    </section>
+  </main>
+
+  <nav id="mobileNav"></nav>
+  <footer id="siteFooter"></footer>
+
+  <script src="js/engines/policy-engine.js"></script>
+  <script src="js/engines/grade-engine.js"></script>
+  <script src="js/core/store.js"></script>
+  <script src="js/core/data-loader.js"></script>
+  <script src="js/core/shell.js"></script>
+  <script src="js/pages/grades.js"></script>
+</body>
+</html>

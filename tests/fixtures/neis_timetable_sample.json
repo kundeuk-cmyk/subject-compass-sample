@@ -1,0 +1,54 @@
+{
+  "hisTimetable": [
+    {
+      "head": [
+        { "list_total_count": 4 },
+        { "RESULT": { "CODE": "INFO-000", "MESSAGE": "정상 처리되었습니다." } }
+      ]
+    },
+    {
+      "row": [
+        {
+          "ATPT_OFCDC_SC_CODE": "B10",
+          "SD_SCHUL_CODE": "7010057",
+          "SCHUL_NM": "경기고등학교",
+          "AY": "2026",
+          "SEM": "1",
+          "GRADE": "2",
+          "ITRT_CNTNT": "미적분Ⅰ",
+          "ALL_TI_YMD": "20260309"
+        },
+        {
+          "ATPT_OFCDC_SC_CODE": "B10",
+          "SD_SCHUL_CODE": "7010057",
+          "SCHUL_NM": "경기고등학교",
+          "AY": "2026",
+          "SEM": "1",
+          "GRADE": "2",
+          "ITRT_CNTNT": "물리학",
+          "ALL_TI_YMD": "20260309"
+        },
+        {
+          "ATPT_OFCDC_SC_CODE": "B10",
+          "SD_SCHUL_CODE": "7010057",
+          "SCHUL_NM": "경기고등학교",
+          "AY": "2026",
+          "SEM": "1",
+          "GRADE": "3",
+          "ITRT_CNTNT": "미적분Ⅱ",
+          "ALL_TI_YMD": "20260309"
+        },
+        {
+          "ATPT_OFCDC_SC_CODE": "B10",
+          "SD_SCHUL_CODE": "7010057",
+          "SCHUL_NM": "경기고등학교",
+          "AY": "2026",
+          "SEM": "1",
+          "GRADE": "3",
+          "ITRT_CNTNT": "기하",
+          "ALL_TI_YMD": "20260309"
+        }
+      ]
+    }
+  ]
+}

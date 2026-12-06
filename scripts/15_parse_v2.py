@@ -86,23 +86,15 @@ def fix_vocab(txt, cands):
 
 def fix_name(name):
     nm = re.sub(r'\s+', ' ', name or '').strip(' .·-–"\'”’`[](){}[]')
-    nm = nm.replace('용합', '융합')
+    nm = nm.replace('용합', '융합').replace('확율', '확률')
     if not nm:
         return nm
+    if subjectdict.is_known(nm):
+        return subjectdict.DICT_KEYS[subjectdict.key_of(nm)]
     off = official_subjects()
     k = p03.key_of(nm)
     if k in off:
         return off[k]
-    if 2 <= len(nm) <= 12 and len(k) >= 4:
-        best, bd = None, 3
-        for ok, onm in off.items():
-            if abs(len(ok) - len(k)) > 1:
-                continue
-            d = sum(1 for a, b in zip(k, ok) if a != b) + abs(len(k) - len(ok))
-            if d < bd:
-                best, bd = onm, d
-        if bd == 1:
-            return best
     return nm
 
 
@@ -125,11 +117,26 @@ def clean_subject(text, typ=''):
         if t2 == t:
             break
         t = t2
-    parts = t.split()
-    if len(parts) > 1 and parts[0] in TYPE_WORDS:
-        if not typ:
-            typ = parts[0]
-        t = ' '.join(parts[1:])
+    PREFIX_GROUPS = {'국어', '수학', '영어', '사회', '과학', '체육', '예술', '기술·가정', '기술가정', '제2외국어', '한국사'}
+    while True:
+        t_clean = re.sub(r'^(?:\(역사\s*|/도덕\s*|포함\)\s*|/진로\s+|/융합\s+|과목군\d+\s+|선택\s+|필수\s+)', '', t).strip()
+        if t_clean != t and len(re.sub(r'[\d\s.\-]', '', t_clean)) >= 2:
+            t = t_clean
+            continue
+        parts = t.split()
+        if len(parts) > 1 and parts[0].lstrip('/') in TYPE_WORDS:
+            if not typ:
+                typ = parts[0].lstrip('/')
+            cand = ' '.join(parts[1:]).strip()
+            if len(re.sub(r'[\d\s.\-]', '', cand)) >= 2:
+                t = cand
+                continue
+        if len(parts) > 1 and parts[0] in PREFIX_GROUPS:
+            cand = ' '.join(parts[1:]).strip()
+            if len(re.sub(r'[\d\s.\-]', '', cand)) >= 2:
+                t = cand
+                continue
+        break
     return t, typ
 
 
@@ -177,7 +184,28 @@ def expand_merged(rows):
 def rows_to_subjects(rows):
     subs = {}
     known = official_subjects()
-    rows = expand_merged(rows)
+    expanded_pre = []
+    for r in rows:
+        raw_nm = str(r.get('subject') or '')
+        m_pick = re.search(r'\[\s*택\s*(\d+)\s*\]|\(\s*택\s*(\d+)\s*\)|택\s*\(\s*(\d+)\s*\)', raw_nm)
+        r_cur = dict(r)
+        if m_pick:
+            pv = next((int(g) for g in m_pick.groups() if g), None)
+            if pv and not r_cur.get('pickLimit'):
+                r_cur['pickLimit'] = pv
+            r_cur['conditional'] = True
+            raw_nm = re.sub(r'\s*(?:\[\s*택\s*\d+\s*\]|\(\s*택\s*\d+\s*\)|택\s*\(\s*\d+\s*\))\s*', ' ', raw_nm)
+        raw_nm = re.sub(r'(?:\s+\d+(?:\.\d+)?)+\s*$', '', raw_nm).strip()
+        if any(sep in raw_nm for sep in ('/', '↔', ',')):
+            parts = curriculum._expand_cell_subjects(raw_nm)
+            if len(parts) >= 2:
+                if len(parts) >= 2 and ('/' in raw_nm or '↔' in raw_nm):
+                    r_cur['conditional'] = True
+                for p in parts:
+                    expanded_pre.append(dict(r_cur, subject=p))
+                continue
+        expanded_pre.append(dict(r_cur, subject=raw_nm))
+    rows = expand_merged(expanded_pre)
     for r in rows:
         _nm, _typ = clean_subject(r['subject'], r.get('type', ''))
         r = dict(r, subject=strip_type_suffix(_nm, known), type=_typ)
@@ -193,8 +221,15 @@ def rows_to_subjects(rows):
                 terms.add(f'{SEM_GRADE[i]}-{SEM_TERM[i]}')
         credit = r.get('credit')
         if not credit:
-            cr = [v for v in (r.get('credits') or []) if v]
+            cr = [v for v in (r.get('credits') or []) if isinstance(v, (int, float)) and 0 < v <= 12]
             credit = max(cr) if cr else None
+        if not credit and r.get('layout') != 'block':
+            sn = [v for v in (r.get('sems') or []) if isinstance(v, (int, float)) and 0 < v <= 12]
+            if sn:
+                credit = max(sn)
+        pick_lim = r.get('pickLimit')
+        src_page = r.get('sourcePage')
+        row_ref = r.get('rowRef')
         rec = subs.get(k)
         if rec:
             rec['grades'] = sorted(set(rec['grades']) | grades)
@@ -204,6 +239,12 @@ def rows_to_subjects(rows):
                 rec['credit'] = credit
             if r.get('group') and not rec.get('group'):
                 rec['group'] = r['group']
+            if pick_lim and not rec.get('pickLimit'):
+                rec['pickLimit'] = pick_lim
+            if src_page and not rec.get('sourcePage'):
+                rec['sourcePage'] = src_page
+            if row_ref and not rec.get('rowRef'):
+                rec['rowRef'] = row_ref
         else:
             subs[k] = {'name': nm, 'grades': sorted(grades), 'terms': sorted(terms),
                        'conditional': bool(r.get('conditional')),
@@ -213,6 +254,12 @@ def rows_to_subjects(rows):
                 subs[k]['credit'] = credit
             if r.get('group'):
                 subs[k]['group'] = r['group']
+            if pick_lim:
+                subs[k]['pickLimit'] = pick_lim
+            if src_page:
+                subs[k]['sourcePage'] = src_page
+            if row_ref:
+                subs[k]['rowRef'] = row_ref
     return subs
 
 
@@ -220,22 +267,25 @@ def cohort_from_text(txt):
     if not txt:
         return None
     tail = txt[-400:]
-    pat = r'(20\d\d)\s*학년도?\s*(?:입학|신입생)'
+    pat = r'(20\d\d)\s*(?:학년도?|년도?|년)\s*(?:입학생|입학|신입생)'
     m = re.search(pat, tail) or re.search(pat, txt)
-    return m.group(1) if m else None
+    if m:
+        return m.group(1)
+    return curriculum.cohort_of(txt)
 
 
 def decide(cohort, subs, rows, fmt):
     with_sem = sum(1 for r in rows if any(r.get('sems') or []))
+    known_cnt = sum(1 for v in subs.values() if subjectdict.is_known(v['name']))
     res = {'status': None, 'format': fmt, 'cohortYear': cohort, 'subjects': subs,
            'rows': len(rows), 'rowsWithSemester': with_sem}
-    if len(subs) < 5:
+    if len(subs) < 5 or known_cnt < 3:
         res['status'] = 'needs_manual'
-        res['reason'] = '편제표에서 과목명을 5개 이상 확인하지 못함'
+        res['reason'] = '편제표에서 표준 과목명을 충분히 확인하지 못함'
         return res
-    if len(subs) < 20:
+    if len(subs) < 20 or known_cnt < 10:
         res['status'] = 'partial'
-        res['reason'] = f'편제표 일부만 인식(과목 {len(subs)}개) — 학년·학기 귀속 일부만 확인'
+        res['reason'] = f'편제표 일부만 인식(과목 {len(subs)}개·표준 {known_cnt}개) — 학년·학기 귀속 일부만 확인'
         return res
     if cohort == TARGET_COHORT and with_sem >= 5:
         res['status'] = 'verified'
@@ -270,31 +320,33 @@ def table_score(t):
 
 
 def pick_tables(parsed):
-    """문서 안 여러 표 중 **편제표다운 표** 하나를 고르고, 같은 시기의 이어지는 표만 덧붙인다.
-
-    이전에는 같은 연도의 표를 모두 합쳤기 때문에 창의적 체험활동·학사일정 표의 글자가
-    과목처럼 섞여 들어왔다(인천영종고 등). 이제는 표준 과목명이 가장 많은 표를 기준으로
-    삼고, 같은 연도이면서 표준 과목명을 3개 이상 공유하는 표(여러 쪽에 나뉜 편제표)만 합친다.
-    """
+    """문서 안 여러 표 중 대상 입학년도의 모든 연속/분할 편제표(학교지정·학생선택·다중 페이지)를 결합한다."""
     scored = []
-    for t in parsed:
+    for idx_t, t in enumerate(parsed):
         k, n, known = table_score(t)
-        scored.append((k, 1 if t.get('cohort') == TARGET_COHORT else 0, n, t, known))
+        is25 = 1 if (t.get('cohort') == TARGET_COHORT and k >= 12) else 0
+        is25_any = 1 if t.get('cohort') == TARGET_COHORT else 0
+        scored.append((is25, k, is25_any, n, idx_t, t, known))
     if not scored:
         return None, []
-    scored.sort(key=lambda x: (x[0], x[1], x[2]), reverse=True)
-    k0 = scored[0][0]
-    best = scored[0][3]
+    scored.sort(key=lambda x: (x[0], x[1], x[2], x[3]), reverse=True)
+    best = scored[0][5]
     cohort = best.get('cohort')
-    names0 = scored[0][4]
+    best_idx = scored[0][4]
     rows = list(best['rows'])
-    for k, _c, n, t, known in scored[1:]:
-        if t.get('cohort') != cohort:
+    merged_indices = {best_idx}
+    for _is25, k, _is25a, n, idx_t, t, known in scored[1:]:
+        if idx_t in merged_indices or k < 3 or len(known) > 130:
             continue
-        if k0 >= 5 and k >= 3 and (known & names0):
+        t_coh = t.get('cohort')
+        if t_coh == cohort and (cohort is not None or abs(idx_t - best_idx) <= 6):
             rows.extend(t['rows'])
-        elif k0 < 5 and k0 > 0 and k >= 1 and (known & names0):
-            rows.extend(t['rows'])
+            merged_indices.add(idx_t)
+        elif t_coh is None and cohort is not None:
+            # 직전 표와 이어지는 헤더리스/연도미표기 연속 편제표(예: 학생선택 분표, 다중 페이지) 포함
+            if t.get('inherited_cohort') == cohort or (0 < idx_t - best_idx <= 6):
+                rows.extend(t['rows'])
+                merged_indices.add(idx_t)
     curriculum.assign_groups(rows)
     return cohort, rows
 
@@ -321,16 +373,124 @@ def _pdf_grids(pages):
     return out
 
 
+def _clean_fitz_cell(raw):
+    s = str(raw or '').strip()
+    if '\n' in s:
+        lines = [re.sub(r'\s+', ' ', ln).strip() for ln in s.splitlines() if ln.strip()]
+        if len(lines) >= 2 and sum(1 for ln in lines if subjectdict.is_known(ln)) >= 2:
+            return ' / '.join(lines)
+    return re.sub(r'\s+', ' ', re.sub(r'(?<=[가-힣0-9])\s*\n\s*(?=[가-힣0-9])', '', s)).strip()
+
+
+def _pdf_fitz_tables(path):
+    """Extract clean vector tables via PyMuPDF find_tables() on non-mojibake text pages."""
+    import pymupdf
+    candidates = []
+    try:
+        doc = pymupdf.open(path)
+    except Exception:
+        return candidates
+    fitz_parsed = []
+    prev_txt = ''
+    prev_ctx = None
+    try:
+        for pi, pg in enumerate(doc):
+            if pi >= 160:
+                break
+            txt = pg.get_text() or ''
+            if not txt or tbl._is_mojibake_text(txt):
+                prev_txt = ''
+                continue
+            flat_txt = ' '.join(txt.split())
+            pg_coh = cohort_from_text(flat_txt + ' ' + prev_txt[-400:])
+            if any(w in flat_txt for w in ('과목', '학기', '학점', '편성', '편제', '공통국어')) or prev_ctx:
+                try:
+                    ft = pg.find_tables()
+                    tbls = ft.tables if ft else []
+                except Exception:
+                    tbls = []
+                for ftbl in tbls:
+                    try:
+                        raw_grid = ftbl.extract()
+                    except Exception:
+                        continue
+                    if not raw_grid or len(raw_grid) < 3:
+                        continue
+                    grid = [[_clean_fitz_cell(c) for c in row] for row in raw_grid]
+                    t = curriculum.parse_curriculum(grid, flat_txt + ' ' + prev_txt[-600:], inherited_ctx=prev_ctx)
+                    if not t or len(t['rows']) < 4:
+                        t2 = gridparse.parse_grid(grid, flat_txt + ' ' + prev_txt[-600:])
+                        if t2 and (not t or len(t2.get('rows') or []) > len(t.get('rows') or [])):
+                            t = t2
+                            curriculum.assign_groups(t['rows'])
+                            t['cohort'] = t.get('cohort') or pg_coh
+                    if t and t.get('rows'):
+                        if t.get('ctx'):
+                            prev_ctx = t['ctx']
+                        elif pg_coh and not t.get('cohort'):
+                            t['cohort'] = pg_coh
+                        if not t.get('cohort') and prev_ctx and prev_ctx.get('cohort'):
+                            t['inherited_cohort'] = prev_ctx['cohort']
+                        for rr in t['rows']:
+                            rr['sourcePage'] = f'p.{pi + 1}'
+                        curriculum.assign_groups(t['rows'])
+                        fitz_parsed.append(t)
+            prev_txt = flat_txt
+    finally:
+        doc.close()
+    if fitz_parsed:
+        cohort, rows = pick_tables(fitz_parsed)
+        subs = rows_to_subjects(rows)
+        res = decide(cohort, subs, rows, 'pdf-fitz')
+        res['cohorts'] = sorted({t.get('cohort') for t in fitz_parsed if t.get('cohort')})
+        candidates.append(res)
+    return candidates
+
+
+def _has_full_pdf_coverage(res, path):
+    """단일 추출 경로가 1·2·3학년과 5대 교과, 1학년 공통과목, 이미지 표까지 모두 포괄했는지 검증한다."""
+    if not res or res.get('status') != 'verified':
+        return False
+    subs = (res.get('subjects') or {}).values()
+    grades = {g for s in subs for g in (s.get('grades') or []) if g in (1, 2, 3)}
+    groups = {s.get('gua') for s in subs if s.get('gua') in ('국어', '수학', '영어', '사회', '과학')}
+    common_cnt = sum(
+        1 for s in subs
+        if s.get('name', '').startswith(('공통국어', '공통수학', '공통영어', '통합사회', '통합과학'))
+    )
+    if len(grades) < 3 or len(groups) < 5 or common_cnt < 3:
+        return False
+    try:
+        import pymupdf
+        doc = pymupdf.open(path)
+        has_img_curr = any(
+            (len(pg.get_images()) > 0 and len((pg.get_text() or '').strip()) < 120)
+            for pg in doc[:min(60, len(doc))]
+        )
+        doc.close()
+        if has_img_curr:
+            return False
+    except Exception:
+        pass
+    return True
+
+
 def parse_pdf_doc(path):
+    candidates = _pdf_fitz_tables(path)
+    for r in candidates:
+        if _has_full_pdf_coverage(r, path):
+            return r
+
     pages = tbl.page_tokens(path)
     tables = tbl.extract_tables(path)
-    candidates = []
     if tables:
         parsed = []
         for t in tables:
+            pg_ref = f"p.{t['page']}" if t.get('page') else None
             rows = [{'subject': r['subject'], 'type': r['type'], 'gua': r['gua'], 'sems': r['sems'],
-                     'credit': r.get('credit'),
-                     'conditional': bool(re.search(r'택\s*\d|↔|또는', r['subject']))}
+                     'credit': r.get('credit'), 'credits': r.get('credits'),
+                     'pickLimit': r.get('pickLimit'), 'sourcePage': pg_ref, 'rowRef': r.get('rowRef'),
+                     'conditional': bool(r.get('pickLimit') is not None or re.search(r'택\s*\d|↔|또는|[1-9]\s*과목\s*선택', r['subject']))}
                     for r in t['rows']]
             curriculum.assign_groups(rows)
             parsed.append({'cohort': t['cohort'], 'rows': rows})
@@ -341,14 +501,16 @@ def parse_pdf_doc(path):
             res['cohorts'] = sorted({p.get('cohort') for p in parsed if p.get('cohort')})
             candidates.append(res)
 
-    # 좌표 → 격자 경로: 학기 블록 배치(과목·과목·학점 반복)와 '1-1' 라벨 표를 읽는다.
+    # 좌표 → 격자 경로: 학기 블록 배치(과목·과목·학점 반복)와 '1-1' 라벨 표·연속 페이지를 읽는다.
     grid_parsed = []
-    grid_budget = 40
+    grid_budget = 140
     prev_text = ''
+    prev_ctx = None
     for pg in pages:
         toks = pg.get('tokens') or []
-        # 편제표 후보 페이지만 격자로 만든다(학기·학점 표기가 있는 쪽)
-        if len(toks) < 20 or not any(('학기' in t[4]) or ('학점' in t[4]) for t in toks):
+        if len(toks) < 20:
+            continue
+        if not prev_ctx and not any(('학기' in t[4]) or ('학점' in t[4]) for t in toks):
             continue
         if grid_budget <= 0:
             break
@@ -360,11 +522,16 @@ def parse_pdf_doc(path):
         if not g:
             continue
         text = ' '.join(t[4] for t in (pg['tokens'] or []))
-        # 표제가 앞 쪽에 있는 경우가 있어 직전 쪽 꼬리 글자를 함께 넘긴다
-        t = curriculum.parse_curriculum(g, text + ' ' + prev_text[-600:])
+        t = curriculum.parse_curriculum(g, text + ' ' + prev_text[-600:], inherited_ctx=prev_ctx)
         prev_text = text
-        if not t or len(t['rows']) < 5:
+        if not t or len(t['rows']) < 4:
             continue
+        if t.get('ctx'):
+            prev_ctx = t['ctx']
+        if not t.get('cohort') and prev_ctx and prev_ctx.get('cohort'):
+            t['inherited_cohort'] = prev_ctx['cohort']
+        for rr in t['rows']:
+            rr['sourcePage'] = f"p.{pg.get('page')}"
         curriculum.assign_groups(t['rows'])
         grid_parsed.append(t)
     if grid_parsed:
@@ -379,14 +546,41 @@ def parse_pdf_doc(path):
         if best is None:
             best = r
             continue
-        rank = lambda x: (1 if x['status'] == 'verified' else 0, len(x.get('subjects') or {}))
+        def rank(x):
+            subs_v = (x.get('subjects') or {}).values()
+            kn = sum(1 for v in subs_v if subjectdict.is_known(v['name']))
+            cr = sum(1 for v in subs_v if v.get('credit'))
+            return (1 if x['status'] == 'verified' else 0, kn, cr, len(subs_v))
         if rank(r) > rank(best):
             best = r
     if best:
+        # 동일 입학년도(또는 연속 OCR·텍스트 혼합 경로) 후보 간 상호 보완 과목 병합
+        best_subs = best.setdefault('subjects', {})
+        best_coh = best.get('cohortYear')
+        for r in candidates:
+            if r is best:
+                continue
+            r_coh = r.get('cohortYear')
+            if r_coh and best_coh and r_coh != best_coh:
+                continue
+            if not best_coh and r_coh:
+                continue
+            for sk, sv in (r.get('subjects') or {}).items():
+                if not subjectdict.is_known(sv.get('name', '')):
+                    continue
+                if sk not in best_subs:
+                    best_subs[sk] = dict(sv)
+                else:
+                    cur = best_subs[sk]
+                    if not cur.get('terms') and sv.get('terms'):
+                        cur['terms'] = list(sv['terms'])
+                        cur['grades'] = sorted(set(cur.get('grades') or []) | set(sv.get('grades') or []))
+                    if not cur.get('credit') and sv.get('credit'):
+                        cur['credit'] = sv['credit']
         known = sum(1 for v in best.get('subjects', {}).values() if subjectdict.is_known(v['name']))
         if known >= 5:
             return best
-        hs = harvest_grid_subjects([g for g in _pdf_grids(pages)][:40])
+        hs = harvest_grid_subjects([g for g in _pdf_grids(pages)][:80])
         if hs and len(hs) > known:
             for v in hs.values():
                 v['grades'] = sorted(v['grades'])
@@ -395,7 +589,6 @@ def parse_pdf_doc(path):
                     'rows': len(hs), 'rowsWithSemester': sum(1 for v in hs.values() if v['terms']),
                     'reason': '표 구조를 일부만 인식 — 칸에 적힌 과목명만 확인(학년·학기 귀속 일부 미확인)',
                     'cohorts': []}
-        return best
     if any(p.get('source', '').startswith('ocr') for p in pages):
         rows = tbl.headerless_rows(pages)
         subs = rows_to_subjects(rows)
@@ -404,7 +597,7 @@ def parse_pdf_doc(path):
                     'rows': len(rows), 'rowsWithSemester': 0,
                     'reason': '스캔 이미지 PDF — OCR로 과목명만 확인(학기 열 구조 미인식)',
                     'cohorts': []}
-    return None
+    return best if (best and sum(1 for v in best.get('subjects', {}).values() if subjectdict.is_known(v['name'])) > 0) else None
 
 
 def parse_grid_doc(path, ext):
@@ -412,15 +605,24 @@ def parse_grid_doc(path, ext):
     if not pairs:
         return None
     parsed = []
-    for grid, prelude in pairs:
-        t = curriculum.parse_curriculum(grid, prelude)
-        if not t or len(t['rows']) < 5:
-            t = gridparse.parse_grid(grid, prelude)
-            if t:
+    prev_ctx = None
+    for ti, (grid, prelude) in enumerate(pairs):
+        t = curriculum.parse_curriculum(grid, prelude, inherited_ctx=prev_ctx)
+        if not t or len(t['rows']) < 4:
+            t2 = gridparse.parse_grid(grid, prelude)
+            if t2 and (not t or len(t2.get('rows') or []) > len(t.get('rows') or [])):
+                t = t2
                 curriculum.assign_groups(t['rows'])
                 t['cohort'] = t.get('cohort') or cohort_from_text(prelude)
         if not t:
             continue
+        if t.get('ctx'):
+            prev_ctx = t['ctx']
+        if not t.get('cohort') and prev_ctx and prev_ctx.get('cohort'):
+            t['inherited_cohort'] = prev_ctx['cohort']
+        for rr in t.get('rows') or []:
+            if not rr.get('sourcePage'):
+                rr['sourcePage'] = f"{ext.lstrip('.')}-tbl#{ti + 1}"
         parsed.append(t)
     best = None
     if parsed:
@@ -436,7 +638,7 @@ def parse_grid_doc(path, ext):
         return (len(ks) + 2 * sum(1 for v in ks if v.get('terms')), len(ks))
 
     known = score(best)[1]
-    if known < 5:
+    if known < 15:
         # ① 그림으로 붙은 편제표 OCR ② 칸 안의 표준 과목명만 모으기 — 둘 중 나은 쪽
         img = None
         if ext == '.hwpx':
@@ -688,9 +890,8 @@ def main():
         # 첨부 제목 점수가 높은 것부터 본다(Phase 3: 목표 학년도 표를 먼저 찾으면 나머지는 건너뛴다)
         downloads = sorted(h.get('downloaded', []), key=lambda d: d.get('score', 0), reverse=True)
         for d in downloads:
-            if best and best['status'] == 'verified' and best.get('cohortYear') == TARGET_COHORT \
-                    and len(best.get('subjects') or {}) >= 20:
-                break
+            if d.get('score', 0) <= -12 and best and len(best.get('subjects') or {}) >= 15:
+                continue
             path = os.path.join(FILES, d['file'])
             if not os.path.exists(path):
                 continue

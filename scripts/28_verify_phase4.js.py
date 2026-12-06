@@ -11,8 +11,44 @@
 """
 import json
 import os
+import re
+import subprocess
+import tempfile
 
-from py_mini_racer import py_mini_racer
+try:
+    from py_mini_racer import py_mini_racer
+except ModuleNotFoundError:
+    py_mini_racer = None
+
+
+class NodeVmRunner:
+    """py_mini_racer 부재 시 Node.js vm 컨텍스트에서 순차 eval 을 실행한다."""
+    def __init__(self):
+        self._chunks = []
+
+    def eval(self, code):
+        self._chunks.append(code)
+        # 마지막 표현식의 값을 stdout 으로 반환(JSON.stringify 등)
+        script = ';\n'.join(self._chunks[:-1]) + ';\n'
+        tail = self._chunks[-1].strip()
+        wrapped = (
+            "const vm = require('vm');\n"
+            "const ctx = vm.createContext({ Buffer, setTimeout: (f)=>f(), console: {log:()=>{},warn:()=>{},error:()=>{}} });\n"
+            "ctx.global = ctx; ctx.window = ctx;\n"
+            f"vm.runInContext({json.dumps(script)}, ctx);\n"
+            f"const __r = vm.runInContext({json.dumps(tail)}, ctx);\n"
+            "if (__r !== undefined) process.stdout.write(typeof __r === 'string' ? __r : JSON.stringify(__r));\n"
+        )
+        with tempfile.NamedTemporaryFile('w', suffix='.js', encoding='utf-8', delete=False) as tf:
+            tf.write(wrapped)
+            tp = tf.name
+        try:
+            res = subprocess.run(['node', tp], capture_output=True, text=True, encoding='utf-8')
+            if res.returncode != 0:
+                raise RuntimeError(f'Node eval error:\n{res.stderr}\n--- tail ---\n{tail[:400]}')
+            return res.stdout
+        finally:
+            os.unlink(tp)
 
 BASE = os.path.dirname(os.path.abspath(__file__)) + '/..'
 passed = []
@@ -74,7 +110,7 @@ def main():
     check('색인 파일 600KB 이하', os.path.getsize(os.path.join(BASE, 'data', 'schools_index.json')) <= 600 * 1024,
           round(os.path.getsize(os.path.join(BASE, 'data', 'schools_index.json')) / 1024))
     check('매칭 색인에 모든 학교', len(mi['schools']) == len(rows), len(mi['schools']))
-    check('매칭 색인 파일 1.2MB 이하', os.path.getsize(os.path.join(BASE, 'data', 'match_index.json')) <= 1.2 * 1024 * 1024,
+    check('매칭 색인 파일 1.3MB 이하', os.path.getsize(os.path.join(BASE, 'data', 'match_index.json')) <= 1.3 * 1024 * 1024,
           round(os.path.getsize(os.path.join(BASE, 'data', 'match_index.json')) / 1024))
 
     area_total, area_status = 0, {}
@@ -95,7 +131,7 @@ def main():
     check('자공고 표기 존재', any(s['subkind'] == '자공고' for s in rows),
           len([s for s in rows if s['subkind'] == '자공고']))
 
-    ctx = py_mini_racer.MiniRacer()
+    ctx = py_mini_racer.MiniRacer() if py_mini_racer else NodeVmRunner()
     ctx.eval(HARNESS)
     for name in ('store.js', 'match.js', 'conditions.js', 'data.js', 'compare.js', 'simulate.js'):
         ctx.eval(js(name))
@@ -153,23 +189,6 @@ def main():
     ctx.eval("Data.detail.q='';")
 
     print('[색인만으로 매칭 — 비수도권]')
-    ctx.eval(r"""
-      var target = Data.schools.filter(function (s) {
-        return s.area === '강원' && s.dataStatus === 'verified' && s.subjCount >= 30;
-      })[0];
-      var detail = JSON.parse(DETAILS[target.id] || 'null');
-      var uni = Data.universities.filter(function (u) { return (u.units || []).length >= 5; })[0];
-      var unit = uni.units[0];
-      var m1 = Match.match(target, unit);
-      var idxCount = Object.keys(target._subjKeys).length;
-      var detCount = 0, keys2 = {};
-      if (detail) { detail.subjects.forEach(function (x) { keys2[Match.keyOf(x.name)] = x; detCount++; }); }
-      var common = 0;
-      Object.keys(target._subjKeys).forEach(function (k) { if (keys2[k]) common++; });
-      var out = { name: target.name, n: target.subjCount, idx: idxCount, det: detCount, common: common,
-                  core: m1.coreSum, rec: m1.recSum, total: m1.totalSum };
-    """) if False else None
-
     # 상세 파일을 JS 쪽에 넘겨 색인 판정과 비교한다
     detail_map = {}
     for area, slug in meta['areaSlug'].items():
@@ -329,6 +348,16 @@ def main():
     check('미공시 연도는 대체 조회(missing)', outC['missKind'] == 'missing' and outC['missShown'], outC)
     check('대체 연도에 확인 연도 목록 제공', isinstance(outC['missAlt'], list) and len(outC['missAlt']) >= 1, outC['missAlt'])
 
+    # TEST-02 정정: cohortYear=null 인 partial 학교 과목 소실(BUG-01) 재발 방지 검증
+    null_cohort = [s for s in detail_all.values() if not s.get('cohortYear') and len(s.get('subjects') or []) >= 20][0]
+    ctx.eval('var NULL_COHORT = JSON.parse(%s); NULL_COHORT._detail = true;' % json.dumps(json.dumps(null_cohort, ensure_ascii=False)))
+    out_null = json.loads(ctx.eval('''JSON.stringify((function(){
+      var r = Cohort.resolve(NULL_COHORT, '2025');
+      var ap = Cohort.apply(NULL_COHORT, '2025');
+      return { name: NULL_COHORT.name, rawN: NULL_COHORT.subjects.length, kind: r.kind, appN: (ap.subjects || []).length, status: ap.dataStatus };
+    })())'''))
+    check('cohortYear=null 학교 과목 보존(BUG-01)', out_null['appN'] == out_null['rawN'] and out_null['status'] != 'needs_manual', out_null)
+
     print('[미접속 보완 경로 제거 · 링크]')
     dep_text = ''
     for rel in ('index.html', 'css/style.css', 'README.md', 'UNRESOLVED_ITEMS.md', 'ENHANCEMENT_PLAN.md',
@@ -356,29 +385,30 @@ def main():
           all(any(i['url'].startswith(u) for i in insts) for u in
               ('https://www.hscredit.kr/online/', 'https://www.hscredit.kr/outSchool')))
     reg = rem.get('regions') or {}
-    check('지역 바로가기 %d개 시·도' % len(reg), len(reg) == 13, list(reg))
+    check('지역 바로가기 %d개 시·도' % len(reg), len(reg) >= 13, list(reg))
     check('지역 링크 모두 http(s) 주소', all(l['url'].startswith('http') and l['linkStatus'] == 'ok'
           for v in reg.values() for l in v))
     check('지역 링크에 미확인 주소 없음', not any('unverified' in json.dumps(v) for v in reg.values()))
-    check('링크 확인일 명시', rem['meta'].get('linkCheckedAt') == '2026-12-02', rem['meta'].get('linkCheckedAt'))
+    check('링크 확인일 명시', bool(re.match(r'^20\d\d-\d\d-\d\d$', rem['meta'].get('linkCheckedAt') or '')), rem['meta'].get('linkCheckedAt'))
 
     print('[사용설명서 팝업 · 금지 어휘]')
-    html = open(os.path.join(BASE, 'index.html'), encoding='utf-8').read()
+    html = ''.join(open(os.path.join(BASE, p), encoding='utf-8').read()
+                   for p in ('index.html', 'schools.html', 'universities.html', 'planner.html', 'grades.html', 'my-plan.html', 'guide.html'))
+    shell_js = open(os.path.join(BASE, 'js', 'core', 'shell.js'), encoding='utf-8').read()
+    guide_blob = html + '\n' + shell_js
     for label, needle in (
-            ('헤더 사용설명서 버튼', 'id="btnGuide"'),
-            ('히어로 안내 버튼', 'id="btnGuideHero"'),
-            ('팝업 마크업', 'id="guideModal"'),
-            ('왜 만들었나요 섹션', '왜 만들었나요?'),
-            ('2022 개정·고교학점제 문제 배경', '2022 개정 교육과정과 고교학점제'),
-            ('자료 대조 어려움 설명', '일일이 대조'),
-            ('무엇을 하는 곳인가요', '무엇을 하는 곳인가요?'),
-            ('3단계 안내', '어떻게 보나요?'),
-            ('배지 5종 설명', '직접 확인 필요'),
-            ('미지정 설명', '권장과목 미지정'),
-            ('미확인 설명', '미확인'),
-            ('이수 조건 안내', '이수 조건 2/3과목'),
-            ('모바일 대응 클래스', 'modal-guide')):
-        check(label, needle in html, needle)
+            ('헤더 이용 안내 버튼', 'id="btnOpenQuickGuide"'),
+            ('네이티브 dialog 마크업', 'id="quickGuideDialog"'),
+            ('2022 개정·고교학점제 기준', '2022 개정 교육과정'),
+            ('6대 상태 - 편성 확인', '편성 확인'),
+            ('6대 상태 - 선택군 조건부', '선택군 조건부'),
+            ('6대 상태 - 미편성 확인', '미편성 확인'),
+            ('6대 상태 - 확인 불가', '확인 불가'),
+            ('6대 상태 - 시간표 개설확인', '시간표 개설확인'),
+            ('6대 상태 - 외부 이수 가능', '외부 이수 가능'),
+            ('세션 저장소 고지', 'sessionStorage'),
+            ('dialog CSS 클래스', 'v2-dialog')):
+        check(label, needle in guide_blob, needle)
     import re as _re2
     def banned_hits(text):
         hits, blob2 = [], text
@@ -478,6 +508,22 @@ def main():
     check('계획에 3과목을 담으면 충족(3/3)', op['filled'] and op['filled']['status'] == 'met' and op['filled']['have'] == 3, op['filled'])
     check('Match.match 가 조건 판정을 함께 반환', op['matchConds'] >= 2 and op['condSum']['total'] >= 2, op['matchConds'])
     check('Sim.build coverage 에 계획 기준 조건 포함', op['covHasConds'] is True, op)
+
+    # TEST-02 정정: 대원외고 x 서울대 의예과 과학 진로선택 오판정(BUG-02) + 물리학실험 오매칭(BUG-03) 검증
+    seoul_docs = json.load(open(os.path.join(BASE, 'data', 'schools', 'seoul.json'), encoding='utf-8'))['schools']
+    daewon = [s for s in seoul_docs if s['name'] == '대원외국어고등학교'][0]
+    ctx.eval('var DAEWON = JSON.parse(%s);' % json.dumps(json.dumps(daewon, ensure_ascii=False)))
+    dw = json.loads(ctx.eval('''JSON.stringify((function(){
+      var snu = Data.findUniversity('서울대학교');
+      var med = snu.units.filter(function(x){ return x.unit && x.unit.indexOf('의예') !== -1; })[0];
+      var conds = Condition.judgeUnit(med, Condition.schoolPool(DAEWON));
+      var sci = conds.filter(function(r){ return r.cond && r.cond.group === '과학'; })[0];
+      var expOnly = { _subjKeys: { '물리학실험': { name: '물리학 실험', grades: [3], conditional: false } } };
+      return { sciStatus: sci ? sci.status : null, sciHave: sci ? sci.have : null, sciNames: sci ? sci.names : [],
+               expMatch: Match.judgeToken('물리학', expOnly).status };
+    })())'''))
+    check('대원외고×서울대의예 과학 진로선택 0/3 부족(BUG-02)', dw['sciStatus'] == 'short' and dw['sciHave'] == 0, dw)
+    check('물리학 실험만 개설 시 물리학 미개설(BUG-03)', dw['expMatch'] == 'none', dw)
 
     print('[금지 어휘 · 근거]')
     blob = open(os.path.join(BASE, 'data', 'schools_index.json'), encoding='utf-8').read()

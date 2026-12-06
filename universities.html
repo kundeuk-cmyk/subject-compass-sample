@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>대학·전공 탐색 · 8대 계열 로드맵 — 과목나침반</title>
+  <link rel="canonical" href="https://kundeuk-cmyk.github.io/subject-compass-sample/universities.html">
+  <meta name="description" content="전국 206개 대학 1,013개 모집단위의 교과 이수 권장·핵심과목 원문, 8대 계열 로드맵, 과목별 대학 역검색 및 지역·학교명순 고교 조회를 제공합니다.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="대학·전공 탐색 · 8대 계열 로드맵 — 과목나침반">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "대학·전공 탐색 — 과목나침반",
+    "description": "대학별 교과 이수 안내, 8대 계열 로드맵, 역방향 고교 탐색"
+  }
+  </script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <main id="mainContent" class="page-main stack">
+    <section class="page-hero">
+      <h1>대학·전공 탐색 · 8대 계열 교육과정 로드맵</h1>
+      <p class="hero-desc">206개 대학·1,013개 모집단위의 교과 이수 안내 원문과 8대 계열 통계를 확인합니다. 역방향 고교 찾기는 지역(시·도→시군구)·학교명 가나다순이 기본 정렬이며 학교 순위는 제공하지 않습니다.</p>
+    </section>
+
+    <div class="tablist" role="tablist" aria-label="대학 탐색 기능 탭">
+      <button type="button" class="tab-btn" role="tab" aria-selected="true" data-utab="search">대학·모집단위 검색</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-utab="roadmaps">8대 계열 로드맵</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-utab="bysubj">과목 → 대학 역검색</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-utab="reverse">모집단위 → 고교 찾기</button>
+    </div>
+
+    <section id="utab-search" class="card stack">
+      <div class="cols-3">
+        <div class="field">
+          <label for="uniQuery">대학명 · 모집단위 검색</label>
+          <input id="uniQuery" class="input" type="search" placeholder="예: 서울대학교, 의예과, 컴퓨터">
+        </div>
+        <div class="field">
+          <label for="uniSpecFilter">발표 상태 구분</label>
+          <select id="uniSpecFilter" class="select">
+            <option value="">전체 (206개 대학)</option>
+            <option value="specified">모집단위 지정(specified)</option>
+            <option value="unspecified">공통 권장과목 미지정(unspecified)</option>
+            <option value="needs_manual">별도 원문 확인(needs_manual)</option>
+            <option value="unverified">자료 미확인(unverified)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="uniCompareYear">대입년도 비교(현재 2028 기준)</label>
+          <select id="uniCompareYear" class="select">
+            <option value="2028">2028학년도 대입 기준</option>
+            <option value="2029">2029학년도(미공시 대학 참고 비교)</option>
+          </select>
+        </div>
+      </div>
+      <div id="uniSearchMeta" class="muted">데이터 불러오는 중...</div>
+      <div id="uniSearchList" class="stack"></div>
+    </section>
+
+    <section id="utab-roadmaps" class="card stack" hidden>
+      <div class="card-header" style="margin-bottom:0">
+        <h2 class="card-title">8대 전공 계열 교육과정 로드맵 (실데이터 동적 집계)</h2>
+        <span class="muted">2028학년도 입학전형 공시 대학 단위 기준</span>
+      </div>
+      <div id="roadmapTabs" class="row"></div>
+      <div id="roadmapDetail" class="stack"></div>
+    </section>
+
+    <section id="utab-bysubj" class="card stack" hidden>
+      <div class="field" style="max-width:460px">
+        <label for="subjReverseInput">과목명으로 제시 대학·모집단위 찾기</label>
+        <input id="subjReverseInput" class="input" type="search" placeholder="예: 미적분Ⅱ, 기하, 화학 반응의 세계, 정치">
+      </div>
+      <div id="subjReverseOut" class="stack"></div>
+    </section>
+
+    <section id="utab-reverse" class="card stack" hidden>
+      <div class="cols-3">
+        <div class="field">
+          <label for="revUnitSelect">기준 모집단위</label>
+          <select id="revUnitSelect" class="select"></select>
+        </div>
+        <div class="field">
+          <label for="revAreaFilter">고교 권역 필터</label>
+          <select id="revAreaFilter" class="select"><option value="">전국 (16개 권역)</option></select>
+        </div>
+        <div class="field">
+          <label for="revSortSelect">정렬 방식</label>
+          <select id="revSortSelect" class="select">
+            <option value="region_name">지역·학교명 가나다순 (기본)</option>
+            <option value="coverage">확인된 과목 수 많은 순 (사용자 선택)</option>
+          </select>
+        </div>
+      </div>
+      <div class="banner banner-info">역방향 조회는 학교 순위 번호나 점수를 매기지 않으며 기본 정렬은 지역(시·도→시군구)·학교명 가나다순입니다.</div>
+      <div id="revSchoolOut" class="stack"></div>
+    </section>
+  </main>
+
+  <nav id="mobileNav"></nav>
+  <footer id="siteFooter"></footer>
+
+  <script src="js/engines/policy-engine.js"></script>
+  <script src="js/engines/match-engine.js"></script>
+  <script src="js/engines/constraint-engine.js"></script>
+  <script src="js/engines/grade-engine.js"></script>
+  <script src="js/engines/remediation-engine.js"></script>
+  <script src="js/core/store.js"></script>
+  <script src="js/core/data-loader.js"></script>
+  <script src="js/core/url-codec.js"></script>
+  <script src="js/core/shell.js"></script>
+  <script src="js/pages/universities.js"></script>
+</body>
+</html>

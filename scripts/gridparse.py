@@ -47,9 +47,19 @@ def grids_hwpx(path):
                 block = m.group(0)
                 grid = _hwpx_grid(block)
                 if grid:
-                    # 표 바로 앞 문단(연도 표제)만 남긴다
-                    before = re.sub(r'<[^>]+>', ' ', xml[max(0, m.start() - 20000):m.start()])
-                    before = htmllib.unescape(re.sub(r'\s+', ' ', before))[-1500:]
+                    # 표 바로 앞 문단(연도 표제)만 남기되 깨진 선두 XML 조각·직전 표 내부 속성을 배제
+                    raw_slice = xml[max(0, m.start() - 20000):m.start()]
+                    last_tbl_end = raw_slice.rfind('</hp:tbl>')
+                    if last_tbl_end >= 0:
+                        inter_raw = raw_slice[last_tbl_end + len('</hp:tbl>'):]
+                        inter_clean = htmllib.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', inter_raw))).strip()
+                    else:
+                        inter_clean = ''
+                    if len(inter_clean) >= 8:
+                        before = inter_clean[-1500:]
+                    else:
+                        safe_slice = re.sub(r'^[^<]*>', ' ', raw_slice)
+                        before = htmllib.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', safe_slice))).strip()[-1500:]
                     out.append({'grid': grid, 'prelude': before, 'where': n})
     return out
 
@@ -196,14 +206,30 @@ def grids_xls(path):
 
 
 def grids_hwp(path, cache_dir=None):
-    """hwp5proc xml 로 표 격자를 뽑는다(빠름). 실패하면 hwp5html 경로로 폴백."""
+    """순수 파이썬(hwp_native)으로 HWP5 바이너리 표 격자를 뽑는다. 실패 시 hwp5proc/html 폴백."""
     import hashlib
-    key = hashlib.sha1(os.path.abspath(path).encode()).hexdigest()[:16]
-    cache_dir = cache_dir or os.path.join(BASE, 'build', 'hwp_grid2')
+    key = hashlib.sha1(os.path.abspath(path).encode()).hexdigest()[:16] + '_v3'
+    cache_dir = cache_dir or os.path.join(BASE, 'build', 'hwp_grid3')
     os.makedirs(cache_dir, exist_ok=True)
     cp = os.path.join(cache_dir, key + '.json')
     if os.path.exists(cp):
-        return json.load(open(cp))
+        try:
+            cached = json.load(open(cp, encoding='utf-8'))
+            if cached:
+                return cached
+        except Exception:
+            pass
+    try:
+        import hwp_native
+        out = hwp_native.grids_hwp(path)
+        if out:
+            tmp_cp = cp + '.tmp'
+            with open(tmp_cp, 'w', encoding='utf-8', errors='replace') as wf:
+                json.dump(out, wf, ensure_ascii=False)
+            os.replace(tmp_cp, cp)
+            return out
+    except Exception:
+        pass
     try:
         r = subprocess.run([HWP_PROC, 'xml', os.path.abspath(path)], capture_output=True, timeout=280)
         xml = r.stdout.decode('utf-8', 'replace')
@@ -211,26 +237,29 @@ def grids_hwp(path, cache_dir=None):
         if grids:
             out = []
             for g, pos in grids:
-                # 표 바로 앞 문단 텍스트를 표제(연도) 확인용으로 남긴다
                 before = xml[max(0, pos - 20000):pos]
                 plain = htmllib.unescape(re.sub(r'<[^>]+>', ' ', before))
                 plain = re.sub(r'\s+', ' ', plain)[-1500:]
                 out.append({'grid': g, 'prelude': plain, 'where': 'hwp'})
-            json.dump(out, open(cp, 'w'), ensure_ascii=False)
+            json.dump(out, open(cp, 'w', encoding='utf-8'), ensure_ascii=False)
             return out
     except Exception:
         pass
     out = grids_hwp_html(path, cache_dir)
-    json.dump(out, open(cp, 'w'), ensure_ascii=False)
+    if out:
+        json.dump(out, open(cp, 'w', encoding='utf-8'), ensure_ascii=False)
     return out
 
 
 def grids_hwp_html(path, cache_dir=None):
     import tempfile, shutil
-    tmp = tempfile.mkdtemp(dir='/workspace/tools')
+    tmp = tempfile.mkdtemp()
     try:
-        r = subprocess.run([HWP_HTML, '--output', os.path.join(tmp, 'out'), os.path.abspath(path)],
-                           capture_output=True, timeout=300)
+        try:
+            r = subprocess.run([HWP_HTML, '--output', os.path.join(tmp, 'out'), os.path.abspath(path)],
+                               capture_output=True, timeout=300)
+        except OSError:
+            return []
         idx = os.path.join(tmp, 'out', 'index.xhtml')
         if not os.path.exists(idx):
             return []
@@ -292,25 +321,33 @@ def find_header(grid):
             continue
         sem_cols = [ci for ci, _ in sems][:6]
         hdr = {'sem': sem_cols, 'row': ri}
+        subj_cands = []
         for ci, txt in enumerate(row):
             t = txt.strip()
-            if '유형' in t and 'type' not in hdr:
+            tc = re.sub(r'\s+', '', t)
+            if '유형' in tc and 'type' not in hdr:
                 hdr['type'] = ci
-            if ('교과(군)' in t or '교과군' in t or '교과 영역' in t or '교과영역' in t) and 'gua' not in hdr:
+            if ('교과(군)' in tc or '교과군' in tc or '교과영역' in tc) and 'gua' not in hdr:
                 hdr['gua'] = ci
-            if ('교과목' in t or t == '과목' or t.endswith('과목')) and 'subject' not in hdr:
-                hdr['subject'] = ci
+            if ('과목명' in tc or '교과목' in tc or tc == '과목' or (tc.endswith('과목') and not any(x in tc for x in ('유형', '구분', '수')))):
+                subj_cands.append((1 if '과목명' in tc else 0, ci))
+        if subj_cands:
+            subj_cands.sort(key=lambda x: (x[0], x[1]), reverse=True)
+            hdr['subject'] = subj_cands[0][1]
         if 'subject' not in hdr:
-            # 머리글이 위 행에 있는 경우
-            for pr in range(max(0, ri - 2), ri):
+            # 머리글이 위/아래 행에 있는 경우
+            for pr in range(max(0, ri - 2), min(len(grid), ri + 2)):
                 for ci, txt in enumerate(grid[pr]):
-                    t = txt.strip()
-                    if '교과목' in t or t == '과목':
-                        hdr['subject'] = ci
-                    if '유형' in t:
+                    tc = re.sub(r'\s+', '', txt.strip())
+                    if '과목명' in tc or '교과목' in tc or tc == '과목' or (tc.endswith('과목') and not any(x in tc for x in ('유형', '구분', '수'))):
+                        subj_cands.append((1 if '과목명' in tc else 0, ci))
+                    if '유형' in tc:
                         hdr.setdefault('type', ci)
-                    if '교과(군)' in t or '교과군' in t:
+                    if '교과(군)' in tc or '교과군' in tc:
                         hdr.setdefault('gua', ci)
+            if subj_cands:
+                subj_cands.sort(key=lambda x: (x[0], x[1]), reverse=True)
+                hdr['subject'] = subj_cands[0][1]
         if 'subject' not in hdr:
             continue
         return hdr
@@ -329,8 +366,10 @@ def parse_grid(grid, prelude=''):
             return row[hdr[k]].strip() if k in hdr and hdr[k] < len(row) else ''
         subj = cell('subject')
         joined = ' '.join(row)
-        if re.search(r'학기별\s*총|교과이수학점\s*소계|학년별\s*총|총\s*이수\s*학점|소\s*계', joined):
-            break
+        if re.search(r'학기별\s*총|교과이수학점\s*총|학년별\s*총|총\s*이수|총\s*계|이수\s*(?:단위|학점)\s*계|창의적\s*체험활동', joined):
+            continue
+        if re.search(r'소\s*계|합\s*계', joined):
+            continue
         if not subj or SEM_RE.match(subj) or subj in ('과목', '세부 교과목', '교과목'):
             if cell('gua'):
                 last['gua'] = cell('gua')
@@ -340,7 +379,9 @@ def parse_grid(grid, prelude=''):
             dv = _num(row[ci]) if ci < len(row) else None
             if dv:
                 sems[i] = dv
-        cond = bool(re.search(r'택\s*\d', joined))
+        cond = bool(re.search(r'택\s*\d|[1-9]\s*택\s*[1-9]|[1-9]\s*과목\s*선택|\d+\s*과목\s*중\s*[1-9]', joined))
+        mpick = re.search(r'택\s*([1-9])|([1-9])\s*과목\s*선택|\d+\s*과목\s*중\s*([1-9])|[1-9]\s*택\s*([1-9])', joined)
+        pick_lim = int(next(x for x in mpick.groups() if x)) if mpick else None
         g = cell('gua') or last['gua']
         t = cell('type') or last['type']
         if cell('gua'):
@@ -348,7 +389,8 @@ def parse_grid(grid, prelude=''):
         if cell('type'):
             last['type'] = cell('type')
         rows.append({'subject': re.sub(r'\s*\(\s*택\s*\d\s*\)', '', subj).strip(),
-                     'type': t, 'gua': g, 'sems': sems, 'conditional': cond})
+                     'type': t, 'gua': g, 'sems': sems, 'credits': list(sems),
+                     'conditional': cond, 'pickLimit': pick_lim, 'rowRef': f'row {ri + 1}'})
     if len(rows) < 4:
         return None
     m = re.search(r'(20\d\d)\s*학년도?\s*(?:입학|신입생)', prelude or '')
