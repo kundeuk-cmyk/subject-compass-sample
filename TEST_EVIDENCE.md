@@ -273,4 +273,24 @@
     15. 콘솔 오류·페이지 오류·앱 요청 오류 0건 PASS
     16. 민감/개발 파일 HTTP 404 차단(`.env`, `.env.example`, `build/neis_cache/school_mapping.json`, `scripts/37_neis_timetable.py`, `tests/run_all.py`, `AGENTS.md` 모두 `404`) PASS
   - 미완료/보류 유지: `W2-01` `IN_PROGRESS` (`FINAL_INDEPENDENT50 P=96.46%/R=89.33%`), `W6-01`(외부 실사용자 시범운영) · `W6-03`(연간 갱신 실 `--apply`) `BLOCKED`.
-  - 참고: `main` 푸시 시 GitHub Actions `ci-verify.yml` run `47665925420`은 `.gitignore` 대상인 `build/qa/sample_split.json` 미존재로 `audit_partial_quality.py --verify` 단계에서 실패 확인됨(운영 배포 `gh-pages`와는 별도).
+  - 참고: `main` 푸시 시 GitHub Actions `ci-verify.yml` run `47665925420`은 `.gitignore` 대상인 `build/qa/sample_split.json` 미존재로 `audit_partial_quality.py --verify` 단계에서 실패 확인됨(운영 배포 `gh-pages`와는 별도 — 아래 Section 11에서 해결).
+
+---
+
+## 11. GitHub Actions CI 정상화 · 3단계 검증 분리 · 원격 `success` 실측 증적 (2026-12-07 실측)
+
+- **원인 진단 및 단계별 수정 이력**:
+  1. `47665925420` (실패): `.gitignore` 대상 `build/qa/sample_split.json` 미추적으로 `audit_partial_quality.py --verify` 실패 → 공개 50+50 표본 메타데이터만 `tests/fixtures/qa/{sample_split.json,partial_sample_audit_100.md}`로 추적 이관하고 `audit_partial_quality.py`가 실검증하도록 수정.
+  2. `47706427468` (실패): `ubuntu-latest`가 `ubuntu26.04-x64`로 이동해 `playwright==1.58.0 --with-deps` 미지원 오류 → `.github/workflows/ci-verify.yml` 러너를 `ubuntu-24.04`로 고정하고 `requirements-ci.txt`, `requirements-local-audit.txt`, `package.json`/`package-lock.json`(`axe-core@4.14.1`), `fonts-noto-cjk` 구성.
+  3. `47706707295` (실패): `.env`가 없는 CI에서 `tests/test_neis_timetable.py:216`의 `api_key not in json.dumps(ns)`가 빈 문자열 `""` 검사로 실패 → `if api_key:` 가드 적용(`NEIS_SKIP_DOTENV=1 SC_VERIFY_MODE=ci` 로컬 재현 통과).
+- **로컬 3단계 검증 분리 실측 (`tests/run_all.py --mode {full,ci,live-api}`)**:
+  - `python tests/run_all.py --mode ci` → **`ALL INTEGRATED CHECKS PASSED (mode=ci)`** (37 스위트 전수 통과, `test_perf_3g` `index.html` TTI `742ms`, `Cross-browser` 3브라우저 PASS).
+  - `python tests/run_all.py --mode live-api` → **`ALL LIVE-API CHECKS PASSED`** (`.env` 기반 NEIS CLI + 브라우저 CORS 실시간 조회·`sessionStorage` 격리 검증).
+  - `python scripts/build_pages_dist.py` → `PAGES_DIST_OK: files=80, bytes=143337737, leak_count=0` (신규 의존성/픽스처 파일이 공개 배포 번들에 유입되지 않음).
+- **원격 GitHub Actions `V2 Verification Suite` 실제 `success` 결과**:
+  - **`main` (`9ff7acc`, Run `47707109501`)**: **`completed success` (5m25s)** — https://github.com/kundeuk-cmyk/subject-compass-sample/actions/runs/47707109501
+  - **`release/v2.0-beta` (`ad48075`, Run `47707109437`)**: **`completed success` (5m5s)** — https://github.com/kundeuk-cmyk/subject-compass-sample/actions/runs/47707109437
+  - 원격 Ubuntu 로그 실측: `W2-01` (`tests/fixtures/qa/sample_split.json`), `test_a11y_axe` (14 `page×viewport` 0 critical/serious), `Cross-browser` (`['chromium', 'firefox', 'webkit']`, A4 PDF `209,565 bytes`), `test_perf_3g` (`index.html` DCL `572ms` / TTI `629ms`), `ALL INTEGRATED CHECKS PASSED (mode=ci)`.
+- **운영 보존 확인**:
+  - 운영 `gh-pages` 브랜치 최신 커밋 `dbba25db16e2dee01f5dd237540121263beef344` 및 V1 롤백 백업(`backup/v1-pre-v2-beta` / `v1-pre-v2-beta` @ `0c60bda`) 무변경 보존.
+  - `docs/OPS_RUNBOOK.md`에 "`main` revert만으로는 `gh-pages` 운영 서비스가 복원되지 않음"과 `gh-pages` 기준 롤백 절차를 명시(`DECISION_LOG.md` `DEC-014`).
