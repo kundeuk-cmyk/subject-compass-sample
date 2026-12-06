@@ -84,3 +84,11 @@
   2. UI(`shell.js`, `index.html`, `guide.html`)와 상담 보고서(`report-engine.js`)에 `V2.0 Beta`, 데이터 기준일(`2026-12-06`), 자동 추출 한계 및 원문 확인 필요 안내를 추가하였다.
   3. GitHub 저장소 `main`의 V1 직전 HEAD(`0c60bdae131c04ac51c7059f2cf1f6dd7ba4807d`)를 `backup/v1-pre-v2-beta` 브랜치 및 `v1-pre-v2-beta` 태그로 보존한 뒤 `release/v2.0-beta` → `main`으로 병합하고, GitHub Pages는 `scripts/build_pages_dist.py`로 공개 런타임 정적 자산 80개 파일만 추출한 전용 orphan 브랜치 `gh-pages`에서 서빙하도록 전환하였다.
 - **사유**: 기존 `main /` 레거시 서빙 방식에서는 개발 스크립트·테스트·문서·`.env.example`이 웹 경로로 노출될 수 있으므로 `gh-pages` 분리를 통해 공개 런타임 외 경로 HTTP 404 차단을 보장하고, 언제든 `v1-pre-v2-beta`로 즉시 복원할 수 있는 안전한 V2.0 Beta 운영 환경을 확보하기 위함.
+
+## DEC-014: GitHub Actions CI 정상화 및 3단계 검증 체계 분리 (2026-12-07)
+- **결정**:
+  1. `.gitignore` 대상 `build/qa/`를 참조해 Actions run `47665925420`에서 실패했던 50+50 공개 표본 메타(`sample_split.json`, `partial_sample_audit_100.md`)를 추적 경로 `tests/fixtures/qa/`로 이관 관리하고 `scripts/audit_partial_quality.py`가 실검증을 수행하도록 정정하였다.
+  2. `requirements-ci.txt`, `requirements-local-audit.txt`, `package.json`, `package-lock.json` (`axe-core@4.14.1`)으로 의존성을 고정하고, `.github/workflows/ci-verify.yml`에 Ubuntu `fonts-noto-cjk`·3브라우저 Playwright(`chromium`, `firefox`, `webkit`)·`npm ci`를 구성하였다(`scripts/build_pages_dist.py`는 공개 런타임 80파일만 배포해 운영 무변경).
+  3. `scripts/tbl.py`에 `_win_ocr_available()` (`sys.platform == 'win32'`) 분기를 적용하고 `scripts/27_refresh.py --offline-preflight`를 신설했으며, `tests/run_all.py --mode {full,ci,live-api}`로 일반 결정적 CI(`--mode ci`)·로컬 원문 감사·실 NEIS API 통합(`--mode live-api`)을 분리하였다.
+  4. `docs/OPS_RUNBOOK.md`에 "`main` revert만으로는 `gh-pages` 운영 서비스가 복원되지 않는다"는 점과 `gh-pages`/`backup/v1-pre-v2-beta` 기준 롤백 절차를 명시하였다.
+- **사유**: 빈 파일이나 테스트 삭제로 회피하지 않고 Ubuntu CI에서 실제 37스위트를 재현 가능하게 통과시키면서, 운영 `gh-pages` 서비스 동결 및 `.env` 키 보호 원칙을 동시에 만족하기 위함.

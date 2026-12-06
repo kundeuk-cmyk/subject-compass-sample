@@ -4,21 +4,15 @@
 
 ---
 
-## 1. 일상 검증 절차 (CI & 로컬)
-1. 통합 회귀 실행:
-   ```bash
-   python tests/run_all.py
-   ```
-2. 보완 경로 URL 생존 확인:
-   ```bash
-   python scripts/35_verify_remediation_links.py
-   ```
-3. 정책·과목 마스터·데이터 계약 확인:
-   ```bash
-   python scripts/validate_policy.py
-   python scripts/build_subjects_master.py --verify
-   python scripts/validate_data_contract.py
-   ```
+## 1. 3단계 검증 체계 (일반 CI / 로컬 원문 감사 / 실 API 통합)
+
+| 검증 구분 | 실행 명령 | 검증 범위 | 실행 조건 · 전제 |
+|---|---|---|---|
+| **1) 일반 CI 검증 (결정적)** | `python tests/run_all.py --mode ci` | 정책·과목마스터·데이터계약·`sample_split.json`(50+50) & 1,811교 범위·6대 엔진·전국 8계열 통합·NEIS 픽스처/P0/정적/폴백·보안서버·SEO·7페이지 UI·`axe-core`·Chromium/Firefox/WebKit·3G 성능·4페르소나 E2E·드라이런 리허설 (`37` 스위트) | 외부 유료/인증키/공시 서버 호출 없이 재현 가능 (`requirements-ci.txt` + `package-lock.json` + Ubuntu `fonts-noto-cjk` · `tbl.py` WinRT OCR은 `win32`에서만 활성) |
+| **2) 로컬 원문 데이터 감사** | `python scripts/eval_w2_01_tp_fp_fn.py`, `python scripts/recover_schools_v2.py` | 원본 PDF/HWP/HWPX 첨부 재파싱, `Dev50/Holdout50/Final50` TP·FP·FN 실측, Windows OCR(`win_ocr.ps1`) | Windows 환경 + 로컬 비공개 `build/` 원문 파일 + `requirements-local-audit.txt` (`pdfplumber`, `rapidocr-onnxruntime`) |
+| **3) 실 API 통합 검증** | `python tests/run_all.py --mode live-api` (또는 `--mode full`) | `open.neis.go.kr` CLI 실시간 조회 + 브라우저 CORS 연결/격리 실검증 | 로컬 루트 `.env` 또는 환경변수의 `NEIS_API_KEY` 필수 (소스·저장소·로그 노출 금지) |
+
+보완 경로 URL 생존 확인은 `python scripts/35_verify_remediation_links.py`로 별도 실행합니다.
 
 ## 2. 연간·정기 공시 데이터 갱신 절차 (`W6-03`)
 1. **Dry-Run(감지 전용 — 원본 무변경)**:
@@ -38,7 +32,25 @@
   ```
 - 미설정 시 오프라인 픽스처 검증(`python tests/test_neis_timetable.py`)만 수행한다.
 
-## 4. 롤백(Rollback) 절차
-1. `data/` 스냅샷 백업 복원 (또는 이전 릴리스 아티팩트 복구).
-2. `python scripts/rebuild_indexes_v2.py --verify` 및 `python tests/run_all.py` 재실행으로 1,811교 영구 UUID 및 화면 정상 동작 확인.
-3. `CHANGELOG.md` 및 `DECISION_LOG.md`에 롤백 사유·시각 기록.
+## 4. 운영 배포 및 롤백(Rollback) 절차 (`gh-pages` 기준)
+
+> **주의**: 현재 운영 서비스(`https://kundeuk-cmyk.github.io/subject-compass-sample/`)는 `main` 브랜치가 아니라 공개 정적 자산(80개 파일)만 분리된 **`gh-pages`** 브랜치에서 배포됩니다. 따라서 **`main` 브랜치에서 `git revert`를 실행하는 것만으로는 GitHub Pages 운영 버전이 복원되지 않으며**, 반드시 아래 `gh-pages` 또는 백업 브랜치 기준으로 복원해야 합니다.
+
+### A. V1 직전 안정 상태(`v1-pre-v2-beta`)로 즉시 전체 복구
+1. GitHub Pages 배포 소스를 V1 백업 브랜치(`backup/v1-pre-v2-beta`, 커밋 `0c60bdae131c04ac51c7059f2cf1f6dd7ba4807d`)로 전환:
+   ```bash
+   gh api -X PUT repos/kundeuk-cmyk/subject-compass-sample/pages -f source[branch]=backup/v1-pre-v2-beta -f source[path]=/
+   gh api -X POST repos/kundeuk-cmyk/subject-compass-sample/pages/builds
+   ```
+2. `gh api repos/kundeuk-cmyk/subject-compass-sample/pages/builds/latest`로 `status == "built"` 및 커밋 `0c60bdae...` 반영 확인.
+
+### B. `gh-pages` 이전 배포 커밋으로 부분 롤백 (V2.0 Beta 내 특정 배포 복원)
+1. `gh-pages` 이력에서 복원 대상 커밋(`<target-gh-pages-sha>`)을 확인한 뒤, force push 없이 복원 커밋을 생성해 푸시:
+   ```bash
+   git checkout gh-pages
+   git checkout <target-gh-pages-sha> -- .
+   git commit -m "rollback(gh-pages): restore live assets from <target-gh-pages-sha>"
+   git push origin gh-pages
+   ```
+2. 소스 저장소(`main`) 동기화가 필요한 경우 `git revert -m 1 <merge-sha>`로 이력을 보존해 되돌립니다.
+3. 롤백 직후 `python scripts/verify_live_v2_beta.py --url https://kundeuk-cmyk.github.io/subject-compass-sample/` (또는 V1 확인 시 7페이지 HTTP 200)과 `data/` 1,811교 영구 UUID 보존(`python scripts/rebuild_indexes_v2.py --verify`), `CHANGELOG.md`·`DECISION_LOG.md` 기록을 완료합니다.

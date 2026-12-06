@@ -1,6 +1,11 @@
 # CHANGELOG.md — 과목나침반 변경 이력
 
 ## [2.0.0-beta] - 2026-12-07
+### CI Stabilization & Freeze Policy (운영 gh-pages 무변경)
+- **GitHub Actions CI 정상화 (`ci-verify.yml`)**: `tests/fixtures/qa/{sample_split.json,partial_sample_audit_100.md}` 추적 관리(`audit_partial_quality.py`), `requirements-ci.txt` / `requirements-local-audit.txt` / `package.json` / `package-lock.json`(`axe-core@4.14.1`) 의존성 고정, Ubuntu `fonts-noto-cjk`·3브라우저 Playwright 구성.
+- **검증 3단계 분리 및 플랫폼 분기**: `scripts/tbl.py` `_win_ocr_available()` (`win32` 한정), `scripts/27_refresh.py --offline-preflight` (`test_workflows_ci.py`), `tests/run_all.py --mode {full,ci,live-api}`로 결정적 일반 CI·로컬 원문 감사·실 NEIS API 통합 검증을 분리.
+- **운영 롤백 절차 명시 (`docs/OPS_RUNBOOK.md`, `DEC-014`)**: `main` revert가 아닌 `gh-pages` / `backup/v1-pre-v2-beta` (`0c60bda`) 기준 운영 복구 절차 문서화.
+
 ### V2.0 Beta GitHub Pages Deployment & Safety Hardening
 - **비편성·수강불가능 오판정 안전장치 강화**: `js/engines/match-engine.js`·`js/engines/constraint-engine.js`에서 `coverageScope` 누락, `sourceCoverageEvidence` 미충족, `versions[cy].st !== 'verified'`, fallback 코호트인 경우 `not_offered_confirmed`·`infeasible`을 절대 반환하지 않고 `data_unavailable`·`indeterminate`를 유지하도록 강화(`test_match_engine.js` 47/47, `test_constraint_engine.js` 36/36).
 - **V2.0 Beta 표시 · 데이터 기준일 · 원문 확인 안내**: `js/core/shell.js`, `index.html`, `guide.html`, `js/engines/report-engine.js`에 `V2.0 Beta` 배지, 기준일(`2026-12-06`), 베타 추출 한계(독립 표본 `FINAL_INDEPENDENT50 P=96.46%/R=89.33%`) 및 원문 확인 안내 추가(`test_report_engine.js` 26/26).

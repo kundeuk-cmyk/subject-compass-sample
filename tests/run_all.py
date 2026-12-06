@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
-"""통합 회귀 테스트 러너 — Phase별 엔진·정책·계약·브라우저 검증을 순차 실행한다."""
+"""통합 회귀 테스트 러너 — Phase별 엔진·정책·계약·브라우저 검증을 순차 실행한다.
+
+실행 모드:
+  --mode full     : 로컬 전체 검증(37개 스위트 + .env 기반 NEIS 실 API 통합 검증 포함, 기본값)
+  --mode ci       : 일반 CI 결정적 검증(37개 스위트 전수, 실 외부 NEIS API 호출 서브검증만 분리)
+  --mode live-api : .env 또는 환경변수의 NEIS_API_KEY를 사용한 실 API 통합 검증만 실행
+"""
+import argparse
 import os
 import subprocess
 import sys
@@ -8,15 +15,28 @@ sys.stdout.reconfigure(encoding='utf-8')
 BASE = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 
 
-def run(cmd):
+def run(cmd, env=None):
     print(f'\n>>> {" ".join(cmd)}')
-    res = subprocess.run(cmd, cwd=BASE)
+    res = subprocess.run(cmd, cwd=BASE, env=env)
     if res.returncode != 0:
         sys.exit(res.returncode)
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--mode', choices=['full', 'ci', 'live-api'], default='full',
+                    help='full=로컬 전체(+NEIS 실API), ci=일반 결정적 CI 검증, live-api=NEIS 실API 통합 검증만')
+    args = ap.parse_args()
+
+    run_env = dict(os.environ)
+    run_env['SC_VERIFY_MODE'] = args.mode
     py = sys.executable
+
+    if args.mode == 'live-api':
+        for cmd in ([py, 'tests/test_neis_timetable.py'], [py, 'tests/test_neis_browser_live.py']):
+            run(cmd, env=run_env)
+        print('\nALL LIVE-API CHECKS PASSED')
+        return
     checks = [
         [py, 'scripts/validate_policy.py'],
         [py, 'scripts/build_subjects_master.py', '--verify'],
@@ -60,12 +80,12 @@ def main():
         [py, 'scripts/rehearse_refresh.py'],
     ]
     for cmd in checks:
-        run(cmd)
+        run(cmd, env=run_env)
     for cmd in optional_tests:
         target = os.path.join(BASE, cmd[1])
         if os.path.exists(target):
-            run(cmd)
-    print('\nALL INTEGRATED CHECKS PASSED')
+            run(cmd, env=run_env)
+    print(f'\nALL INTEGRATED CHECKS PASSED (mode={args.mode})')
 
 
 if __name__ == '__main__':

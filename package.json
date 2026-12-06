@@ -1,0 +1,9 @@
+{
+  "name": "subject-compass-v2",
+  "version": "2.0.0-beta.1",
+  "private": true,
+  "description": "Verification tooling dependencies for Subject Compass V2 (not deployed to gh-pages)",
+  "devDependencies": {
+    "axe-core": "4.14.1"
+  }
+}

@@ -1,0 +1,4 @@
+# Local raw-source audit / OCR / parsing dependencies (in addition to CI suite)
+-r requirements-ci.txt
+pdfplumber==0.11.9
+rapidocr-onnxruntime==1.4.4

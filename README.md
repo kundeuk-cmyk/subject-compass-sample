@@ -92,10 +92,21 @@
 python scripts/safe_static_server.py --port 8000
 # → http://127.0.0.1:8000/
 
-# 전체 통합 검증 (정책·과목마스터·데이터계약·Phase 2 데이터·NEIS P0·보안서버·6대 엔진·전국 통합·UI 54건·CI·접근성·크로스브라우저 인쇄·3G 성능·AI Mock·E2E)
-python tests/run_all.py
+# 1) 일반 CI 검증 (결정적 37스위트 · NEIS 실 외부 API 호출 제외 · GitHub Actions 표준)
+python tests/run_all.py --mode ci
 
-# 문서 수치·정적 HTML 금지 어휘 교차 검증
+# 2) 로컬 전체 통합 검증 (37스위트 + .env 기반 NEIS 실 API 통합 포함)
+python tests/run_all.py --mode full
+
+# 3) 실 API 통합 검증만 실행 (.env NEIS_API_KEY 필수)
+python tests/run_all.py --mode live-api
+
+# 4) 의존성 설치 (CI 검증 vs 로컬 원문 OCR 감사 구분)
+pip install -r requirements-ci.txt          # 일반 CI / 브라우저 / PDF 검증
+npm ci                                    # axe-core 4.14.1 접근성 검증
+# pip install -r requirements-local-audit.txt  # 로컬 원문 표·OCR 감사 시 추가 설치
+
+# 5) 문서 수치·정적 HTML 금지 어휘 교차 검증
 python scripts/verify_doc_sync.py
 ```
 

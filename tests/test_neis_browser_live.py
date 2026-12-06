@@ -54,8 +54,9 @@ def find_sample_ids():
 
 
 def main():
+    verify_mode = os.environ.get('SC_VERIFY_MODE', '').lower()
     api_key = load_dotenv_key()
-    ci_skip_live = os.environ.get('CI', '').lower() == 'true' and not api_key
+    ci_skip_live = (verify_mode == 'ci') or (os.environ.get('CI', '').lower() == 'true' and not api_key)
     if not ci_skip_live:
         assert api_key, 'NEIS_API_KEY is required in environment or .env for real browser CORS test'
     jd_id, utok = find_sample_ids()
@@ -93,7 +94,7 @@ def main():
             page.wait_for_function("() => (document.getElementById('reportStudioBody')||{}).textContent.includes('NEIS 시간표 교차검증')", timeout=10000)
 
             if ci_skip_live:
-                print('[CI_SKIP_LIVE_NO_KEY] GitHub Actions CI without NEIS_API_KEY: live browser CORS test skipped')
+                print('[MODE=ci] 일반 CI 결정적 검증 모드: 외부 open.neis.go.kr 브라우저 실호출 분리(정적 NEIS·폴백 검증 통과)')
                 page.goto(f'{base}/schools.html?s={jd_id}', wait_until='networkidle')
                 page.wait_for_function("() => !!document.getElementById('btnFetchLiveNeis')")
             else:

@@ -46,7 +46,7 @@ def main():
     for cmd in offline_cmds:
         run_args = list(cmd[1:])
         if '27_refresh.py' in cmd[1]:
-            run_args += ['--limit', '1', '--budget', '10']
+            run_args += ['--offline-preflight', '--limit', '5']
         res = subprocess.run([sys.executable] + run_args, cwd=BASE, capture_output=True, text=True, encoding='utf-8')
         assert res.returncode == 0, f'data-health step failed ({cmd}): {res.stderr or res.stdout}'
 
