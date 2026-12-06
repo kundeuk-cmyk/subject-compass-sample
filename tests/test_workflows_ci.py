@@ -20,6 +20,10 @@ def main():
 
     ci = yaml.safe_load(open(CI_YML, encoding='utf-8'))
     dh = yaml.safe_load(open(DH_YML, encoding='utf-8'))
+    for path in (CI_YML, DH_YML):
+        raw_wf = open(path, encoding='utf-8').read()
+        for expr in re.findall(r'\$\{\{([^}]+)\}\}', raw_wf):
+            assert '"' not in expr, f'GitHub Actions expression forbids double quotes in {os.path.basename(path)}: {expr}'
 
     # 1. Verify ci-verify runs tests/run_all.py cleanly
     ci_runs = '\n'.join(step.get('run', '') for step in ci['jobs']['verify']['steps'])
