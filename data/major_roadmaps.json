@@ -1,0 +1,6177 @@
+{
+  "schemaVersion": "2.0",
+  "generatedAt": "2026-12-06",
+  "sourceDataset": "data/universities.json (2028학년도 대입기준 실데이터 동적 집계)",
+  "trackCount": 8,
+  "tracks": [
+    {
+      "trackId": "의약학",
+      "title": "의약학",
+      "subtitle": "의예·치의예·한의예·약학·수의예·간호·보건 계열",
+      "universityCount": 33,
+      "unitCount": 118,
+      "topCoreSubjects": [
+        {
+          "subject": "생명과학",
+          "unitCount": 50
+        },
+        {
+          "subject": "화학",
+          "unitCount": 41
+        },
+        {
+          "subject": "과학",
+          "unitCount": 27
+        },
+        {
+          "subject": "수학",
+          "unitCount": 25
+        },
+        {
+          "subject": "영어",
+          "unitCount": 23
+        },
+        {
+          "subject": "확률과 통계",
+          "unitCount": 20
+        },
+        {
+          "subject": "미적분Ⅰ",
+          "unitCount": 15
+        },
+        {
+          "subject": "생물의 유전",
+          "unitCount": 14
+        },
+        {
+          "subject": "세포와 물질대사",
+          "unitCount": 13
+        },
+        {
+          "subject": "대수",
+          "unitCount": 12
+        },
+        {
+          "subject": "물리학",
+          "unitCount": 11
+        },
+        {
+          "subject": "미적분Ⅱ",
+          "unitCount": 10
+        }
+      ],
+      "topRecSubjects": [
+        {
+          "subject": "과학",
+          "unitCount": 22
+        },
+        {
+          "subject": "미적분Ⅱ",
+          "unitCount": 19
+        },
+        {
+          "subject": "기하",
+          "unitCount": 14
+        },
+        {
+          "subject": "영어",
+          "unitCount": 11
+        },
+        {
+          "subject": "물질과 에너지",
+          "unitCount": 11
+        },
+        {
+          "subject": "세포와 물질대사",
+          "unitCount": 10
+        },
+        {
+          "subject": "생물의 유전",
+          "unitCount": 10
+        },
+        {
+          "subject": "화학",
+          "unitCount": 10
+        },
+        {
+          "subject": "수학",
+          "unitCount": 9
+        },
+        {
+          "subject": "화학 반응의 세계",
+          "unitCount": 8
+        },
+        {
+          "subject": "생명과학",
+          "unitCount": 8
+        },
+        {
+          "subject": "물리학",
+          "unitCount": 6
+        }
+      ],
+      "representativeSources": [
+        {
+          "uniName": "가톨릭대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 31,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "강원대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 90,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "강원대학교(삼척·도계)",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 97,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "건국대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 33,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "건국대학교(글로컬)",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 101,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "경북대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 77,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "경성대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 69,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "경희대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 33,
+          "verifiedDate": "2025-09-30"
+        }
+      ],
+      "sampleUnits": [
+        {
+          "uniId": "U0005",
+          "uniName": "가톨릭대학교",
+          "unitId": "U0005::007",
+          "unit": "식품영양학과, 생명공학과, 바이오메디컬화학공학과, 의생명과학과, 바이오로직스공학부, AI의공학과, 약학과, 간호학과",
+          "coreSubjects": [
+            "화학",
+            "생명과학",
+            "수학"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0005",
+          "uniName": "가톨릭대학교",
+          "unitId": "U0005::009",
+          "unit": "의예과",
+          "coreSubjects": [
+            "화학",
+            "생명과학",
+            "수학"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::000",
+          "unit": "간호학과",
+          "coreSubjects": [
+            "생명과학"
+          ],
+          "recSubjects": [
+            "영어",
+            "수학",
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::050",
+          "unit": "수의학과",
+          "coreSubjects": [
+            "영어 독해와 작문",
+            "영어 발표와 토론",
+            "확률과 통계",
+            "미적분",
+            "생명과학",
+            "화학"
+          ],
+          "recSubjects": [
+            "영어",
+            "수학",
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::051",
+          "unit": "약학과",
+          "coreSubjects": [
+            "확률과 통계",
+            "미적분",
+            "생명과학",
+            "과학"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::052",
+          "unit": "의예과",
+          "coreSubjects": [
+            "확률과 통계",
+            "미적분",
+            "생명과학",
+            "화학"
+          ],
+          "recSubjects": [
+            "국어",
+            "영어",
+            "수학",
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::053",
+          "unit": "분자생명 과학과",
+          "coreSubjects": [
+            "생명과학",
+            "화학"
+          ],
+          "recSubjects": [
+            "영어",
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::054",
+          "unit": "생명건강 공학과",
+          "coreSubjects": [
+            "영어 발표와 토론",
+            "생명과학",
+            "화학"
+          ],
+          "recSubjects": [
+            "영어",
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::055",
+          "unit": "생물의소재 공학과",
+          "coreSubjects": [
+            "생명과학",
+            "화학"
+          ],
+          "recSubjects": [
+            "영어",
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::056",
+          "unit": "의생명공학과",
+          "coreSubjects": [
+            "미적분",
+            "생명과학",
+            "화학"
+          ],
+          "recSubjects": [
+            "수학",
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::057",
+          "unit": "의생명시스템 과학과",
+          "coreSubjects": [
+            "생명과학",
+            "화학"
+          ],
+          "recSubjects": [
+            "수학",
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0010",
+          "uniName": "강원대학교(삼척·도계)",
+          "unitId": "U0010::017",
+          "unit": "간호학과",
+          "coreSubjects": [
+            "생명과학",
+            "화학",
+            "생활과학 탐구",
+            "보건"
+          ],
+          "recSubjects": [
+            "과학",
+            "기술"
+          ]
+        },
+        {
+          "uniId": "U0010",
+          "uniName": "강원대학교(삼척·도계)",
+          "unitId": "U0010::018",
+          "unit": "물리치료학과",
+          "coreSubjects": [
+            "영어 독해와 작문",
+            "확률과 통계",
+            "생명과학"
+          ],
+          "recSubjects": [
+            "영어",
+            "수학",
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0010",
+          "uniName": "강원대학교(삼척·도계)",
+          "unitId": "U0010::019",
+          "unit": "바이오기능성 소재학과",
+          "coreSubjects": [
+            "생명과학",
+            "화학"
+          ],
+          "recSubjects": [
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0010",
+          "uniName": "강원대학교(삼척·도계)",
+          "unitId": "U0010::020",
+          "unit": "방사선학과",
+          "coreSubjects": [
+            "영어 발표와 토론",
+            "확률과 통계",
+            "인문학과 윤리",
+            "생명과학",
+            "물리학"
+          ],
+          "recSubjects": [
+            "영어",
+            "수학",
+            "사회",
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0010",
+          "uniName": "강원대학교(삼척·도계)",
+          "unitId": "U0010::021",
+          "unit": "식품영양학과",
+          "coreSubjects": [
+            "화학",
+            "생활과학 탐구"
+          ],
+          "recSubjects": [
+            "영어",
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0010",
+          "uniName": "강원대학교(삼척·도계)",
+          "unitId": "U0010::022",
+          "unit": "안경광학과",
+          "coreSubjects": [
+            "기하",
+            "생명과학"
+          ],
+          "recSubjects": [
+            "수학",
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0010",
+          "uniName": "강원대학교(삼척·도계)",
+          "unitId": "U0010::023",
+          "unit": "응급구조학과",
+          "coreSubjects": [
+            "영어 발표와 토론",
+            "인문학과 윤리",
+            "생명과학"
+          ],
+          "recSubjects": [
+            "영어",
+            "사회",
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0010",
+          "uniName": "강원대학교(삼척·도계)",
+          "unitId": "U0010::024",
+          "unit": "작업치료학과",
+          "coreSubjects": [
+            "영어 독해와 작문",
+            "생명과학",
+            "물리학",
+            "화학"
+          ],
+          "recSubjects": [
+            "영어",
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0010",
+          "uniName": "강원대학교(삼척·도계)",
+          "unitId": "U0010::025",
+          "unit": "치위생학과",
+          "coreSubjects": [
+            "확률과 통계",
+            "인문학과 윤리",
+            "생명과학"
+          ],
+          "recSubjects": [
+            "수학",
+            "사회",
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0011",
+          "uniName": "건국대학교",
+          "unitId": "U0011::003",
+          "unit": "이과대학, 건축대학, 융합과학기술원, 생명과학대학, 수의과대학",
+          "coreSubjects": [
+            "수학",
+            "과학"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0012",
+          "uniName": "건국대학교(글로컬)",
+          "unitId": "U0012::000",
+          "unit": "의예과",
+          "coreSubjects": [
+            "수학",
+            "과학"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0017",
+          "uniName": "경북대학교",
+          "unitId": "U0017::011",
+          "unit": "의과대학 치과대학 수의과대학 약학대학 전체",
+          "coreSubjects": [
+            "대수",
+            "미적분Ⅰ",
+            "확률과 통계",
+            "물리학",
+            "화학",
+            "생명과학"
+          ],
+          "recSubjects": [
+            "미적분Ⅱ",
+            "화학 반응의 세계",
+            "물질과 에너지",
+            "세포와 물질대사",
+            "생물의 유전"
+          ]
+        },
+        {
+          "uniId": "U0017",
+          "uniName": "경북대학교",
+          "unitId": "U0017::013",
+          "unit": "간호학과",
+          "coreSubjects": [
+            "생명과학",
+            "화학"
+          ],
+          "recSubjects": [
+            "세포와 물질대사",
+            "생물의 유전",
+            "화학 반응의 세계"
+          ]
+        },
+        {
+          "uniId": "U0017",
+          "uniName": "경북대학교",
+          "unitId": "U0017::015",
+          "unit": "과학기술대학 전체 (치위생/식품 외식산업학과 제외)",
+          "coreSubjects": [
+            "대수",
+            "미적분Ⅰ",
+            "확률과 통계",
+            "물리학",
+            "화학"
+          ],
+          "recSubjects": [
+            "미적분Ⅱ",
+            "기하",
+            "역학과 에너지",
+            "전자기와 양자",
+            "물질과 에너지",
+            "화학 반응의 세계"
+          ]
+        },
+        {
+          "uniId": "U0017",
+          "uniName": "경북대학교",
+          "unitId": "U0017::016",
+          "unit": "치위생/식품외 식산업학과",
+          "coreSubjects": [
+            "화학",
+            "생물의 유전"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0019",
+          "uniName": "경성대학교",
+          "unitId": "U0019::000",
+          "unit": "전 모집단위 (약학과 제외)",
+          "coreSubjects": [],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0019",
+          "uniName": "경성대학교",
+          "unitId": "U0019::001",
+          "unit": "약학과",
+          "coreSubjects": [
+            "화학",
+            "기하"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0024",
+          "uniName": "경희대학교",
+          "unitId": "U0024::016",
+          "unit": "의예과",
+          "coreSubjects": [
+            "대수",
+            "미적분Ⅰ",
+            "확률과 통계",
+            "미적분Ⅱ",
+            "화학",
+            "생명과학"
+          ],
+          "recSubjects": [
+            "물리학"
+          ]
+        },
+        {
+          "uniId": "U0024",
+          "uniName": "경희대학교",
+          "unitId": "U0024::017",
+          "unit": "한의예과, 치의예과",
+          "coreSubjects": [
+            "대수",
+            "미적분Ⅰ",
+            "확률과 통계",
+            "물리학",
+            "세포와 물질대사",
+            "생물의 유전"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0024",
+          "uniName": "경희대학교",
+          "unitId": "U0024::018",
+          "unit": "약학과, 한약학과, 약과학과",
+          "coreSubjects": [
+            "대수",
+            "미적분Ⅰ",
+            "확률과 통계",
+            "미적분Ⅱ",
+            "화학",
+            "생명과학"
+          ],
+          "recSubjects": [
+            "물리학"
+          ]
+        },
+        {
+          "uniId": "U0024",
+          "uniName": "경희대학교",
+          "unitId": "U0024::019",
+          "unit": "간호학과",
+          "coreSubjects": [
+            "대수",
+            "미적분Ⅰ",
+            "확률과 통계",
+            "생명과학",
+            "세포와 물질대사",
+            "생물의 유전"
+          ],
+          "recSubjects": [
+            "미적분Ⅱ",
+            "화학",
+            "물질과 에너지",
+            "화학 반응의 세계"
+          ]
+        },
+        {
+          "uniId": "U0026",
+          "uniName": "고려대학교",
+          "unitId": "U0026::019",
+          "unit": "간호대학",
+          "coreSubjects": [],
+          "recSubjects": [
+            "미적분Ⅱ",
+            "물질과 에너지",
+            "화학반응의 세계",
+            "세포와 물질대사",
+            "생물의 유전"
+          ]
+        },
+        {
+          "uniId": "U0026",
+          "uniName": "고려대학교",
+          "unitId": "U0026::023",
+          "unit": "바이오의공학부",
+          "coreSubjects": [],
+          "recSubjects": [
+            "미적분Ⅱ",
+            "역학과 에너지",
+            "전자기와 양자",
+            "물질과 에너지",
+            "화학반응의 세계",
+            "세포와 물질대사",
+            "생물의 유전"
+          ]
+        },
+        {
+          "uniId": "U0026",
+          "uniName": "고려대학교",
+          "unitId": "U0026::024",
+          "unit": "바이오시스템의과학부",
+          "coreSubjects": [],
+          "recSubjects": [
+            "미적분Ⅱ",
+            "물질과 에너지",
+            "화학반응의 세계",
+            "세포와 물질대사",
+            "생물의 유전"
+          ]
+        },
+        {
+          "uniId": "U0026",
+          "uniName": "고려대학교",
+          "unitId": "U0026::025",
+          "unit": "보건환경융합과학부",
+          "coreSubjects": [],
+          "recSubjects": [
+            "미적분Ⅱ",
+            "물질과 에너지",
+            "화학반응의 세계",
+            "세포와 물질대사",
+            "생물의 유전"
+          ]
+        },
+        {
+          "uniId": "U0050",
+          "uniName": "국민대학교",
+          "unitId": "U0050::031",
+          "unit": "스포츠건강재활학과",
+          "coreSubjects": [],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0058",
+          "uniName": "단국대학교(천안)",
+          "unitId": "U0058::000",
+          "unit": "인문사회계열 광역, 외국어대학, 공공인재대학, 보건과학대학",
+          "coreSubjects": [
+            "국어",
+            "수학",
+            "영어",
+            "사회"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0058",
+          "uniName": "단국대학교(천안)",
+          "unitId": "U0058::001",
+          "unit": "자연공학계열 광역, 과학기술대학, 바이오융합대학, 보건과학대학, 의과대학, 치과대학, 약학대학",
+          "coreSubjects": [
+            "국어",
+            "수학",
+            "영어",
+            "과학"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0070",
+          "uniName": "덕성여자대학교",
+          "unitId": "U0070::002",
+          "unit": "가상현실융합학과, 데이터사이언스학과, AI신약학과",
+          "coreSubjects": [
+            "수학",
+            "과학"
+          ],
+          "recSubjects": []
+        }
+      ]
+    },
+    {
+      "trackId": "컴퓨터·AI",
+      "title": "컴퓨터·AI",
+      "subtitle": "컴퓨터·소프트웨어·인공지능·데이터·정보보안 계열",
+      "universityCount": 28,
+      "unitCount": 85,
+      "topCoreSubjects": [
+        {
+          "subject": "수학",
+          "unitCount": 25
+        },
+        {
+          "subject": "미적분Ⅰ",
+          "unitCount": 23
+        },
+        {
+          "subject": "물리학",
+          "unitCount": 21
+        },
+        {
+          "subject": "대수",
+          "unitCount": 19
+        },
+        {
+          "subject": "확률과 통계",
+          "unitCount": 19
+        },
+        {
+          "subject": "기하",
+          "unitCount": 17
+        },
+        {
+          "subject": "미적분Ⅱ",
+          "unitCount": 16
+        },
+        {
+          "subject": "역학과 에너지",
+          "unitCount": 12
+        },
+        {
+          "subject": "전자기와 양자",
+          "unitCount": 12
+        },
+        {
+          "subject": "영어",
+          "unitCount": 11
+        },
+        {
+          "subject": "과학",
+          "unitCount": 8
+        },
+        {
+          "subject": "영어 독해와 작문",
+          "unitCount": 7
+        }
+      ],
+      "topRecSubjects": [
+        {
+          "subject": "기하",
+          "unitCount": 21
+        },
+        {
+          "subject": "미적분Ⅱ",
+          "unitCount": 16
+        },
+        {
+          "subject": "확률과 통계",
+          "unitCount": 8
+        },
+        {
+          "subject": "미적분",
+          "unitCount": 7
+        },
+        {
+          "subject": "물리학",
+          "unitCount": 7
+        },
+        {
+          "subject": "화학",
+          "unitCount": 6
+        },
+        {
+          "subject": "역학과 에너지",
+          "unitCount": 5
+        },
+        {
+          "subject": "전자기와 양자",
+          "unitCount": 5
+        },
+        {
+          "subject": "물질과 에너지",
+          "unitCount": 5
+        },
+        {
+          "subject": "수학Ⅰ",
+          "unitCount": 5
+        },
+        {
+          "subject": "수학Ⅱ",
+          "unitCount": 5
+        },
+        {
+          "subject": "물리학Ⅰ",
+          "unitCount": 5
+        }
+      ],
+      "representativeSources": [
+        {
+          "uniName": "가톨릭대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 31,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "강원대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 90,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "경희대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 33,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "고려대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 36,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "광운대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 39,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "국립한밭대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 84,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "국민대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 40,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "동국대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 43,
+          "verifiedDate": "2025-09-30"
+        }
+      ],
+      "sampleUnits": [
+        {
+          "uniId": "U0005",
+          "uniName": "가톨릭대학교",
+          "unitId": "U0005::004",
+          "unit": "물리학과, 컴퓨터정보공학부, 인공지능학과",
+          "coreSubjects": [
+            "물리학",
+            "수학"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0005",
+          "uniName": "가톨릭대학교",
+          "unitId": "U0005::006",
+          "unit": "정보통신전자공학부, 에너지환경공학과",
+          "coreSubjects": [
+            "물리학",
+            "생명과학",
+            "수학"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0005",
+          "uniName": "가톨릭대학교",
+          "unitId": "U0005::008",
+          "unit": "수학과, 의류학과, 공간디자인·소비자학과, 미디어기술콘텐츠학과, 데이터사이언스학과",
+          "coreSubjects": [
+            "수학"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::074",
+          "unit": "컴퓨터공학과",
+          "coreSubjects": [
+            "영어 독해와 작문",
+            "수학"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0024",
+          "uniName": "경희대학교",
+          "unitId": "U0024::001",
+          "unit": "소프트웨어융합학과, 인공지능학과, 컴퓨터공학과",
+          "coreSubjects": [
+            "대수",
+            "미적분Ⅰ",
+            "확률과 통계",
+            "미적분Ⅱ",
+            "기하"
+          ],
+          "recSubjects": [
+            "인공지능 수학"
+          ]
+        },
+        {
+          "uniId": "U0026",
+          "uniName": "고려대학교",
+          "unitId": "U0026::020",
+          "unit": "컴퓨터학과",
+          "coreSubjects": [],
+          "recSubjects": [
+            "미적분Ⅱ",
+            "기하"
+          ]
+        },
+        {
+          "uniId": "U0026",
+          "uniName": "고려대학교",
+          "unitId": "U0026::021",
+          "unit": "데이터과학과",
+          "coreSubjects": [],
+          "recSubjects": [
+            "미적분Ⅱ",
+            "기하"
+          ]
+        },
+        {
+          "uniId": "U0026",
+          "uniName": "고려대학교",
+          "unitId": "U0026::022",
+          "unit": "인공지능학과",
+          "coreSubjects": [],
+          "recSubjects": [
+            "미적분Ⅱ",
+            "기하"
+          ]
+        },
+        {
+          "uniId": "U0026",
+          "uniName": "고려대학교",
+          "unitId": "U0026::026",
+          "unit": "사이버국방학과",
+          "coreSubjects": [],
+          "recSubjects": [
+            "미적분Ⅱ",
+            "기하"
+          ]
+        },
+        {
+          "uniId": "U0031",
+          "uniName": "광운대학교",
+          "unitId": "U0031::001",
+          "unit": "컴퓨터정보공학부, 소프트웨어학부, 정보융합학부, 로봇학부AI로봇전공",
+          "coreSubjects": [
+            "대수",
+            "미적분Ⅰ",
+            "확률과 통계",
+            "물리학",
+            "정보"
+          ],
+          "recSubjects": [
+            "기하",
+            "미적분Ⅱ",
+            "인공지능 수학",
+            "역학과 에너지",
+            "전자기와 양자",
+            "물질과 에너지"
+          ]
+        },
+        {
+          "uniId": "U0031",
+          "uniName": "광운대학교",
+          "unitId": "U0031::012",
+          "unit": "경영학부_빅데이터 경영전공",
+          "coreSubjects": [
+            "화법과 언어",
+            "독서와 작문",
+            "문학",
+            "대수",
+            "미적분Ⅰ",
+            "확률과 통계",
+            "영어Ⅰ",
+            "영어Ⅱ",
+            "영어 독해와 작문",
+            "세계시민과 지리",
+            "현대사회와 윤리"
+          ],
+          "recSubjects": [
+            "기하",
+            "경제 수학",
+            "인공지능 수학",
+            "영어 발표와 토론",
+            "법과 사회",
+            "경제",
+            "윤리와 사상",
+            "국제 관계의 이해"
+          ]
+        },
+        {
+          "uniId": "U0049",
+          "uniName": "국립한밭대학교",
+          "unitId": "U0049::001",
+          "unit": "모바일융합공학과, 반도체시스템공학과, 빅데이터헬스케어융합 학과, 인공지능소프트웨어학과, 전기공학과, 전자공학과, 정보통신공학과, 지능미디어공학과, 컴퓨터공학과",
+          "coreSubjects": [
+            "수학",
+            "과학"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0050",
+          "uniName": "국민대학교",
+          "unitId": "U0050::014",
+          "unit": "AI빅데이터융합경영 학과, 경영정보학부(자연), AI빅데이터융합경영 학과(자연)",
+          "coreSubjects": [
+            "확률과 통계"
+          ],
+          "recSubjects": [
+            "미적분Ⅰ"
+          ]
+        },
+        {
+          "uniId": "U0050",
+          "uniName": "국민대학교",
+          "unitId": "U0050::020",
+          "unit": "전자공학부 지능형반도체융합 전자전공, 전자공학부 지능형ICT융합전공, 전자공학부 모빌리티전력전자 융합전공",
+          "coreSubjects": [
+            "대수",
+            "미적분Ⅰ",
+            "물리학"
+          ],
+          "recSubjects": [
+            "미적분Ⅱ"
+          ]
+        },
+        {
+          "uniId": "U0050",
+          "uniName": "국민대학교",
+          "unitId": "U0050::021",
+          "unit": "소프트웨어학부, 인공지능학부",
+          "coreSubjects": [
+            "확률과 통계",
+            "미적분Ⅰ"
+          ],
+          "recSubjects": [
+            "미적분Ⅱ",
+            "기하"
+          ]
+        },
+        {
+          "uniId": "U0050",
+          "uniName": "국민대학교",
+          "unitId": "U0050::028",
+          "unit": "정보보안암호수학과",
+          "coreSubjects": [
+            "대수",
+            "미적분Ⅰ",
+            "미적분Ⅱ"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0071",
+          "uniName": "동국대학교",
+          "unitId": "U0071::029",
+          "unit": "정보통신공학과, 건축공학부",
+          "coreSubjects": [
+            "물리학"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0071",
+          "uniName": "동국대학교",
+          "unitId": "U0071::033",
+          "unit": "컴퓨터·AI학부",
+          "coreSubjects": [],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0071",
+          "uniName": "동국대학교",
+          "unitId": "U0071::035",
+          "unit": "의료인공지능공학과, 지능형네트워크융합 학과",
+          "coreSubjects": [
+            "물리학"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0076",
+          "uniName": "동아대학교",
+          "unitId": "U0076::052",
+          "unit": "컴퓨터공학과",
+          "coreSubjects": [
+            "영어",
+            "수학",
+            "과학"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0076",
+          "uniName": "동아대학교",
+          "unitId": "U0076::053",
+          "unit": "AI학과",
+          "coreSubjects": [
+            "영어",
+            "수학",
+            "과학"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0087",
+          "uniName": "부산대학교",
+          "unitId": "U0087::008",
+          "unit": "수학교육과, IT응용공학과, 정보컴퓨터공학부 (검퓨터공학전공, 인공지능전공, 디자인테크놀로지 전공)",
+          "coreSubjects": [
+            "확률과 통계",
+            "기하",
+            "미적분Ⅱ"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0095",
+          "uniName": "서울과학기술대학교",
+          "unitId": "U0095::000",
+          "unit": "기계시스템공학부 (지능형로봇전공)",
+          "coreSubjects": [
+            "대수",
+            "미적분Ⅰ",
+            "확률과 통계",
+            "물리학",
+            "화학",
+            "미적분Ⅱ",
+            "기하",
+            "역학과 에너지",
+            "전자기와 양자"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0095",
+          "uniName": "서울과학기술대학교",
+          "unitId": "U0095::008",
+          "unit": "전기정보공학과",
+          "coreSubjects": [
+            "대수",
+            "미적분Ⅰ",
+            "확률과 통계",
+            "물리학",
+            "화학",
+            "미적분Ⅱ",
+            "기하",
+            "역학과 에너지",
+            "전자기와 양자"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0095",
+          "uniName": "서울과학기술대학교",
+          "unitId": "U0095::009",
+          "unit": "전자공학과",
+          "coreSubjects": [
+            "대수",
+            "미적분Ⅰ",
+            "확률과 통계",
+            "물리학",
+            "화학",
+            "미적분Ⅱ",
+            "기하",
+            "역학과 에너지",
+            "전자기와 양자"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0095",
+          "uniName": "서울과학기술대학교",
+          "unitId": "U0095::010",
+          "unit": "스마트ICT융합공학과",
+          "coreSubjects": [
+            "대수",
+            "미적분Ⅰ",
+            "확률과 통계",
+            "물리학",
+            "미적분Ⅱ",
+            "기하"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0095",
+          "uniName": "서울과학기술대학교",
+          "unitId": "U0095::011",
+          "unit": "컴퓨터공학과",
+          "coreSubjects": [
+            "대수",
+            "미적분Ⅰ",
+            "확률과 통계",
+            "물리학",
+            "미적분Ⅱ",
+            "기하"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0095",
+          "uniName": "서울과학기술대학교",
+          "unitId": "U0095::022",
+          "unit": "인공지능응용학과",
+          "coreSubjects": [
+            "대수",
+            "미적분Ⅰ",
+            "확률과 통계",
+            "기하",
+            "역학과 에너지",
+            "전자기와 양자"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0095",
+          "uniName": "서울과학기술대학교",
+          "unitId": "U0095::023",
+          "unit": "지능형반도체공학과",
+          "coreSubjects": [
+            "대수",
+            "미적분Ⅰ",
+            "확률과 통계",
+            "물리학",
+            "기하",
+            "역학과 에너지",
+            "전자기와 양자"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0098",
+          "uniName": "서울대학교",
+          "unitId": "U0098::018",
+          "unit": "컴퓨터공학부",
+          "coreSubjects": [],
+          "recSubjects": [
+            "기하",
+            "미적분Ⅱ",
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0098",
+          "uniName": "서울대학교",
+          "unitId": "U0098::024",
+          "unit": "식물생산과학부, 산림과학부, 식품·동물생명공학부, 응용생물화학부, 조경·지역시스템 공학부, 바이오시스템·소재 학부, 스마트시스템과학과",
+          "coreSubjects": [
+            "기하",
+            "미적분Ⅱ",
+            "과학"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0099",
+          "uniName": "서울시립대학교",
+          "unitId": "U0099::013",
+          "unit": "전자전기컴퓨터공학부",
+          "coreSubjects": [
+            "수학"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0099",
+          "uniName": "서울시립대학교",
+          "unitId": "U0099::018",
+          "unit": "컴퓨터과학부",
+          "coreSubjects": [
+            "수학"
+          ],
+          "recSubjects": [
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0099",
+          "uniName": "서울시립대학교",
+          "unitId": "U0099::019",
+          "unit": "인공지능학과",
+          "coreSubjects": [
+            "수학"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0099",
+          "uniName": "서울시립대학교",
+          "unitId": "U0099::035",
+          "unit": "첨단융합학부(첨단인공지능전공)",
+          "coreSubjects": [
+            "수학"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0099",
+          "uniName": "서울시립대학교",
+          "unitId": "U0099::036",
+          "unit": "첨단융합학부(지능형반도체전공)",
+          "coreSubjects": [
+            "수학",
+            "화학"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0106",
+          "uniName": "성결대학교",
+          "unitId": "U0106::007",
+          "unit": "컴퓨터공학과, 정보통신공학과, 미디어소프트 웨어학과, 도시디자인정 보공학과",
+          "coreSubjects": [],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0116",
+          "uniName": "숙명여자대학교",
+          "unitId": "U0116::033",
+          "unit": "인공지능공학부",
+          "coreSubjects": [],
+          "recSubjects": [
+            "수학Ⅰ",
+            "수학Ⅱ",
+            "미적분",
+            "확률과 통계",
+            "물리학Ⅰ",
+            "기하",
+            "영어Ⅰ",
+            "영어Ⅱ",
+            "정보",
+            "화학Ⅰ",
+            "생명과학Ⅰ",
+            "물리학Ⅱ",
+            "융합과학",
+            "독서",
+            "영어 회화",
+            "영어 독해와 작문",
+            "공학 일반"
+          ]
+        },
+        {
+          "uniId": "U0116",
+          "uniName": "숙명여자대학교",
+          "unitId": "U0116::034",
+          "unit": "지능형전자시스템전공",
+          "coreSubjects": [],
+          "recSubjects": [
+            "수학Ⅰ",
+            "수학Ⅱ",
+            "미적분",
+            "확률과 통계",
+            "물리학Ⅰ",
+            "기하",
+            "영어Ⅰ",
+            "영어Ⅱ",
+            "정보",
+            "화학Ⅰ",
+            "생명과학Ⅰ",
+            "물리학Ⅱ",
+            "융합과학",
+            "독서",
+            "영어 회화",
+            "영어 독해와 작문",
+            "공학 일반"
+          ]
+        },
+        {
+          "uniId": "U0116",
+          "uniName": "숙명여자대학교",
+          "unitId": "U0116::035",
+          "unit": "신소재물리전공",
+          "coreSubjects": [],
+          "recSubjects": [
+            "수학Ⅰ",
+            "수학Ⅱ",
+            "미적분",
+            "확률과 통계",
+            "물리학Ⅰ",
+            "기하",
+            "영어Ⅰ",
+            "영어Ⅱ",
+            "정보",
+            "화학Ⅰ",
+            "생명과학Ⅰ",
+            "물리학Ⅱ",
+            "융합과학",
+            "독서",
+            "영어 회화",
+            "영어 독해와 작문",
+            "공학 일반"
+          ]
+        }
+      ]
+    },
+    {
+      "trackId": "공학",
+      "title": "공학",
+      "subtitle": "기계·전기전자·화공·신소재·건축·토목·산업·항공우주 공학 계열",
+      "universityCount": 41,
+      "unitCount": 318,
+      "topCoreSubjects": [
+        {
+          "subject": "수학",
+          "unitCount": 83
+        },
+        {
+          "subject": "화학",
+          "unitCount": 81
+        },
+        {
+          "subject": "물리학",
+          "unitCount": 80
+        },
+        {
+          "subject": "미적분Ⅰ",
+          "unitCount": 67
+        },
+        {
+          "subject": "확률과 통계",
+          "unitCount": 67
+        },
+        {
+          "subject": "영어",
+          "unitCount": 58
+        },
+        {
+          "subject": "대수",
+          "unitCount": 49
+        },
+        {
+          "subject": "국어",
+          "unitCount": 40
+        },
+        {
+          "subject": "과학",
+          "unitCount": 40
+        },
+        {
+          "subject": "미적분Ⅱ",
+          "unitCount": 37
+        },
+        {
+          "subject": "생명과학",
+          "unitCount": 34
+        },
+        {
+          "subject": "기하",
+          "unitCount": 24
+        }
+      ],
+      "topRecSubjects": [
+        {
+          "subject": "미적분Ⅱ",
+          "unitCount": 62
+        },
+        {
+          "subject": "기하",
+          "unitCount": 57
+        },
+        {
+          "subject": "과학",
+          "unitCount": 35
+        },
+        {
+          "subject": "물리학",
+          "unitCount": 30
+        },
+        {
+          "subject": "화학",
+          "unitCount": 30
+        },
+        {
+          "subject": "역학과 에너지",
+          "unitCount": 27
+        },
+        {
+          "subject": "물질과 에너지",
+          "unitCount": 25
+        },
+        {
+          "subject": "수학",
+          "unitCount": 24
+        },
+        {
+          "subject": "전자기와 양자",
+          "unitCount": 22
+        },
+        {
+          "subject": "영어",
+          "unitCount": 21
+        },
+        {
+          "subject": "미적분",
+          "unitCount": 21
+        },
+        {
+          "subject": "세포와 물질대사",
+          "unitCount": 20
+        }
+      ],
+      "representativeSources": [
+        {
+          "uniName": "가톨릭대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 31,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "강원대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 90,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "강원대학교(삼척·도계)",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 97,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "건국대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 33,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "경기대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 61,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "경북대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 77,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "경희대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 33,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "고려대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 36,
+          "verifiedDate": "2025-09-30"
+        }
+      ],
+      "sampleUnits": [
+        {
+          "uniId": "U0005",
+          "uniName": "가톨릭대학교",
+          "unitId": "U0005::000",
+          "unit": "자유전공학부",
+          "coreSubjects": [],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::006",
+          "unit": "스마트팜융합 바이오시스템 공학과",
+          "coreSubjects": [
+            "영어Ⅰ",
+            "영어Ⅱ",
+            "영어독해와 작문",
+            "미적분Ⅰ",
+            "물리학"
+          ],
+          "recSubjects": [
+            "영어",
+            "수학",
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::007",
+          "unit": "식품생명공학과",
+          "coreSubjects": [
+            "미적분Ⅰ",
+            "확률과 통계",
+            "물리학",
+            "생명과학",
+            "화학"
+          ],
+          "recSubjects": [
+            "수학",
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::010",
+          "unit": "지역건설공학과",
+          "coreSubjects": [
+            "영어Ⅰ",
+            "영어Ⅱ",
+            "영어독해와 작문",
+            "미적분Ⅰ",
+            "물리학"
+          ],
+          "recSubjects": [
+            "영어",
+            "수학",
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::012",
+          "unit": "동물산업융합 학과",
+          "coreSubjects": [
+            "영어Ⅰ",
+            "영어Ⅱ",
+            "영어 독해와 작문",
+            "확률과 통계",
+            "생명과학",
+            "화학"
+          ],
+          "recSubjects": [
+            "영어",
+            "수학",
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::015",
+          "unit": "건축공학과",
+          "coreSubjects": [
+            "미적분",
+            "기하",
+            "물리학",
+            "정보",
+            "인공지능 기초"
+          ],
+          "recSubjects": [
+            "수학",
+            "과학",
+            "기술"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::016",
+          "unit": "건축학과 (5년제)",
+          "coreSubjects": [
+            "영어 독해와 작문",
+            "영어 발표와 토론",
+            "미적분",
+            "물리학"
+          ],
+          "recSubjects": [
+            "영어",
+            "수학",
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::017",
+          "unit": "기계융합 공학부",
+          "coreSubjects": [
+            "물리학",
+            "화학"
+          ],
+          "recSubjects": [
+            "영어",
+            "수학",
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::018",
+          "unit": "배터리융합 공학과",
+          "coreSubjects": [
+            "미적분",
+            "물리학",
+            "화학"
+          ],
+          "recSubjects": [
+            "영어",
+            "수학",
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::019",
+          "unit": "스마트산업 공학과",
+          "coreSubjects": [
+            "미적분",
+            "확률과 통계"
+          ],
+          "recSubjects": [
+            "영어",
+            "수학",
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::020",
+          "unit": "에너지자원 공학과",
+          "coreSubjects": [
+            "영어 독해와 작문",
+            "영어 발표와 토론",
+            "영어",
+            "수학",
+            "물리학",
+            "화학",
+            "지구과학"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::021",
+          "unit": "토목공학과",
+          "coreSubjects": [
+            "영어 독해와 작문",
+            "영어 발표와 토론",
+            "미적분",
+            "물리학"
+          ],
+          "recSubjects": [
+            "영어",
+            "수학",
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::022",
+          "unit": "화공·생물공학부",
+          "coreSubjects": [
+            "미적분",
+            "확률과 통계",
+            "물리학",
+            "생명과학",
+            "화학",
+            "융합과학 탐구"
+          ],
+          "recSubjects": [
+            "영어",
+            "수학",
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::023",
+          "unit": "환경공학과",
+          "coreSubjects": [
+            "미적분",
+            "확률과 통계",
+            "물리학",
+            "화학"
+          ],
+          "recSubjects": [
+            "영어",
+            "수학",
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::024",
+          "unit": "영상문화학과",
+          "coreSubjects": [
+            "화법과 언어",
+            "문학",
+            "독서와 작문",
+            "사회와 문화"
+          ],
+          "recSubjects": [
+            "국어",
+            "영어",
+            "사회"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::045",
+          "unit": "산림바이오 소재공학과",
+          "coreSubjects": [
+            "확률과 통계",
+            "물리학",
+            "화학",
+            "생명과학"
+          ],
+          "recSubjects": [
+            "영어",
+            "수학",
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::049",
+          "unit": "펄프제지 공학과",
+          "coreSubjects": [
+            "확률과 통계",
+            "물리학",
+            "화학",
+            "생명과학"
+          ],
+          "recSubjects": [
+            "영어",
+            "수학",
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::066",
+          "unit": "반도체 물리학과",
+          "coreSubjects": [
+            "미적분",
+            "확률과 통계",
+            "기하",
+            "물리학"
+          ],
+          "recSubjects": [
+            "수학",
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::072",
+          "unit": "전기전자 공학과",
+          "coreSubjects": [
+            "영어 독해와 작문",
+            "확률과 통계",
+            "미적분",
+            "물리학"
+          ],
+          "recSubjects": [
+            "영어",
+            "수학",
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::073",
+          "unit": "전자공학과",
+          "coreSubjects": [
+            "확률과 통계",
+            "미적분"
+          ],
+          "recSubjects": [
+            "영어",
+            "수학",
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::076",
+          "unit": "자유전공학부 (인문)",
+          "coreSubjects": [
+            "화법과 언어",
+            "독서와 작문"
+          ],
+          "recSubjects": [
+            "국어",
+            "영어",
+            "수학",
+            "사회"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::077",
+          "unit": "자유전공학부 (자연)",
+          "coreSubjects": [
+            "확률과 통계",
+            "미적분"
+          ],
+          "recSubjects": [
+            "국어",
+            "영어",
+            "수학",
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0010",
+          "uniName": "강원대학교(삼척·도계)",
+          "unitId": "U0010::000",
+          "unit": "그린에너지 공학과",
+          "coreSubjects": [
+            "미적분",
+            "물리학",
+            "화학"
+          ],
+          "recSubjects": [
+            "영어",
+            "수학",
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0010",
+          "uniName": "강원대학교(삼척·도계)",
+          "unitId": "U0010::001",
+          "unit": "기계공학과",
+          "coreSubjects": [
+            "영어 독해와 작문",
+            "영어 발표와 토론",
+            "미적분",
+            "물리학",
+            "화학"
+          ],
+          "recSubjects": [
+            "영어",
+            "수학",
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0010",
+          "uniName": "강원대학교(삼척·도계)",
+          "unitId": "U0010::002",
+          "unit": "도시건축학과 (5년제)",
+          "coreSubjects": [
+            "화법과 언어",
+            "독서와 작문",
+            "사회와 문화",
+            "물리학",
+            "인간과 철학",
+            "생태와 환경"
+          ],
+          "recSubjects": [
+            "국어",
+            "사회",
+            "과학",
+            "기술"
+          ]
+        },
+        {
+          "uniId": "U0010",
+          "uniName": "강원대학교(삼척·도계)",
+          "unitId": "U0010::003",
+          "unit": "미래토목 건설공학과",
+          "coreSubjects": [
+            "미적분",
+            "물리학"
+          ],
+          "recSubjects": [
+            "수학",
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0010",
+          "uniName": "강원대학교(삼척·도계)",
+          "unitId": "U0010::004",
+          "unit": "소방방재학부",
+          "coreSubjects": [
+            "확률과 통계",
+            "미적분",
+            "사회와 문화",
+            "물리학",
+            "화학"
+          ],
+          "recSubjects": [
+            "수학",
+            "사회",
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0010",
+          "uniName": "강원대학교(삼척·도계)",
+          "unitId": "U0010::005",
+          "unit": "전기공학과",
+          "coreSubjects": [
+            "영어 발표와 토론",
+            "미적분",
+            "물리학",
+            "화학"
+          ],
+          "recSubjects": [
+            "영어",
+            "수학",
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0010",
+          "uniName": "강원대학교(삼척·도계)",
+          "unitId": "U0010::006",
+          "unit": "첨단AI공학과",
+          "coreSubjects": [
+            "화법과 언어",
+            "독서와 작문",
+            "확률과 통계",
+            "국어",
+            "영어",
+            "수학",
+            "물리학"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0010",
+          "uniName": "강원대학교(삼척·도계)",
+          "unitId": "U0010::026",
+          "unit": "자유전공학부 (인문)",
+          "coreSubjects": [
+            "화법과 언어",
+            "독서와 작문",
+            "정치",
+            "경제",
+            "법과 사회"
+          ],
+          "recSubjects": [
+            "국어",
+            "사회"
+          ]
+        },
+        {
+          "uniId": "U0010",
+          "uniName": "강원대학교(삼척·도계)",
+          "unitId": "U0010::027",
+          "unit": "자유전공학부 (자연)",
+          "coreSubjects": [
+            "확률과 통계",
+            "미적분",
+            "화학",
+            "생명과학",
+            "국어"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0011",
+          "uniName": "건국대학교",
+          "unitId": "U0011::004",
+          "unit": "공과대학",
+          "coreSubjects": [
+            "수학",
+            "과학"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0011",
+          "uniName": "건국대학교",
+          "unitId": "U0011::005",
+          "unit": "KU자유전공학부",
+          "coreSubjects": [],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0014",
+          "uniName": "경기대학교",
+          "unitId": "U0014::001",
+          "unit": "자연/공학(수학과 제외)",
+          "coreSubjects": [
+            "국어",
+            "영어",
+            "수학",
+            "사회",
+            "과학",
+            "한국사"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0017",
+          "uniName": "경북대학교",
+          "unitId": "U0017::005",
+          "unit": "화학과, 생명공학부 생물학과",
+          "coreSubjects": [
+            "미적분Ⅰ",
+            "화학",
+            "생명과학"
+          ],
+          "recSubjects": [
+            "화학 반응의 세계",
+            "세포와 물질대사",
+            "생물의 유전"
+          ]
+        },
+        {
+          "uniId": "U0017",
+          "uniName": "경북대학교",
+          "unitId": "U0017::006",
+          "unit": "공과대학 전체",
+          "coreSubjects": [
+            "대수",
+            "미적분Ⅰ",
+            "확률과 통계",
+            "물리학",
+            "화학"
+          ],
+          "recSubjects": [
+            "미적분Ⅱ",
+            "기하",
+            "인공지능 수학",
+            "전자기와 양자",
+            "화학 반응의 세계",
+            "역학과 에너지",
+            "물질과 에너지"
+          ]
+        },
+        {
+          "uniId": "U0024",
+          "uniName": "경희대학교",
+          "unitId": "U0024::002",
+          "unit": "산업경영공학과",
+          "coreSubjects": [
+            "대수",
+            "미적분Ⅰ",
+            "확률과 통계",
+            "미적분Ⅱ"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0024",
+          "uniName": "경희대학교",
+          "unitId": "U0024::004",
+          "unit": "기계공학부",
+          "coreSubjects": [
+            "대수",
+            "미적분Ⅰ",
+            "확률과 통계",
+            "물리학",
+            "화학",
+            "미적분Ⅱ",
+            "기하",
+            "역학과 에너지",
+            "전자기와 양자"
+          ],
+          "recSubjects": [
+            "물질과 에너지",
+            "화학 반응의 세계"
+          ]
+        },
+        {
+          "uniId": "U0024",
+          "uniName": "경희대학교",
+          "unitId": "U0024::005",
+          "unit": "미래정보디스플레이 학부, 생체의공학과, 전자공학과, 반도체공학과",
+          "coreSubjects": [
+            "대수",
+            "미적분Ⅰ",
+            "확률과 통계",
+            "물리학",
+            "화학",
+            "미적분Ⅱ",
+            "기하",
+            "역학과 에너지",
+            "전자기와 양자"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0024",
+          "uniName": "경희대학교",
+          "unitId": "U0024::006",
+          "unit": "건축공학과, 사회기반시스템공학과",
+          "coreSubjects": [
+            "대수",
+            "미적분Ⅰ",
+            "확률과 통계",
+            "미적분Ⅱ",
+            "물리학"
+          ],
+          "recSubjects": [
+            "기하"
+          ]
+        }
+      ]
+    },
+    {
+      "trackId": "자연과학",
+      "title": "자연과학",
+      "subtitle": "수학·통계·물리·화학·생명과학·지구환경·농생명 계열",
+      "universityCount": 27,
+      "unitCount": 153,
+      "topCoreSubjects": [
+        {
+          "subject": "화학",
+          "unitCount": 40
+        },
+        {
+          "subject": "생명과학",
+          "unitCount": 39
+        },
+        {
+          "subject": "수학",
+          "unitCount": 30
+        },
+        {
+          "subject": "물리학",
+          "unitCount": 27
+        },
+        {
+          "subject": "확률과 통계",
+          "unitCount": 22
+        },
+        {
+          "subject": "미적분Ⅰ",
+          "unitCount": 21
+        },
+        {
+          "subject": "과학",
+          "unitCount": 21
+        },
+        {
+          "subject": "영어",
+          "unitCount": 19
+        },
+        {
+          "subject": "미적분Ⅱ",
+          "unitCount": 16
+        },
+        {
+          "subject": "지구과학",
+          "unitCount": 14
+        },
+        {
+          "subject": "대수",
+          "unitCount": 10
+        },
+        {
+          "subject": "물질과 에너지",
+          "unitCount": 10
+        }
+      ],
+      "topRecSubjects": [
+        {
+          "subject": "미적분Ⅱ",
+          "unitCount": 27
+        },
+        {
+          "subject": "기하",
+          "unitCount": 25
+        },
+        {
+          "subject": "과학",
+          "unitCount": 22
+        },
+        {
+          "subject": "화학",
+          "unitCount": 10
+        },
+        {
+          "subject": "생명과학",
+          "unitCount": 10
+        },
+        {
+          "subject": "영어",
+          "unitCount": 9
+        },
+        {
+          "subject": "물질과 에너지",
+          "unitCount": 8
+        },
+        {
+          "subject": "물리학",
+          "unitCount": 8
+        },
+        {
+          "subject": "수학",
+          "unitCount": 7
+        },
+        {
+          "subject": "세포와 물질대사",
+          "unitCount": 7
+        },
+        {
+          "subject": "생물의 유전",
+          "unitCount": 7
+        },
+        {
+          "subject": "화학 반응의 세계",
+          "unitCount": 7
+        }
+      ],
+      "representativeSources": [
+        {
+          "uniName": "가톨릭대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 31,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "강원대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 90,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "경기대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 61,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "경북대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 77,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "경희대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 33,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "고려대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 36,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "동국대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 43,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "동아대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 69,
+          "verifiedDate": "2025-09-30"
+        }
+      ],
+      "sampleUnits": [
+        {
+          "uniId": "U0005",
+          "uniName": "가톨릭대학교",
+          "unitId": "U0005::002",
+          "unit": "국어국문학과, 철학과, 국사학과, 영어영문학부, 중국언어문화학과, 일어일본문화학과, 프랑스어문화학과, 국제학부, 법학과, 아동학과, 신학과",
+          "coreSubjects": [],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0005",
+          "uniName": "가톨릭대학교",
+          "unitId": "U0005::005",
+          "unit": "화학과",
+          "coreSubjects": [
+            "화학",
+            "수학"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::002",
+          "unit": "경제·정보 통계학부",
+          "coreSubjects": [
+            "미적분Ⅰ",
+            "확률과 통계",
+            "사회와 문화",
+            "경제"
+          ],
+          "recSubjects": [
+            "국어",
+            "영어",
+            "수학",
+            "사회"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::005",
+          "unit": "생물자원 과학부",
+          "coreSubjects": [
+            "생명과학",
+            "화학"
+          ],
+          "recSubjects": [
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::008",
+          "unit": "원예학과",
+          "coreSubjects": [
+            "생명과학",
+            "화학"
+          ],
+          "recSubjects": [
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::009",
+          "unit": "식품자원경제 학과",
+          "coreSubjects": [
+            "확률과 통계",
+            "수학",
+            "사회"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::011",
+          "unit": "생명·환경융합 학부",
+          "coreSubjects": [
+            "생명과학",
+            "화학",
+            "물리학",
+            "지구과학"
+          ],
+          "recSubjects": [
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::013",
+          "unit": "동물응용과학과",
+          "coreSubjects": [
+            "영어 발표와 토론",
+            "생명과학",
+            "화학"
+          ],
+          "recSubjects": [
+            "영어",
+            "수학",
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::014",
+          "unit": "동물자원과학과",
+          "coreSubjects": [
+            "확률과 통계",
+            "생명과학",
+            "화학"
+          ],
+          "recSubjects": [
+            "영어",
+            "수학",
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::044",
+          "unit": "산림경영학과",
+          "coreSubjects": [
+            "화법과 언어",
+            "독서와 작문",
+            "영어 독해와 작문",
+            "생명과학"
+          ],
+          "recSubjects": [
+            "국어",
+            "영어",
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::046",
+          "unit": "산림자원학과",
+          "coreSubjects": [
+            "화법과 언어",
+            "독서와 작문",
+            "영어 독해와 작문",
+            "생명과학",
+            "지구과학"
+          ],
+          "recSubjects": [
+            "국어",
+            "영어",
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::047",
+          "unit": "산림환경 보호학과",
+          "coreSubjects": [
+            "화법과 언어",
+            "독서와 작문",
+            "영어 독해와 작문",
+            "생명과학"
+          ],
+          "recSubjects": [
+            "국어",
+            "영어",
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::048",
+          "unit": "생태조경 디자인학과",
+          "coreSubjects": [
+            "한국지리 탐구",
+            "도시의 미래 탐구",
+            "생명과학",
+            "지구과학"
+          ],
+          "recSubjects": [
+            "국어",
+            "영어",
+            "사회",
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::067",
+          "unit": "생명과학과",
+          "coreSubjects": [
+            "생명과학",
+            "화학"
+          ],
+          "recSubjects": [
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::068",
+          "unit": "수학과",
+          "coreSubjects": [
+            "영어 독해와 작문",
+            "확률과 통계",
+            "미적분"
+          ],
+          "recSubjects": [
+            "영어",
+            "수학"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::069",
+          "unit": "지질·지구 물리학부",
+          "coreSubjects": [
+            "물리학",
+            "화학",
+            "생명과학",
+            "지구과학"
+          ],
+          "recSubjects": [
+            "영어",
+            "수학",
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::070",
+          "unit": "화학· 생화학부",
+          "coreSubjects": [
+            "확률과 통계",
+            "미적분",
+            "생명과학",
+            "화학"
+          ],
+          "recSubjects": [
+            "수학",
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0014",
+          "uniName": "경기대학교",
+          "unitId": "U0014::002",
+          "unit": "수학과",
+          "coreSubjects": [
+            "국어",
+            "영어",
+            "수학",
+            "과학",
+            "미적분Ⅱ"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0017",
+          "uniName": "경북대학교",
+          "unitId": "U0017::004",
+          "unit": "수학과, 통계학과, 물리학과",
+          "coreSubjects": [
+            "대수",
+            "미적분Ⅰ",
+            "확률과 통계",
+            "물리학"
+          ],
+          "recSubjects": [
+            "미적분Ⅱ",
+            "기하",
+            "인공지능 수학"
+          ]
+        },
+        {
+          "uniId": "U0017",
+          "uniName": "경북대학교",
+          "unitId": "U0017::008",
+          "unit": "농업생명과학 대학 전체 (식품자원경제 학과 제외)",
+          "coreSubjects": [
+            "대수",
+            "미적분Ⅰ",
+            "확률과 통계",
+            "물리학",
+            "미적분Ⅱ",
+            "화학 반응의 세계",
+            "생물의 유전",
+            "물질과 에너지"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0017",
+          "uniName": "경북대학교",
+          "unitId": "U0017::009",
+          "unit": "식품자원경제 학과",
+          "coreSubjects": [
+            "미적분Ⅰ",
+            "확률과 통계"
+          ],
+          "recSubjects": [
+            "미적분Ⅱ",
+            "경제수학"
+          ]
+        },
+        {
+          "uniId": "U0017",
+          "uniName": "경북대학교",
+          "unitId": "U0017::012",
+          "unit": "식품영양학과",
+          "coreSubjects": [
+            "생명과학",
+            "화학"
+          ],
+          "recSubjects": [
+            "세포와 물질대사",
+            "생물의 유전",
+            "물질과 에너지",
+            "화학 반응의 세계"
+          ]
+        },
+        {
+          "uniId": "U0024",
+          "uniName": "경희대학교",
+          "unitId": "U0024::000",
+          "unit": "수학과, 응용수학과",
+          "coreSubjects": [
+            "대수",
+            "미적분Ⅰ",
+            "확률과 통계",
+            "미적분Ⅱ",
+            "기하"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0024",
+          "uniName": "경희대학교",
+          "unitId": "U0024::003",
+          "unit": "물리학과, 응용물리학과",
+          "coreSubjects": [
+            "대수",
+            "미적분Ⅰ",
+            "확률과 통계",
+            "미적분Ⅱ",
+            "기하",
+            "물리학",
+            "역학과 에너지",
+            "전자기와 양자"
+          ],
+          "recSubjects": [
+            "화학",
+            "물질과 에너지"
+          ]
+        },
+        {
+          "uniId": "U0024",
+          "uniName": "경희대학교",
+          "unitId": "U0024::008",
+          "unit": "화학과, 응용화학과",
+          "coreSubjects": [
+            "대수",
+            "미적분Ⅰ",
+            "확률과 통계",
+            "미적분Ⅱ",
+            "화학",
+            "물질과 에너지",
+            "화학 반응의 세계"
+          ],
+          "recSubjects": [
+            "기하",
+            "물리학",
+            "생명과학"
+          ]
+        },
+        {
+          "uniId": "U0024",
+          "uniName": "경희대학교",
+          "unitId": "U0024::011",
+          "unit": "생물학과, 스마트팜과학과",
+          "coreSubjects": [
+            "대수",
+            "미적분Ⅰ",
+            "확률과 통계",
+            "화학",
+            "생명과학",
+            "세포와 물질대사"
+          ],
+          "recSubjects": [
+            "미적분Ⅱ",
+            "물리학"
+          ]
+        },
+        {
+          "uniId": "U0024",
+          "uniName": "경희대학교",
+          "unitId": "U0024::014",
+          "unit": "지리학과",
+          "coreSubjects": [
+            "대수",
+            "미적분Ⅰ",
+            "확률과 통계",
+            "지구과학"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0026",
+          "uniName": "고려대학교",
+          "unitId": "U0026::001",
+          "unit": "수학과",
+          "coreSubjects": [],
+          "recSubjects": [
+            "미적분Ⅱ",
+            "기하"
+          ]
+        },
+        {
+          "uniId": "U0026",
+          "uniName": "고려대학교",
+          "unitId": "U0026::002",
+          "unit": "물리학과",
+          "coreSubjects": [],
+          "recSubjects": [
+            "미적분Ⅱ",
+            "역학과 에너지",
+            "전자기와 양자"
+          ]
+        },
+        {
+          "uniId": "U0026",
+          "uniName": "고려대학교",
+          "unitId": "U0026::003",
+          "unit": "화학과",
+          "coreSubjects": [],
+          "recSubjects": [
+            "미적분Ⅱ",
+            "물질과 에너지",
+            "화학 반응의 세계"
+          ]
+        },
+        {
+          "uniId": "U0026",
+          "uniName": "고려대학교",
+          "unitId": "U0026::004",
+          "unit": "지구환경과학과",
+          "coreSubjects": [],
+          "recSubjects": [
+            "미적분Ⅱ",
+            "지구시스템과학",
+            "행성우주과학"
+          ]
+        },
+        {
+          "uniId": "U0071",
+          "uniName": "동국대학교",
+          "unitId": "U0071::020",
+          "unit": "수학과/통계학과",
+          "coreSubjects": [],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0071",
+          "uniName": "동국대학교",
+          "unitId": "U0071::021",
+          "unit": "화학과",
+          "coreSubjects": [
+            "물리학",
+            "화학"
+          ],
+          "recSubjects": [
+            "생명과학"
+          ]
+        },
+        {
+          "uniId": "U0071",
+          "uniName": "동국대학교",
+          "unitId": "U0071::022",
+          "unit": "물리학과",
+          "coreSubjects": [
+            "물리학",
+            "화학"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0076",
+          "uniName": "동아대학교",
+          "unitId": "U0076::000",
+          "unit": "철학생명의료 윤리학과",
+          "coreSubjects": [
+            "국어",
+            "사회"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0076",
+          "uniName": "동아대학교",
+          "unitId": "U0076::005",
+          "unit": "정보수학과",
+          "coreSubjects": [
+            "수학",
+            "과학"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0076",
+          "uniName": "동아대학교",
+          "unitId": "U0076::006",
+          "unit": "화학과",
+          "coreSubjects": [
+            "수학",
+            "과학"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0076",
+          "uniName": "동아대학교",
+          "unitId": "U0076::008",
+          "unit": "바이오메디컬학과",
+          "coreSubjects": [
+            "영어",
+            "과학"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0076",
+          "uniName": "동아대학교",
+          "unitId": "U0076::043",
+          "unit": "식품영양학과",
+          "coreSubjects": [
+            "영어",
+            "과학"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0087",
+          "uniName": "부산대학교",
+          "unitId": "U0087::002",
+          "unit": "수학과, 통계학과",
+          "coreSubjects": [
+            "확률과 통계",
+            "기하",
+            "미적분Ⅱ"
+          ],
+          "recSubjects": []
+        }
+      ]
+    },
+    {
+      "trackId": "상경·경영",
+      "title": "상경·경영",
+      "subtitle": "경제·경영·회계·금융·무역·통상·부동산 계열",
+      "universityCount": 26,
+      "unitCount": 70,
+      "topCoreSubjects": [
+        {
+          "subject": "수학",
+          "unitCount": 23
+        },
+        {
+          "subject": "영어",
+          "unitCount": 22
+        },
+        {
+          "subject": "확률과 통계",
+          "unitCount": 19
+        },
+        {
+          "subject": "사회",
+          "unitCount": 18
+        },
+        {
+          "subject": "미적분Ⅰ",
+          "unitCount": 17
+        },
+        {
+          "subject": "국어",
+          "unitCount": 12
+        },
+        {
+          "subject": "대수",
+          "unitCount": 12
+        },
+        {
+          "subject": "독서와 작문",
+          "unitCount": 11
+        },
+        {
+          "subject": "영어Ⅰ",
+          "unitCount": 10
+        },
+        {
+          "subject": "영어Ⅱ",
+          "unitCount": 10
+        },
+        {
+          "subject": "사회와 문화",
+          "unitCount": 10
+        },
+        {
+          "subject": "영어 독해와 작문",
+          "unitCount": 9
+        }
+      ],
+      "topRecSubjects": [
+        {
+          "subject": "경제",
+          "unitCount": 9
+        },
+        {
+          "subject": "경제 수학",
+          "unitCount": 8
+        },
+        {
+          "subject": "영어",
+          "unitCount": 6
+        },
+        {
+          "subject": "수학Ⅰ",
+          "unitCount": 6
+        },
+        {
+          "subject": "확률과 통계",
+          "unitCount": 6
+        },
+        {
+          "subject": "독서",
+          "unitCount": 6
+        },
+        {
+          "subject": "영어Ⅰ",
+          "unitCount": 6
+        },
+        {
+          "subject": "영어 독해와 작문",
+          "unitCount": 6
+        },
+        {
+          "subject": "사회문제 탐구",
+          "unitCount": 6
+        },
+        {
+          "subject": "수학Ⅱ",
+          "unitCount": 6
+        },
+        {
+          "subject": "세계사",
+          "unitCount": 6
+        },
+        {
+          "subject": "정치와 법",
+          "unitCount": 6
+        }
+      ],
+      "representativeSources": [
+        {
+          "uniName": "가톨릭대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 31,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "강원대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 90,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "강원대학교(삼척·도계)",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 97,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "건국대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 33,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "광운대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 39,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "국립한밭대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 84,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "국민대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 40,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "단국대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 61,
+          "verifiedDate": "2025-09-30"
+        }
+      ],
+      "sampleUnits": [
+        {
+          "uniId": "U0005",
+          "uniName": "가톨릭대학교",
+          "unitId": "U0005::001",
+          "unit": "인문사회계열",
+          "coreSubjects": [],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0005",
+          "uniName": "가톨릭대학교",
+          "unitId": "U0005::003",
+          "unit": "사회복지학과, 심리학과, 사회학과, 경영학과, 회계학과, 경제학과, 행정학과",
+          "coreSubjects": [],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::001",
+          "unit": "경영·회계학부",
+          "coreSubjects": [
+            "화법과 언어",
+            "독서와 작문",
+            "영어Ⅰ",
+            "영어Ⅱ",
+            "영어독해와 작문",
+            "미적분Ⅰ",
+            "확률과 통계"
+          ],
+          "recSubjects": [
+            "국어",
+            "영어",
+            "수학"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::003",
+          "unit": "관광경영학과",
+          "coreSubjects": [
+            "확률과 통계",
+            "세계사",
+            "사회와 문화",
+            "세계시민과 지리",
+            "한국지리"
+          ],
+          "recSubjects": [
+            "국어",
+            "영어",
+            "수학",
+            "사회",
+            "제2외국어"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::004",
+          "unit": "국제무역학과",
+          "coreSubjects": [
+            "화법과 언어",
+            "독서와 작문",
+            "영어Ⅰ",
+            "영어Ⅱ",
+            "영어독해와 작문",
+            "사회와 문화",
+            "경제",
+            "정치",
+            "법과 사회"
+          ],
+          "recSubjects": [
+            "국어",
+            "영어",
+            "사회"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::039",
+          "unit": "부동산학과",
+          "coreSubjects": [
+            "화법과 언어",
+            "독서와 작문",
+            "영어 독해와 작문",
+            "사회와 문화",
+            "사회문제 탐구"
+          ],
+          "recSubjects": [
+            "국어",
+            "영어",
+            "수학",
+            "사회"
+          ]
+        },
+        {
+          "uniId": "U0010",
+          "uniName": "강원대학교(삼척·도계)",
+          "unitId": "U0010::007",
+          "unit": "경제금융학과",
+          "coreSubjects": [
+            "확률과 통계",
+            "미적분",
+            "사회와 문화",
+            "경제"
+          ],
+          "recSubjects": [
+            "영어",
+            "수학",
+            "사회"
+          ]
+        },
+        {
+          "uniId": "U0011",
+          "uniName": "건국대학교",
+          "unitId": "U0011::002",
+          "unit": "사회과학대학, 경영대학, 부동산대학",
+          "coreSubjects": [
+            "국어",
+            "사회",
+            "수학"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0031",
+          "uniName": "광운대학교",
+          "unitId": "U0031::011",
+          "unit": "경영학부_경영학전공",
+          "coreSubjects": [
+            "화법과 언어",
+            "독서와 작문",
+            "문학",
+            "대수",
+            "미적분Ⅰ",
+            "확률과 통계",
+            "영어Ⅰ",
+            "영어Ⅱ",
+            "영어 독해와 작문",
+            "세계시민과 지리",
+            "현대사회와 윤리"
+          ],
+          "recSubjects": [
+            "기하",
+            "경제 수학",
+            "인공지능 수학",
+            "영어 발표와 토론",
+            "법과 사회",
+            "경제",
+            "윤리와 사상",
+            "국제 관계의 이해"
+          ]
+        },
+        {
+          "uniId": "U0031",
+          "uniName": "광운대학교",
+          "unitId": "U0031::013",
+          "unit": "국제통상학부",
+          "coreSubjects": [
+            "화법과 언어",
+            "독서와 작문",
+            "문학",
+            "대수",
+            "미적분Ⅰ",
+            "확률과 통계",
+            "영어Ⅰ",
+            "영어Ⅱ",
+            "영어 독해와 작문",
+            "세계시민과 지리",
+            "현대사회와 윤리"
+          ],
+          "recSubjects": [
+            "기하",
+            "경제 수학",
+            "인공지능 수학",
+            "영어 발표와 토론",
+            "법과 사회",
+            "경제",
+            "윤리와 사상",
+            "국제 관계의 이해"
+          ]
+        },
+        {
+          "uniId": "U0049",
+          "uniName": "국립한밭대학교",
+          "unitId": "U0049::008",
+          "unit": "경제학과",
+          "coreSubjects": [
+            "수학",
+            "사회"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0049",
+          "uniName": "국립한밭대학교",
+          "unitId": "U0049::009",
+          "unit": "융합경영학과",
+          "coreSubjects": [
+            "영어",
+            "사회"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0049",
+          "uniName": "국립한밭대학교",
+          "unitId": "U0049::010",
+          "unit": "회계사무학과",
+          "coreSubjects": [
+            "수학",
+            "사회"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0050",
+          "uniName": "국민대학교",
+          "unitId": "U0050::009",
+          "unit": "경제학과",
+          "coreSubjects": [
+            "미적분Ⅰ",
+            "확률과 통계"
+          ],
+          "recSubjects": [
+            "경제 수학",
+            "경제"
+          ]
+        },
+        {
+          "uniId": "U0050",
+          "uniName": "국민대학교",
+          "unitId": "U0050::010",
+          "unit": "국제통상학과",
+          "coreSubjects": [
+            "미적분Ⅰ",
+            "확률과 통계"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0050",
+          "uniName": "국민대학교",
+          "unitId": "U0050::011",
+          "unit": "경영학부",
+          "coreSubjects": [
+            "확률과 통계"
+          ],
+          "recSubjects": [
+            "경제 수학"
+          ]
+        },
+        {
+          "uniId": "U0050",
+          "uniName": "국민대학교",
+          "unitId": "U0050::012",
+          "unit": "경영학부_글로벌 경영전공, 기업경영학부[야], 회계세무학과[야]",
+          "coreSubjects": [],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0050",
+          "uniName": "국민대학교",
+          "unitId": "U0050::013",
+          "unit": "경영정보학부",
+          "coreSubjects": [
+            "확률과 통계"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0057",
+          "uniName": "단국대학교",
+          "unitId": "U0057::000",
+          "unit": "퇴계혁신칼리지, 인문계열광역, 사회계열광역, 문과대학, 법과대학, 사회과학대학, 경영경제대학, 프리무스국제대학, 사범대학",
+          "coreSubjects": [
+            "국어",
+            "수학",
+            "영어",
+            "사회"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0071",
+          "uniName": "동국대학교",
+          "unitId": "U0071::011",
+          "unit": "경영대학(광역화)",
+          "coreSubjects": [
+            "영어"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0076",
+          "uniName": "동아대학교",
+          "unitId": "U0076::015",
+          "unit": "경제학과",
+          "coreSubjects": [
+            "영어",
+            "수학"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0076",
+          "uniName": "동아대학교",
+          "unitId": "U0076::016",
+          "unit": "경영학과",
+          "coreSubjects": [
+            "영어",
+            "수학"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0076",
+          "uniName": "동아대학교",
+          "unitId": "U0076::017",
+          "unit": "경영정보학과",
+          "coreSubjects": [
+            "영어",
+            "수학"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0076",
+          "uniName": "동아대학교",
+          "unitId": "U0076::018",
+          "unit": "국제무역학과",
+          "coreSubjects": [
+            "영어",
+            "사회"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0076",
+          "uniName": "동아대학교",
+          "unitId": "U0076::019",
+          "unit": "관광경영학과",
+          "coreSubjects": [
+            "국어",
+            "영어",
+            "수학"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0076",
+          "uniName": "동아대학교",
+          "unitId": "U0076::020",
+          "unit": "금융학과",
+          "coreSubjects": [
+            "국어",
+            "영어",
+            "수학"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0076",
+          "uniName": "동아대학교",
+          "unitId": "U0076::021",
+          "unit": "지식서비스경영 학과",
+          "coreSubjects": [
+            "국어",
+            "영어",
+            "수학"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0076",
+          "uniName": "동아대학교",
+          "unitId": "U0076::048",
+          "unit": "글로벌비즈니스 학과",
+          "coreSubjects": [
+            "영어",
+            "수학",
+            "사회"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0087",
+          "uniName": "부산대학교",
+          "unitId": "U0087::000",
+          "unit": "경제학부",
+          "coreSubjects": [
+            "확률과 통계",
+            "미적분Ⅰ",
+            "미적분Ⅱ"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0087",
+          "uniName": "부산대학교",
+          "unitId": "U0087::001",
+          "unit": "경영학과",
+          "coreSubjects": [
+            "확률과 통계",
+            "미적분Ⅰ",
+            "미적분Ⅱ"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0095",
+          "uniName": "서울과학기술대학교",
+          "unitId": "U0095::020",
+          "unit": "MSDE학과",
+          "coreSubjects": [
+            "대수",
+            "미적분Ⅰ",
+            "확률과 통계",
+            "물리학",
+            "미적분Ⅱ",
+            "기하",
+            "역학과 에너지",
+            "전자기와 양자"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0095",
+          "uniName": "서울과학기술대학교",
+          "unitId": "U0095::021",
+          "unit": "경영학과(글로벌테 크노경영전공)",
+          "coreSubjects": [
+            "대수",
+            "미적분Ⅰ",
+            "확률과 통계",
+            "미적분Ⅱ"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0098",
+          "uniName": "서울대학교",
+          "unitId": "U0098::001",
+          "unit": "정치외교학부, 경제학부, 사회학과, 인류학과, 심리학과, 지리학과, 사회복지학과, 언론정보학과",
+          "coreSubjects": [
+            "제2외국어/한문"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0098",
+          "uniName": "서울대학교",
+          "unitId": "U0098::002",
+          "unit": "경영학과",
+          "coreSubjects": [
+            "제2외국어/한문"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0099",
+          "uniName": "서울시립대학교",
+          "unitId": "U0099::002",
+          "unit": "경제학부",
+          "coreSubjects": [
+            "수학"
+          ],
+          "recSubjects": [
+            "영어",
+            "사회"
+          ]
+        },
+        {
+          "uniId": "U0099",
+          "uniName": "서울시립대학교",
+          "unitId": "U0099::004",
+          "unit": "세무학과",
+          "coreSubjects": [
+            "국어",
+            "영어",
+            "수학",
+            "사회"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0099",
+          "uniName": "서울시립대학교",
+          "unitId": "U0099::005",
+          "unit": "경영학부",
+          "coreSubjects": [
+            "수학",
+            "영어"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0106",
+          "uniName": "성결대학교",
+          "unitId": "U0106::005",
+          "unit": "경영학과, 글로벌물류학과",
+          "coreSubjects": [],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0116",
+          "uniName": "숙명여자대학교",
+          "unitId": "U0116::009",
+          "unit": "가족자원경영학과",
+          "coreSubjects": [],
+          "recSubjects": [
+            "수학Ⅰ",
+            "확률과 통계",
+            "독서",
+            "영어Ⅰ",
+            "영어 독해와 작문",
+            "사회문제 탐구",
+            "고전과 윤리",
+            "수학Ⅱ",
+            "세계사",
+            "경제",
+            "정치와 법",
+            "사회·문화",
+            "생활과 윤리",
+            "윤리와 사상",
+            "화법과 작문",
+            "언어와 매체",
+            "문학",
+            "영어 회화",
+            "영어Ⅱ"
+          ]
+        },
+        {
+          "uniId": "U0116",
+          "uniName": "숙명여자대학교",
+          "unitId": "U0116::014",
+          "unit": "소비자경제학과",
+          "coreSubjects": [],
+          "recSubjects": [
+            "수학Ⅰ",
+            "확률과 통계",
+            "독서",
+            "영어Ⅰ",
+            "영어 독해와 작문",
+            "사회문제 탐구",
+            "고전과 윤리",
+            "수학Ⅱ",
+            "세계사",
+            "경제",
+            "정치와 법",
+            "사회·문화",
+            "생활과 윤리",
+            "윤리와 사상",
+            "화법과 작문",
+            "언어와 매체",
+            "문학",
+            "영어 회화",
+            "영어Ⅱ"
+          ]
+        }
+      ]
+    },
+    {
+      "trackId": "사범·교육",
+      "title": "사범·교육",
+      "subtitle": "초·중등 교육 및 교과교육학 계열",
+      "universityCount": 25,
+      "unitCount": 83,
+      "topCoreSubjects": [
+        {
+          "subject": "국어",
+          "unitCount": 22
+        },
+        {
+          "subject": "영어",
+          "unitCount": 16
+        },
+        {
+          "subject": "사회",
+          "unitCount": 10
+        },
+        {
+          "subject": "독서와 작문",
+          "unitCount": 9
+        },
+        {
+          "subject": "수학",
+          "unitCount": 8
+        },
+        {
+          "subject": "화법과 언어",
+          "unitCount": 6
+        },
+        {
+          "subject": "화학",
+          "unitCount": 6
+        },
+        {
+          "subject": "문학",
+          "unitCount": 5
+        },
+        {
+          "subject": "사회와 문화",
+          "unitCount": 4
+        },
+        {
+          "subject": "교육의 이해",
+          "unitCount": 4
+        },
+        {
+          "subject": "한문",
+          "unitCount": 4
+        },
+        {
+          "subject": "확률과 통계",
+          "unitCount": 4
+        }
+      ],
+      "topRecSubjects": [
+        {
+          "subject": "국어",
+          "unitCount": 9
+        },
+        {
+          "subject": "사회",
+          "unitCount": 8
+        },
+        {
+          "subject": "미적분Ⅱ",
+          "unitCount": 7
+        },
+        {
+          "subject": "기하",
+          "unitCount": 6
+        },
+        {
+          "subject": "영어",
+          "unitCount": 5
+        },
+        {
+          "subject": "과학",
+          "unitCount": 5
+        },
+        {
+          "subject": "윤리",
+          "unitCount": 4
+        },
+        {
+          "subject": "물질과 에너지",
+          "unitCount": 4
+        },
+        {
+          "subject": "화학 반응의 세계",
+          "unitCount": 4
+        },
+        {
+          "subject": "한문",
+          "unitCount": 3
+        },
+        {
+          "subject": "역사",
+          "unitCount": 3
+        },
+        {
+          "subject": "지리",
+          "unitCount": 3
+        }
+      ],
+      "representativeSources": [
+        {
+          "uniName": "강원대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 90,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "강원대학교(삼척·도계)",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 97,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "건국대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 33,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "경북대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 77,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "고려대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 36,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "광주교육대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 106,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "국민대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 40,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "덕성여자대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 43,
+          "verifiedDate": "2025-09-30"
+        }
+      ],
+      "sampleUnits": [
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::025",
+          "unit": "교육학과",
+          "coreSubjects": [
+            "화법과 언어",
+            "독서와 작문",
+            "사회와 문화",
+            "교육의 이해",
+            "논술"
+          ],
+          "recSubjects": [
+            "국어",
+            "영어",
+            "사회"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::026",
+          "unit": "국어교육과",
+          "coreSubjects": [
+            "화법과 언어",
+            "문학",
+            "독서와 작문",
+            "한국사",
+            "한문",
+            "한문 고전 읽기"
+          ],
+          "recSubjects": [
+            "국어",
+            "사회",
+            "한문"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::027",
+          "unit": "역사교육과",
+          "coreSubjects": [
+            "한국사",
+            "세계시민과 지리",
+            "세계사",
+            "한국지리 탐구",
+            "동아시아 역사 기행",
+            "한문"
+          ],
+          "recSubjects": [
+            "사회",
+            "한문"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::028",
+          "unit": "영어교육과",
+          "coreSubjects": [
+            "화법과 언어",
+            "문학",
+            "독서와 작문",
+            "영어Ⅰ",
+            "영어Ⅱ",
+            "영어 독해와 작문",
+            "영미 문학 읽기",
+            "영어 발표와 토론"
+          ],
+          "recSubjects": [
+            "국어",
+            "영어"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::029",
+          "unit": "윤리교육과",
+          "coreSubjects": [
+            "화법과 언어",
+            "독서와 작문",
+            "영어 독해와 작문",
+            "현대사회와 윤리",
+            "윤리와 사상",
+            "인문학과 윤리"
+          ],
+          "recSubjects": [
+            "국어",
+            "영어",
+            "사회"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::030",
+          "unit": "일반사회교육과",
+          "coreSubjects": [
+            "화법과 언어",
+            "독서와 작문",
+            "사회와 문화",
+            "국어",
+            "영어",
+            "경제",
+            "법과 사회"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::031",
+          "unit": "지리교육과",
+          "coreSubjects": [
+            "세계시민과 지리",
+            "한국지리 탐구",
+            "여행지리"
+          ],
+          "recSubjects": [
+            "국어",
+            "영어",
+            "사회"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::032",
+          "unit": "한문교육과",
+          "coreSubjects": [
+            "독서와 작문",
+            "문학",
+            "한국사",
+            "한문",
+            "한문 고전 읽기"
+          ],
+          "recSubjects": [
+            "국어",
+            "사회",
+            "한문"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::033",
+          "unit": "가정교육과",
+          "coreSubjects": [
+            "독서와 작문",
+            "생활과학 탐구"
+          ],
+          "recSubjects": [
+            "국어",
+            "사회",
+            "과학",
+            "기술",
+            "가정"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::034",
+          "unit": "과학교육학부",
+          "coreSubjects": [
+            "물리학",
+            "화학",
+            "생명과학",
+            "지구과학"
+          ],
+          "recSubjects": [
+            "수학",
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::035",
+          "unit": "수학교육과",
+          "coreSubjects": [
+            "영어 독해와 작문",
+            "미적분",
+            "기하",
+            "확률과 통계",
+            "생명과학"
+          ],
+          "recSubjects": [
+            "영어",
+            "수학",
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::036",
+          "unit": "체육교육과",
+          "coreSubjects": [
+            "체육",
+            "운동과 건강",
+            "스포츠 문화",
+            "스포츠 과학"
+          ],
+          "recSubjects": [
+            "국어",
+            "체육"
+          ]
+        },
+        {
+          "uniId": "U0010",
+          "uniName": "강원대학교(삼척·도계)",
+          "unitId": "U0010::012",
+          "unit": "유아교육과",
+          "coreSubjects": [
+            "화법과 언어",
+            "독서와 작문",
+            "문학",
+            "사회와 문화",
+            "교육학"
+          ],
+          "recSubjects": [
+            "국어",
+            "사회"
+          ]
+        },
+        {
+          "uniId": "U0011",
+          "uniName": "건국대학교",
+          "unitId": "U0011::001",
+          "unit": "사범대학",
+          "coreSubjects": [
+            "국어",
+            "영어",
+            "사회"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0017",
+          "uniName": "경북대학교",
+          "unitId": "U0017::010",
+          "unit": "사범대학 전체",
+          "coreSubjects": [],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0026",
+          "uniName": "고려대학교",
+          "unitId": "U0026::017",
+          "unit": "가정교육과",
+          "coreSubjects": [],
+          "recSubjects": [
+            "미적분Ⅱ"
+          ]
+        },
+        {
+          "uniId": "U0026",
+          "uniName": "고려대학교",
+          "unitId": "U0026::018",
+          "unit": "수학교육과",
+          "coreSubjects": [],
+          "recSubjects": [
+            "미적분Ⅱ",
+            "기하"
+          ]
+        },
+        {
+          "uniId": "U0034",
+          "uniName": "광주교육대학교",
+          "unitId": "U0034::000",
+          "unit": "초등교육과",
+          "coreSubjects": [],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0050",
+          "uniName": "국민대학교",
+          "unitId": "U0050::003",
+          "unit": "행정학과, 사회학과, 교육학과, 러시아·유라시아학과",
+          "coreSubjects": [],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0070",
+          "uniName": "덕성여자대학교",
+          "unitId": "U0070::000",
+          "unit": "인문사회, 유아교육과",
+          "coreSubjects": [
+            "국어",
+            "영어",
+            "사회"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0071",
+          "uniName": "동국대학교",
+          "unitId": "U0071::012",
+          "unit": "교육학과",
+          "coreSubjects": [],
+          "recSubjects": [
+            "역사",
+            "윤리",
+            "지리"
+          ]
+        },
+        {
+          "uniId": "U0071",
+          "uniName": "동국대학교",
+          "unitId": "U0071::013",
+          "unit": "국어교육과",
+          "coreSubjects": [
+            "국어"
+          ],
+          "recSubjects": [
+            "역사",
+            "윤리",
+            "지리"
+          ]
+        },
+        {
+          "uniId": "U0071",
+          "uniName": "동국대학교",
+          "unitId": "U0071::014",
+          "unit": "역사교육과",
+          "coreSubjects": [
+            "역사"
+          ],
+          "recSubjects": [
+            "지리",
+            "윤리"
+          ]
+        },
+        {
+          "uniId": "U0071",
+          "uniName": "동국대학교",
+          "unitId": "U0071::015",
+          "unit": "지리교육과",
+          "coreSubjects": [
+            "지리"
+          ],
+          "recSubjects": [
+            "역사",
+            "윤리"
+          ]
+        },
+        {
+          "uniId": "U0071",
+          "uniName": "동국대학교",
+          "unitId": "U0071::016",
+          "unit": "수학교육과",
+          "coreSubjects": [],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0071",
+          "uniName": "동국대학교",
+          "unitId": "U0071::017",
+          "unit": "가정교육과",
+          "coreSubjects": [
+            "화학",
+            "기술",
+            "가정"
+          ],
+          "recSubjects": [
+            "생명과학",
+            "정보"
+          ]
+        },
+        {
+          "uniId": "U0076",
+          "uniName": "동아대학교",
+          "unitId": "U0076::003",
+          "unit": "교육학과",
+          "coreSubjects": [
+            "국어",
+            "영어",
+            "사회"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0087",
+          "uniName": "부산대학교",
+          "unitId": "U0087::010",
+          "unit": "수학교육과",
+          "coreSubjects": [
+            "확률과 통계",
+            "기하",
+            "미적분Ⅱ"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0098",
+          "uniName": "서울대학교",
+          "unitId": "U0098::004",
+          "unit": "교육학과, 국어교육과, 영어교육과, 독어교육과, 불어교육과, 사회교육과, 역사교육과, 지리교육과, 윤리교육과",
+          "coreSubjects": [
+            "제2외국어/한문"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0098",
+          "uniName": "서울대학교",
+          "unitId": "U0098::025",
+          "unit": "수학교육과",
+          "coreSubjects": [],
+          "recSubjects": [
+            "기하",
+            "미적분Ⅱ",
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0098",
+          "uniName": "서울대학교",
+          "unitId": "U0098::027",
+          "unit": "화학교육과",
+          "coreSubjects": [
+            "화학"
+          ],
+          "recSubjects": [
+            "기하",
+            "미적분Ⅱ",
+            "과학"
+          ]
+        },
+        {
+          "uniId": "U0098",
+          "uniName": "서울대학교",
+          "unitId": "U0098::037",
+          "unit": "체육교육과",
+          "coreSubjects": [],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0116",
+          "uniName": "숙명여자대학교",
+          "unitId": "U0116::024",
+          "unit": "교육학부",
+          "coreSubjects": [],
+          "recSubjects": [
+            "교육학",
+            "사회·문화",
+            "생활과 윤리",
+            "윤리와 사상",
+            "화법과 작문",
+            "독서",
+            "언어와 매체",
+            "문학",
+            "영어 회화",
+            "영어Ⅰ",
+            "영어 독해와 작문",
+            "철학",
+            "논리학",
+            "심리학",
+            "진로와 직업",
+            "논술",
+            "수학Ⅰ",
+            "확률과 통계",
+            "실용 영어",
+            "사회문제 탐구",
+            "영어Ⅱ",
+            "한문Ⅰ"
+          ]
+        },
+        {
+          "uniId": "U0118",
+          "uniName": "숭실대학교",
+          "unitId": "U0118::002",
+          "unit": "사회복지학부, 행정학부, 정치외교학과, 정보사회학과, 언론홍보학과, 평생교육학과",
+          "coreSubjects": [
+            "국어",
+            "수학",
+            "사회"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0126",
+          "uniName": "영남대학교",
+          "unitId": "U0126::005",
+          "unit": "휴먼서비스학과, 국제개발새마을 학과, 국제한국어 교육전공",
+          "coreSubjects": [
+            "문학과 영상",
+            "직무 의사소통",
+            "경제 수학",
+            "인공지능 수학",
+            "영어 발표와 토론",
+            "심화 영어",
+            "직무 영어",
+            "한국지리 탐구",
+            "도시의 미래 탐구",
+            "동아시아 역사 기행",
+            "정치",
+            "법과 사회",
+            "경제",
+            "윤리와 사상",
+            "인문학과 윤리",
+            "국제 관계의 이해",
+            "세포와 물질대사",
+            "생물의 유전",
+            "운동과 건강",
+            "생활과학 탐구",
+            "인공지능 기초",
+            "데이터 과학",
+            "인간과 철학",
+            "논리와 사고",
+            "인간과 심리",
+            "교육의 이해",
+            "보건"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0126",
+          "uniName": "영남대학교",
+          "unitId": "U0126::012",
+          "unit": "교육학과, 국어교육과, 영어교육과, 한문교육과, 유아교육과",
+          "coreSubjects": [
+            "독서와 작문",
+            "문학",
+            "영어Ⅰ",
+            "영어Ⅱ",
+            "영어독해와 작문",
+            "세계사",
+            "사회와 문화",
+            "현대사회와 윤리",
+            "중국어",
+            "일본어",
+            "한문",
+            "문학과 영상",
+            "직무 의사소통",
+            "영미 문학 읽기",
+            "영어 발표와 토론",
+            "심화 영어",
+            "직무 영어",
+            "동아시아 역사 기행",
+            "정치",
+            "법과 사회",
+            "경제",
+            "윤리와 사상",
+            "인문학과 윤리",
+            "인공지능 기초",
+            "데이터 과학",
+            "한문 고전 읽기",
+            "인간과 철학",
+            "논리와 사고",
+            "인간과 심리",
+            "교육의 이해",
+            "삶과 종교"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0126",
+          "uniName": "영남대학교",
+          "unitId": "U0126::024",
+          "unit": "수학교육과",
+          "coreSubjects": [
+            "대수",
+            "미적분Ⅰ",
+            "확률과 통계",
+            "미적분Ⅱ",
+            "인공지능 수학",
+            "인공지능 기초",
+            "교육의 이해"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0142",
+          "uniName": "이화여자대학교",
+          "unitId": "U0142::008",
+          "unit": "과학교육과",
+          "coreSubjects": [],
+          "recSubjects": [
+            "미적분Ⅱ",
+            "기하",
+            "물리학",
+            "화학",
+            "생명과학",
+            "지구과학",
+            "역학과 에너지",
+            "전자기와 양자",
+            "물질과 에너지",
+            "화학 반응의 세계",
+            "세포와 물질대사",
+            "생물의 유전",
+            "지구시스템과학",
+            "행성우주과학"
+          ]
+        },
+        {
+          "uniId": "U0142",
+          "uniName": "이화여자대학교",
+          "unitId": "U0142::009",
+          "unit": "수학교육과",
+          "coreSubjects": [],
+          "recSubjects": [
+            "미적분Ⅱ",
+            "기하",
+            "물리학",
+            "화학",
+            "생명과학",
+            "지구과학",
+            "역학과 에너지",
+            "전자기와 양자",
+            "물질과 에너지",
+            "화학 반응의 세계",
+            "세포와 물질대사",
+            "생물의 유전",
+            "지구시스템과학",
+            "행성우주과학"
+          ]
+        },
+        {
+          "uniId": "U0148",
+          "uniName": "전남대학교",
+          "unitId": "U0148::016",
+          "unit": "국어교육과",
+          "coreSubjects": [
+            "국어"
+          ],
+          "recSubjects": []
+        }
+      ]
+    },
+    {
+      "trackId": "인문·어문",
+      "title": "인문·어문",
+      "subtitle": "국어·어문학·사학·철학·문화콘텐츠 계열",
+      "universityCount": 24,
+      "unitCount": 78,
+      "topCoreSubjects": [
+        {
+          "subject": "영어",
+          "unitCount": 28
+        },
+        {
+          "subject": "국어",
+          "unitCount": 27
+        },
+        {
+          "subject": "사회",
+          "unitCount": 18
+        },
+        {
+          "subject": "독서와 작문",
+          "unitCount": 9
+        },
+        {
+          "subject": "사회와 문화",
+          "unitCount": 8
+        },
+        {
+          "subject": "세계사",
+          "unitCount": 6
+        },
+        {
+          "subject": "문학",
+          "unitCount": 5
+        },
+        {
+          "subject": "한문",
+          "unitCount": 5
+        },
+        {
+          "subject": "중국어",
+          "unitCount": 5
+        },
+        {
+          "subject": "윤리와 사상",
+          "unitCount": 5
+        },
+        {
+          "subject": "화법과 언어",
+          "unitCount": 4
+        },
+        {
+          "subject": "영어 독해와 작문",
+          "unitCount": 4
+        }
+      ],
+      "topRecSubjects": [
+        {
+          "subject": "국어",
+          "unitCount": 12
+        },
+        {
+          "subject": "사회",
+          "unitCount": 12
+        },
+        {
+          "subject": "영어",
+          "unitCount": 10
+        },
+        {
+          "subject": "세계사",
+          "unitCount": 7
+        },
+        {
+          "subject": "한문",
+          "unitCount": 6
+        },
+        {
+          "subject": "화법과 작문",
+          "unitCount": 6
+        },
+        {
+          "subject": "독서",
+          "unitCount": 6
+        },
+        {
+          "subject": "언어와 매체",
+          "unitCount": 6
+        },
+        {
+          "subject": "문학",
+          "unitCount": 6
+        },
+        {
+          "subject": "영어 회화",
+          "unitCount": 6
+        },
+        {
+          "subject": "영어Ⅰ",
+          "unitCount": 6
+        },
+        {
+          "subject": "영어 독해와 작문",
+          "unitCount": 6
+        }
+      ],
+      "representativeSources": [
+        {
+          "uniName": "강원대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 90,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "강원대학교(삼척·도계)",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 97,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "건국대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 33,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "경기대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 61,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "경북대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 77,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "국립한밭대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 84,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "국민대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 40,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "동국대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 43,
+          "verifiedDate": "2025-09-30"
+        }
+      ],
+      "sampleUnits": [
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::058",
+          "unit": "국어국문학과",
+          "coreSubjects": [
+            "화법과 언어",
+            "독서와 작문",
+            "문학",
+            "세계사",
+            "동아시아 역사기행",
+            "한문",
+            "한문 고전 읽기"
+          ],
+          "recSubjects": [
+            "국어",
+            "사회",
+            "한문"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::059",
+          "unit": "독어독문학과",
+          "coreSubjects": [
+            "독서와 작문",
+            "문학",
+            "사회와 문화",
+            "독일어",
+            "심화 독일어",
+            "독일어 회화"
+          ],
+          "recSubjects": [
+            "국어",
+            "영어",
+            "제2외국어"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::060",
+          "unit": "불어불문학과",
+          "coreSubjects": [
+            "독서와 작문",
+            "문학",
+            "세계사",
+            "여행지리",
+            "프랑스어",
+            "심화 프랑스어"
+          ],
+          "recSubjects": [
+            "국어",
+            "영어",
+            "제2외국어"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::061",
+          "unit": "사학과",
+          "coreSubjects": [
+            "화법과 언어",
+            "독서와 작문",
+            "영어 독해와 작문",
+            "세계사",
+            "동아시아 역사기행",
+            "한문"
+          ],
+          "recSubjects": [
+            "국어",
+            "영어",
+            "사회",
+            "한문"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::062",
+          "unit": "영어영문학과",
+          "coreSubjects": [
+            "영미 문학 읽기",
+            "세계 문화와 영어"
+          ],
+          "recSubjects": [
+            "영어"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::063",
+          "unit": "일본학과",
+          "coreSubjects": [
+            "영어 발표와 토론",
+            "사회와 문화",
+            "일본어",
+            "심화 일본어",
+            "일본어 회화"
+          ],
+          "recSubjects": [
+            "영어",
+            "사회",
+            "제2외국어"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::064",
+          "unit": "중어중문학과",
+          "coreSubjects": [
+            "사회와 문화",
+            "중국어",
+            "심화중국어",
+            "일본어 회화"
+          ],
+          "recSubjects": [
+            "국어",
+            "사회",
+            "제2외국어"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::065",
+          "unit": "철학과",
+          "coreSubjects": [
+            "현대사회와 윤리",
+            "윤리와 사상",
+            "윤리문제 탐구",
+            "한문",
+            "인간과 철학",
+            "논리와 사고"
+          ],
+          "recSubjects": [
+            "국어",
+            "영어",
+            "사회",
+            "한문"
+          ]
+        },
+        {
+          "uniId": "U0010",
+          "uniName": "강원대학교(삼척·도계)",
+          "unitId": "U0010::008",
+          "unit": "공공행정학과",
+          "coreSubjects": [
+            "사회와 문화",
+            "경제"
+          ],
+          "recSubjects": [
+            "국어",
+            "영어",
+            "사회"
+          ]
+        },
+        {
+          "uniId": "U0010",
+          "uniName": "강원대학교(삼척·도계)",
+          "unitId": "U0010::009",
+          "unit": "관광학과",
+          "coreSubjects": [
+            "화법과 언어",
+            "독서와 작문",
+            "사회와 문화",
+            "여행지리"
+          ],
+          "recSubjects": [
+            "국어",
+            "영어",
+            "수학",
+            "사회"
+          ]
+        },
+        {
+          "uniId": "U0010",
+          "uniName": "강원대학교(삼척·도계)",
+          "unitId": "U0010::010",
+          "unit": "영어과",
+          "coreSubjects": [
+            "영어 독해와 작문",
+            "영어 발표와 토론",
+            "영미 문학 읽기",
+            "세계 문화와 영어"
+          ],
+          "recSubjects": [
+            "국어",
+            "영어"
+          ]
+        },
+        {
+          "uniId": "U0010",
+          "uniName": "강원대학교(삼척·도계)",
+          "unitId": "U0010::011",
+          "unit": "사회복지학과",
+          "coreSubjects": [
+            "화법과 언어",
+            "독서와 작문",
+            "정치",
+            "법과 사회",
+            "윤리와 사상",
+            "인간과 철학",
+            "인간과 심리"
+          ],
+          "recSubjects": [
+            "국어",
+            "사회"
+          ]
+        },
+        {
+          "uniId": "U0010",
+          "uniName": "강원대학교(삼척·도계)",
+          "unitId": "U0010::013",
+          "unit": "일본학과",
+          "coreSubjects": [
+            "동아시아역사기행",
+            "일본어",
+            "심화일본어",
+            "일본어 회화"
+          ],
+          "recSubjects": [
+            "사회",
+            "제2외국어/한문"
+          ]
+        },
+        {
+          "uniId": "U0011",
+          "uniName": "건국대학교",
+          "unitId": "U0011::000",
+          "unit": "문과대학",
+          "coreSubjects": [
+            "국어",
+            "영어",
+            "사회"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0014",
+          "uniName": "경기대학교",
+          "unitId": "U0014::000",
+          "unit": "인문/예체능",
+          "coreSubjects": [
+            "국어",
+            "영어",
+            "수학",
+            "사회",
+            "과학",
+            "한국사"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0017",
+          "uniName": "경북대학교",
+          "unitId": "U0017::000",
+          "unit": "독어독문학과",
+          "coreSubjects": [],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0017",
+          "uniName": "경북대학교",
+          "unitId": "U0017::001",
+          "unit": "중어중문학과, 일어일문학과",
+          "coreSubjects": [],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0017",
+          "uniName": "경북대학교",
+          "unitId": "U0017::002",
+          "unit": "사학과, 고고인류학과",
+          "coreSubjects": [
+            "세계사",
+            "사회와 문화"
+          ],
+          "recSubjects": [
+            "동아시아 역사기행"
+          ]
+        },
+        {
+          "uniId": "U0049",
+          "uniName": "국립한밭대학교",
+          "unitId": "U0049::007",
+          "unit": "공공행정학과, 영어영문학과, 일본어과, 중국어과",
+          "coreSubjects": [
+            "영어",
+            "사회"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0049",
+          "uniName": "국립한밭대학교",
+          "unitId": "U0049::011",
+          "unit": "신학과",
+          "coreSubjects": [
+            "국어",
+            "수학",
+            "영어",
+            "사회",
+            "과학",
+            "한국사"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0050",
+          "uniName": "국민대학교",
+          "unitId": "U0050::000",
+          "unit": "한국어문학부, 영어영문학부",
+          "coreSubjects": [],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0050",
+          "uniName": "국민대학교",
+          "unitId": "U0050::001",
+          "unit": "중어중문학과",
+          "coreSubjects": [
+            "중국어"
+          ],
+          "recSubjects": [
+            "중국어 회화",
+            "한문 고전 읽기"
+          ]
+        },
+        {
+          "uniId": "U0050",
+          "uniName": "국민대학교",
+          "unitId": "U0050::002",
+          "unit": "한국역사학과",
+          "coreSubjects": [
+            "한국사",
+            "동아시아사"
+          ],
+          "recSubjects": [
+            "세계사",
+            "한국지리",
+            "한문"
+          ]
+        },
+        {
+          "uniId": "U0071",
+          "uniName": "동국대학교",
+          "unitId": "U0071::002",
+          "unit": "국어국문·문예창작 학부",
+          "coreSubjects": [
+            "국어"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0071",
+          "uniName": "동국대학교",
+          "unitId": "U0071::003",
+          "unit": "영어영문학부",
+          "coreSubjects": [
+            "국어",
+            "영어"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0071",
+          "uniName": "동국대학교",
+          "unitId": "U0071::005",
+          "unit": "중어중문학과",
+          "coreSubjects": [
+            "국어",
+            "중국어"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0071",
+          "uniName": "동국대학교",
+          "unitId": "U0071::006",
+          "unit": "철학과",
+          "coreSubjects": [
+            "국어",
+            "윤리"
+          ],
+          "recSubjects": [
+            "한문"
+          ]
+        },
+        {
+          "uniId": "U0071",
+          "uniName": "동국대학교",
+          "unitId": "U0071::007",
+          "unit": "사학과",
+          "coreSubjects": [
+            "국어",
+            "역사"
+          ],
+          "recSubjects": [
+            "지리",
+            "윤리",
+            "한문"
+          ]
+        },
+        {
+          "uniId": "U0076",
+          "uniName": "동아대학교",
+          "unitId": "U0076::001",
+          "unit": "한국어문학과",
+          "coreSubjects": [
+            "국어",
+            "사회"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0076",
+          "uniName": "동아대학교",
+          "unitId": "U0076::002",
+          "unit": "역사고고미술사 학과",
+          "coreSubjects": [
+            "국어",
+            "영어",
+            "사회"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0076",
+          "uniName": "동아대학교",
+          "unitId": "U0076::004",
+          "unit": "아동학과",
+          "coreSubjects": [
+            "국어",
+            "영어",
+            "사회"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0076",
+          "uniName": "동아대학교",
+          "unitId": "U0076::049",
+          "unit": "영미학과",
+          "coreSubjects": [
+            "국어",
+            "영어",
+            "사회"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0098",
+          "uniName": "서울대학교",
+          "unitId": "U0098::000",
+          "unit": "국어국문학과, 중어중문학과, 영어영문학과, 불어불문학과, 독어독문학과, 노어노문학과, 서어서문학과, 언어학과, 아시아언어문명학부, 역사학부, 고고미술사학과, 철학과, 종교학과, 미학과",
+          "coreSubjects": [
+            "제2외국어/한문"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0099",
+          "uniName": "서울시립대학교",
+          "unitId": "U0099::006",
+          "unit": "영어영문학과",
+          "coreSubjects": [
+            "영어"
+          ],
+          "recSubjects": [
+            "국어",
+            "수학",
+            "사회"
+          ]
+        },
+        {
+          "uniId": "U0099",
+          "uniName": "서울시립대학교",
+          "unitId": "U0099::007",
+          "unit": "국어국문학과",
+          "coreSubjects": [
+            "국어"
+          ],
+          "recSubjects": [
+            "영어",
+            "사회"
+          ]
+        },
+        {
+          "uniId": "U0099",
+          "uniName": "서울시립대학교",
+          "unitId": "U0099::008",
+          "unit": "국사학과",
+          "coreSubjects": [
+            "역사"
+          ],
+          "recSubjects": [
+            "국어",
+            "사회"
+          ]
+        },
+        {
+          "uniId": "U0099",
+          "uniName": "서울시립대학교",
+          "unitId": "U0099::009",
+          "unit": "철학과",
+          "coreSubjects": [
+            "국어",
+            "영어",
+            "수학",
+            "사회"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0106",
+          "uniName": "성결대학교",
+          "unitId": "U0106::003",
+          "unit": "국어국문학과, 영어영문학과, 중어중문학과",
+          "coreSubjects": [],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0116",
+          "uniName": "숙명여자대학교",
+          "unitId": "U0116::000",
+          "unit": "한국어문학부",
+          "coreSubjects": [],
+          "recSubjects": [
+            "세계사",
+            "화법과 작문",
+            "독서",
+            "언어와 매체",
+            "문학",
+            "영어 회화",
+            "영어Ⅰ",
+            "영어 독해와 작문",
+            "영어Ⅱ",
+            "실용 국어",
+            "심화 국어",
+            "고전 읽기",
+            "영어권 문화",
+            "영미 문학 읽기",
+            "사회·문화",
+            "철학",
+            "논술",
+            "한문Ⅰ"
+          ]
+        },
+        {
+          "uniId": "U0116",
+          "uniName": "숙명여자대학교",
+          "unitId": "U0116::002",
+          "unit": "중어중문학부",
+          "coreSubjects": [],
+          "recSubjects": [
+            "세계사",
+            "화법과 작문",
+            "독서",
+            "언어와 매체",
+            "문학",
+            "영어 회화",
+            "영어Ⅰ",
+            "영어 독해와 작문",
+            "영어Ⅱ",
+            "실용 국어",
+            "심화 국어",
+            "고전 읽기",
+            "영어권 문화",
+            "영미 문학 읽기",
+            "사회·문화",
+            "철학",
+            "논술",
+            "한문Ⅰ"
+          ]
+        }
+      ]
+    },
+    {
+      "trackId": "사회과학",
+      "title": "사회과학",
+      "subtitle": "정치·외교·행정·법·심리·사회·언론·미디어 계열",
+      "universityCount": 18,
+      "unitCount": 69,
+      "topCoreSubjects": [
+        {
+          "subject": "사회",
+          "unitCount": 22
+        },
+        {
+          "subject": "영어",
+          "unitCount": 20
+        },
+        {
+          "subject": "국어",
+          "unitCount": 19
+        },
+        {
+          "subject": "독서와 작문",
+          "unitCount": 10
+        },
+        {
+          "subject": "사회와 문화",
+          "unitCount": 10
+        },
+        {
+          "subject": "법과 사회",
+          "unitCount": 10
+        },
+        {
+          "subject": "화법과 언어",
+          "unitCount": 8
+        },
+        {
+          "subject": "영어 독해와 작문",
+          "unitCount": 8
+        },
+        {
+          "subject": "윤리와 사상",
+          "unitCount": 8
+        },
+        {
+          "subject": "정치",
+          "unitCount": 7
+        },
+        {
+          "subject": "확률과 통계",
+          "unitCount": 6
+        },
+        {
+          "subject": "수학",
+          "unitCount": 6
+        }
+      ],
+      "topRecSubjects": [
+        {
+          "subject": "확률과 통계",
+          "unitCount": 11
+        },
+        {
+          "subject": "수학Ⅰ",
+          "unitCount": 9
+        },
+        {
+          "subject": "독서",
+          "unitCount": 9
+        },
+        {
+          "subject": "영어Ⅰ",
+          "unitCount": 9
+        },
+        {
+          "subject": "영어 독해와 작문",
+          "unitCount": 9
+        },
+        {
+          "subject": "사회문제 탐구",
+          "unitCount": 9
+        },
+        {
+          "subject": "고전과 윤리",
+          "unitCount": 9
+        },
+        {
+          "subject": "수학Ⅱ",
+          "unitCount": 9
+        },
+        {
+          "subject": "세계사",
+          "unitCount": 9
+        },
+        {
+          "subject": "경제",
+          "unitCount": 9
+        },
+        {
+          "subject": "정치와 법",
+          "unitCount": 9
+        },
+        {
+          "subject": "사회·문화",
+          "unitCount": 9
+        }
+      ],
+      "representativeSources": [
+        {
+          "uniName": "강원대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 90,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "경북대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 77,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "광운대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 39,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "국민대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 40,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "동국대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 43,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "동아대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 69,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "서울시립대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 52,
+          "verifiedDate": "2025-09-30"
+        },
+        {
+          "uniName": "성결대학교",
+          "sourceTitle": "한국대학교육협의회 「2028학년도 모집단위별 반영과목 및 대학별 권장과목 자료집」",
+          "sourceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26239",
+          "sourcePage": 61,
+          "verifiedDate": "2025-09-30"
+        }
+      ],
+      "sampleUnits": [
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::037",
+          "unit": "문화인류학과",
+          "coreSubjects": [
+            "세계시민과 지리",
+            "세계사"
+          ],
+          "recSubjects": [
+            "국어",
+            "영어",
+            "사회"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::038",
+          "unit": "미디어 커뮤니케이션 학과",
+          "coreSubjects": [
+            "화법과 언어",
+            "독서와 작문",
+            "영어 독해와 작문",
+            "영어 발표와 토론",
+            "사회와 문화",
+            "사회문제 탐구"
+          ],
+          "recSubjects": [
+            "국어",
+            "영어",
+            "사회"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::040",
+          "unit": "사회학과",
+          "coreSubjects": [
+            "화법과 언어",
+            "독서와 작문",
+            "확률과 통계",
+            "사회와 문화",
+            "정치",
+            "법과 사회",
+            "수학"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::041",
+          "unit": "심리학과",
+          "coreSubjects": [
+            "화법과 언어",
+            "독서와 작문",
+            "영어 독해와 작문",
+            "영어 발표와 토론",
+            "확률과 통계",
+            "사회와 문화"
+          ],
+          "recSubjects": [
+            "국어",
+            "영어",
+            "수학",
+            "사회"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::042",
+          "unit": "정치외교학과",
+          "coreSubjects": [
+            "화법과 언어",
+            "독서와 작문",
+            "확률과 통계",
+            "사회와 문화",
+            "정치",
+            "법과 사회"
+          ],
+          "recSubjects": [
+            "국어",
+            "수학",
+            "사회"
+          ]
+        },
+        {
+          "uniId": "U0009",
+          "uniName": "강원대학교",
+          "unitId": "U0009::043",
+          "unit": "행정학과",
+          "coreSubjects": [
+            "현대사회와 윤리",
+            "정치",
+            "법과 사회",
+            "윤리와 사상"
+          ],
+          "recSubjects": [
+            "국어",
+            "영어",
+            "사회"
+          ]
+        },
+        {
+          "uniId": "U0017",
+          "uniName": "경북대학교",
+          "unitId": "U0017::003",
+          "unit": "사회과학대학 전체",
+          "coreSubjects": [
+            "사회와 문화",
+            "세계시민과 지리",
+            "현대사회와 윤리",
+            "정치",
+            "인간과 심리"
+          ],
+          "recSubjects": [
+            "국제관계의 이해",
+            "한국지리 탐구",
+            "도시의 미래 탐구",
+            "인문학과 윤리"
+          ]
+        },
+        {
+          "uniId": "U0031",
+          "uniName": "광운대학교",
+          "unitId": "U0031::008",
+          "unit": "행정학과",
+          "coreSubjects": [
+            "화법과 언어",
+            "독서와 작문",
+            "문학",
+            "주제 탐구 독서",
+            "문학과 영상",
+            "영어Ⅰ",
+            "영어Ⅱ",
+            "영어 독해와 작문",
+            "정치",
+            "법과 사회",
+            "경제",
+            "세계시민과 지리",
+            "윤리와 사상",
+            "한문"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0031",
+          "uniName": "광운대학교",
+          "unitId": "U0031::009",
+          "unit": "법학과",
+          "coreSubjects": [
+            "화법과 언어",
+            "독서와 작문",
+            "문학",
+            "주제 탐구 독서",
+            "문학과 영상",
+            "영어Ⅰ",
+            "영어Ⅱ",
+            "영어 독해와 작문",
+            "정치",
+            "법과 사회",
+            "경제",
+            "세계시민과 지리",
+            "윤리와 사상",
+            "한문"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0031",
+          "uniName": "광운대학교",
+          "unitId": "U0031::010",
+          "unit": "국제학부",
+          "coreSubjects": [
+            "화법과 언어",
+            "독서와 작문",
+            "문학",
+            "주제 탐구 독서",
+            "문학과 영상",
+            "영어Ⅰ",
+            "영어Ⅱ",
+            "영어 독해와 작문",
+            "정치",
+            "법과 사회",
+            "경제",
+            "세계시민과 지리",
+            "윤리와 사상",
+            "한문"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0050",
+          "uniName": "국민대학교",
+          "unitId": "U0050::004",
+          "unit": "정치외교학과",
+          "coreSubjects": [
+            "사회와 문화"
+          ],
+          "recSubjects": [
+            "정치",
+            "법과 사회",
+            "국제 관계의 이해",
+            "확률과 통계"
+          ]
+        },
+        {
+          "uniId": "U0050",
+          "uniName": "국민대학교",
+          "unitId": "U0050::005",
+          "unit": "미디어광고학부 미디어전공",
+          "coreSubjects": [],
+          "recSubjects": [
+            "확률과 통계"
+          ]
+        },
+        {
+          "uniId": "U0050",
+          "uniName": "국민대학교",
+          "unitId": "U0050::006",
+          "unit": "미디어광고학부 광고홍보학전공",
+          "coreSubjects": [],
+          "recSubjects": [
+            "문학과 영상",
+            "영어 발표와 토론"
+          ]
+        },
+        {
+          "uniId": "U0050",
+          "uniName": "국민대학교",
+          "unitId": "U0050::007",
+          "unit": "동아시아국제학부",
+          "coreSubjects": [
+            "화법과 언어"
+          ],
+          "recSubjects": [
+            "동아시아 역사 기행",
+            "국제 관계의 이해"
+          ]
+        },
+        {
+          "uniId": "U0050",
+          "uniName": "국민대학교",
+          "unitId": "U0050::008",
+          "unit": "법학부",
+          "coreSubjects": [],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0071",
+          "uniName": "동국대학교",
+          "unitId": "U0071::008",
+          "unit": "법학과",
+          "coreSubjects": [
+            "국어"
+          ],
+          "recSubjects": [
+            "윤리"
+          ]
+        },
+        {
+          "uniId": "U0071",
+          "uniName": "동국대학교",
+          "unitId": "U0071::009",
+          "unit": "정치외교학전공, 행정학전공, 북한학전공, 광고홍보학과, 미디어커뮤니케이션학 전공",
+          "coreSubjects": [],
+          "recSubjects": [
+            "역사",
+            "윤리",
+            "지리"
+          ]
+        },
+        {
+          "uniId": "U0071",
+          "uniName": "동국대학교",
+          "unitId": "U0071::010",
+          "unit": "경찰행정학부",
+          "coreSubjects": [],
+          "recSubjects": [
+            "역사",
+            "윤리",
+            "지리"
+          ]
+        },
+        {
+          "uniId": "U0076",
+          "uniName": "동아대학교",
+          "unitId": "U0076::009",
+          "unit": "정치·사회학부_ 정치외교학전공",
+          "coreSubjects": [
+            "국어",
+            "영어",
+            "사회"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0076",
+          "uniName": "동아대학교",
+          "unitId": "U0076::010",
+          "unit": "정치·사회학부_ 사회학전공",
+          "coreSubjects": [
+            "국어",
+            "사회"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0076",
+          "uniName": "동아대학교",
+          "unitId": "U0076::011",
+          "unit": "행정학과",
+          "coreSubjects": [
+            "국어",
+            "영어",
+            "사회"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0076",
+          "uniName": "동아대학교",
+          "unitId": "U0076::012",
+          "unit": "사회복지학과",
+          "coreSubjects": [
+            "국어",
+            "영어",
+            "사회"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0076",
+          "uniName": "동아대학교",
+          "unitId": "U0076::013",
+          "unit": "미디어커뮤니 케이션학과",
+          "coreSubjects": [
+            "국어",
+            "영어",
+            "사회"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0076",
+          "uniName": "동아대학교",
+          "unitId": "U0076::014",
+          "unit": "경찰학과",
+          "coreSubjects": [
+            "국어",
+            "영어",
+            "사회"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0099",
+          "uniName": "서울시립대학교",
+          "unitId": "U0099::000",
+          "unit": "행정학과",
+          "coreSubjects": [
+            "국어",
+            "영어",
+            "수학",
+            "사회"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0099",
+          "uniName": "서울시립대학교",
+          "unitId": "U0099::003",
+          "unit": "사회복지학과",
+          "coreSubjects": [
+            "국어",
+            "영어",
+            "수학",
+            "사회"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0099",
+          "uniName": "서울시립대학교",
+          "unitId": "U0099::011",
+          "unit": "도시행정학과",
+          "coreSubjects": [
+            "국어",
+            "영어",
+            "수학",
+            "사회"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0099",
+          "uniName": "서울시립대학교",
+          "unitId": "U0099::012",
+          "unit": "도시사회학과",
+          "coreSubjects": [
+            "국어",
+            "영어",
+            "수학",
+            "사회"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0106",
+          "uniName": "성결대학교",
+          "unitId": "U0106::004",
+          "unit": "국제개발협력 학과, 행정학부, 사회복지학과, 관광학과",
+          "coreSubjects": [],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0116",
+          "uniName": "숙명여자대학교",
+          "unitId": "U0116::010",
+          "unit": "아동복지학부",
+          "coreSubjects": [],
+          "recSubjects": [
+            "수학Ⅰ",
+            "확률과 통계",
+            "독서",
+            "영어Ⅰ",
+            "영어 독해와 작문",
+            "사회문제 탐구",
+            "고전과 윤리",
+            "수학Ⅱ",
+            "세계사",
+            "경제",
+            "정치와 법",
+            "사회·문화",
+            "생활과 윤리",
+            "윤리와 사상",
+            "화법과 작문",
+            "언어와 매체",
+            "문학",
+            "영어 회화",
+            "영어Ⅱ"
+          ]
+        },
+        {
+          "uniId": "U0116",
+          "uniName": "숙명여자대학교",
+          "unitId": "U0116::011",
+          "unit": "정치외교학과",
+          "coreSubjects": [],
+          "recSubjects": [
+            "수학Ⅰ",
+            "확률과 통계",
+            "독서",
+            "영어Ⅰ",
+            "영어 독해와 작문",
+            "사회문제 탐구",
+            "고전과 윤리",
+            "수학Ⅱ",
+            "세계사",
+            "경제",
+            "정치와 법",
+            "사회·문화",
+            "생활과 윤리",
+            "윤리와 사상",
+            "화법과 작문",
+            "언어와 매체",
+            "문학",
+            "영어 회화",
+            "영어Ⅱ"
+          ]
+        },
+        {
+          "uniId": "U0116",
+          "uniName": "숙명여자대학교",
+          "unitId": "U0116::012",
+          "unit": "행정학과",
+          "coreSubjects": [],
+          "recSubjects": [
+            "수학Ⅰ",
+            "확률과 통계",
+            "독서",
+            "영어Ⅰ",
+            "영어 독해와 작문",
+            "사회문제 탐구",
+            "고전과 윤리",
+            "수학Ⅱ",
+            "세계사",
+            "경제",
+            "정치와 법",
+            "사회·문화",
+            "생활과 윤리",
+            "윤리와 사상",
+            "화법과 작문",
+            "언어와 매체",
+            "문학",
+            "영어 회화",
+            "영어Ⅱ"
+          ]
+        },
+        {
+          "uniId": "U0116",
+          "uniName": "숙명여자대학교",
+          "unitId": "U0116::013",
+          "unit": "홍보광고학과",
+          "coreSubjects": [],
+          "recSubjects": [
+            "수학Ⅰ",
+            "확률과 통계",
+            "독서",
+            "영어Ⅰ",
+            "영어 독해와 작문",
+            "사회문제 탐구",
+            "고전과 윤리",
+            "수학Ⅱ",
+            "세계사",
+            "경제",
+            "정치와 법",
+            "사회·문화",
+            "생활과 윤리",
+            "윤리와 사상",
+            "화법과 작문",
+            "언어와 매체",
+            "문학",
+            "영어 회화",
+            "영어Ⅱ"
+          ]
+        },
+        {
+          "uniId": "U0116",
+          "uniName": "숙명여자대학교",
+          "unitId": "U0116::015",
+          "unit": "사회심리학과",
+          "coreSubjects": [],
+          "recSubjects": [
+            "수학Ⅰ",
+            "확률과 통계",
+            "독서",
+            "영어Ⅰ",
+            "영어 독해와 작문",
+            "사회문제 탐구",
+            "고전과 윤리",
+            "수학Ⅱ",
+            "세계사",
+            "경제",
+            "정치와 법",
+            "사회·문화",
+            "생활과 윤리",
+            "윤리와 사상",
+            "화법과 작문",
+            "언어와 매체",
+            "문학",
+            "영어 회화",
+            "영어Ⅱ"
+          ]
+        },
+        {
+          "uniId": "U0116",
+          "uniName": "숙명여자대학교",
+          "unitId": "U0116::016",
+          "unit": "법학부",
+          "coreSubjects": [],
+          "recSubjects": [
+            "수학Ⅰ",
+            "확률과 통계",
+            "독서",
+            "영어Ⅰ",
+            "영어 독해와 작문",
+            "사회문제 탐구",
+            "고전과 윤리",
+            "수학Ⅱ",
+            "세계사",
+            "경제",
+            "정치와 법",
+            "사회·문화",
+            "생활과 윤리",
+            "윤리와 사상",
+            "화법과 작문",
+            "언어와 매체",
+            "문학",
+            "영어 회화",
+            "영어Ⅱ"
+          ]
+        },
+        {
+          "uniId": "U0116",
+          "uniName": "숙명여자대학교",
+          "unitId": "U0116::017",
+          "unit": "글로벌협력전공",
+          "coreSubjects": [],
+          "recSubjects": [
+            "수학Ⅰ",
+            "확률과 통계",
+            "독서",
+            "영어Ⅰ",
+            "영어 독해와 작문",
+            "사회문제 탐구",
+            "고전과 윤리",
+            "수학Ⅱ",
+            "세계사",
+            "경제",
+            "정치와 법",
+            "사회·문화",
+            "생활과 윤리",
+            "윤리와 사상",
+            "화법과 작문",
+            "언어와 매체",
+            "문학",
+            "영어 회화",
+            "영어Ⅱ"
+          ]
+        },
+        {
+          "uniId": "U0116",
+          "uniName": "숙명여자대학교",
+          "unitId": "U0116::018",
+          "unit": "앙트러프러너십전공",
+          "coreSubjects": [],
+          "recSubjects": [
+            "수학Ⅰ",
+            "확률과 통계",
+            "독서",
+            "영어Ⅰ",
+            "영어 독해와 작문",
+            "사회문제 탐구",
+            "고전과 윤리",
+            "수학Ⅱ",
+            "세계사",
+            "경제",
+            "정치와 법",
+            "사회·문화",
+            "생활과 윤리",
+            "윤리와 사상",
+            "화법과 작문",
+            "언어와 매체",
+            "문학",
+            "영어 회화",
+            "영어Ⅱ"
+          ]
+        },
+        {
+          "uniId": "U0116",
+          "uniName": "숙명여자대학교",
+          "unitId": "U0116::019",
+          "unit": "미디어학부",
+          "coreSubjects": [],
+          "recSubjects": [
+            "수학Ⅰ",
+            "확률과 통계",
+            "독서",
+            "영어Ⅰ",
+            "영어 독해와 작문",
+            "사회문제 탐구",
+            "고전과 윤리",
+            "수학Ⅱ",
+            "세계사",
+            "경제",
+            "정치와 법",
+            "사회·문화",
+            "생활과 윤리",
+            "윤리와 사상",
+            "화법과 작문",
+            "언어와 매체",
+            "문학",
+            "영어 회화",
+            "영어Ⅱ"
+          ]
+        },
+        {
+          "uniId": "U0118",
+          "uniName": "숭실대학교",
+          "unitId": "U0118::001",
+          "unit": "법학과, 국제법무학과",
+          "coreSubjects": [
+            "국어",
+            "영어"
+          ],
+          "recSubjects": []
+        },
+        {
+          "uniId": "U0126",
+          "uniName": "영남대학교",
+          "unitId": "U0126::002",
+          "unit": "사회학과",
+          "coreSubjects": [
+            "독서와 작문",
+            "문학",
+            "대수",
+            "확률과 통계",
+            "미적분Ⅰ",
+            "영어Ⅰ",
+            "영어Ⅱ",
+            "영어 독해와 작문",
+            "세계사",
+            "사회와 문화",
+            "현대사회와 윤리",
+            "생명과학",
+            "체육1",
+            "체육2",
+            "기술·가정",
+            "정보",
+            "한문"
+          ],
+          "recSubjects": []
+        }
+      ]
+    }
+  ]
+}

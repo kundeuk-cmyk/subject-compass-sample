@@ -1,0 +1,4660 @@
+{
+ "count": 931,
+ "subjects": [
+  {
+   "name": "AP 미시경제",
+   "gua": "사회",
+   "schools": 2
+  },
+  {
+   "name": "AP 미적분학Ⅰ",
+   "gua": "수학",
+   "schools": 1
+  },
+  {
+   "name": "AP 프로그래밍과 문제해결",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "AP미적분학Ⅰ",
+   "gua": "수학",
+   "schools": 2
+  },
+  {
+   "name": "AP일반물리Ⅰ",
+   "gua": "과학",
+   "schools": 3
+  },
+  {
+   "name": "AP일반물리Ⅱ",
+   "gua": "과학",
+   "schools": 2
+  },
+  {
+   "name": "AP일반생물학",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "AP일반화학Ⅰ",
+   "gua": "과학",
+   "schools": 3
+  },
+  {
+   "name": "AP일반화학Ⅱ",
+   "gua": "과학",
+   "schools": 2
+  },
+  {
+   "name": "AP프로그래밍과 문제해결",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "IB 지식이론 Ⅰ",
+   "gua": "기타",
+   "schools": 5
+  },
+  {
+   "name": "IB 지식이론 Ⅱ",
+   "gua": "기타",
+   "schools": 5
+  },
+  {
+   "name": "IB 지식이론 Ⅲ",
+   "gua": "기타",
+   "schools": 3
+  },
+  {
+   "name": "IB 지식이론 Ⅳ",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "가정",
+   "gua": "기술·가정/정보/교양",
+   "schools": 0
+  },
+  {
+   "name": "가정 과학",
+   "gua": "과학",
+   "schools": 56
+  },
+  {
+   "name": "간호의 기초",
+   "gua": "기타",
+   "schools": 6
+  },
+  {
+   "name": "감상",
+   "gua": "체육·예술",
+   "schools": 1
+  },
+  {
+   "name": "개교기념일",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "개학",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "거시경제학 탐구",
+   "gua": "사회",
+   "schools": 1
+  },
+  {
+   "name": "건강 걷기",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "건강걷기",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "건강한식생활및영양교육",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "건축 일반",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "건축일반",
+   "gua": "기타",
+   "schools": 3
+  },
+  {
+   "name": "게임 디자인",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "게임 프로그래밍",
+   "gua": "기타",
+   "schools": 3
+  },
+  {
+   "name": "겸릉",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "겸제",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "경계",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "경제",
+   "gua": "사회",
+   "schools": 979
+  },
+  {
+   "name": "경제 수학",
+   "gua": "수학",
+   "schools": 793
+  },
+  {
+   "name": "경제·금융교육",
+   "gua": "사회",
+   "schools": 1
+  },
+  {
+   "name": "고급 기하",
+   "gua": "수학",
+   "schools": 5
+  },
+  {
+   "name": "고급 대수",
+   "gua": "수학",
+   "schools": 86
+  },
+  {
+   "name": "고급 물리학",
+   "gua": "과학",
+   "schools": 157
+  },
+  {
+   "name": "고급 미적분",
+   "gua": "수학",
+   "schools": 87
+  },
+  {
+   "name": "고급 생명과학",
+   "gua": "과학",
+   "schools": 165
+  },
+  {
+   "name": "고급 수학Ⅰ",
+   "gua": "수학",
+   "schools": 24
+  },
+  {
+   "name": "고급 수학Ⅱ",
+   "gua": "수학",
+   "schools": 10
+  },
+  {
+   "name": "고급 지구과학",
+   "gua": "과학",
+   "schools": 106
+  },
+  {
+   "name": "고급 프로그래밍",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "고급 화학",
+   "gua": "과학",
+   "schools": 156
+  },
+  {
+   "name": "고급프로그래밍",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "고전 문학 감상",
+   "gua": "국어",
+   "schools": 1
+  },
+  {
+   "name": "고전 읽기",
+   "gua": "국어",
+   "schools": 321
+  },
+  {
+   "name": "고전과 윤리",
+   "gua": "국어",
+   "schools": 186
+  },
+  {
+   "name": "고전문학 감상",
+   "gua": "국어",
+   "schools": 3
+  },
+  {
+   "name": "공돌",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "공돌 한국사",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "공동",
+   "gua": "기타",
+   "schools": 3
+  },
+  {
+   "name": "공동 한국사2",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "공동교육과정",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "공동국어",
+   "gua": "국어",
+   "schools": 9
+  },
+  {
+   "name": "공동수학",
+   "gua": "수학",
+   "schools": 11
+  },
+  {
+   "name": "공물",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "공연실습",
+   "gua": "기타",
+   "schools": 4
+  },
+  {
+   "name": "공중 보건",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "공중보건",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "공통 지정",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "공통국어",
+   "gua": "국어",
+   "schools": 5
+  },
+  {
+   "name": "공통국어1",
+   "gua": "국어",
+   "schools": 1569
+  },
+  {
+   "name": "공통국어2",
+   "gua": "국어",
+   "schools": 1575
+  },
+  {
+   "name": "공통국에",
+   "gua": "기타",
+   "schools": 3
+  },
+  {
+   "name": "공통수학",
+   "gua": "수학",
+   "schools": 2
+  },
+  {
+   "name": "공통수학1",
+   "gua": "수학",
+   "schools": 736
+  },
+  {
+   "name": "공통수학1 문학",
+   "gua": "국어",
+   "schools": 1
+  },
+  {
+   "name": "공통수학2",
+   "gua": "수학",
+   "schools": 738
+  },
+  {
+   "name": "공통수학2 대수",
+   "gua": "수학",
+   "schools": 2
+  },
+  {
+   "name": "공통염어",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "공통영어",
+   "gua": "영어",
+   "schools": 1
+  },
+  {
+   "name": "공통영어1",
+   "gua": "영어",
+   "schools": 734
+  },
+  {
+   "name": "공통영어2",
+   "gua": "영어",
+   "schools": 737
+  },
+  {
+   "name": "공통영어2 영어Ⅰ",
+   "gua": "영어",
+   "schools": 2
+  },
+  {
+   "name": "공학 일반",
+   "gua": "기타",
+   "schools": 78
+  },
+  {
+   "name": "공학 커뮤니케이션",
+   "gua": "기타",
+   "schools": 3
+  },
+  {
+   "name": "과학",
+   "gua": "과학",
+   "schools": 0
+  },
+  {
+   "name": "과학 시민",
+   "gua": "사회",
+   "schools": 2
+  },
+  {
+   "name": "과학 탐구",
+   "gua": "과학",
+   "schools": 1
+  },
+  {
+   "name": "과학계열 진로 정보과학",
+   "gua": "과학",
+   "schools": 1
+  },
+  {
+   "name": "과학과제 연구",
+   "gua": "과학",
+   "schools": 255
+  },
+  {
+   "name": "과학교양",
+   "gua": "과학",
+   "schools": 3
+  },
+  {
+   "name": "과학사",
+   "gua": "과학",
+   "schools": 109
+  },
+  {
+   "name": "과학사/생활과 과학/융합과학 진로",
+   "gua": "과학",
+   "schools": 1
+  },
+  {
+   "name": "과학시민",
+   "gua": "사회",
+   "schools": 1
+  },
+  {
+   "name": "과학융합",
+   "gua": "과학",
+   "schools": 3
+  },
+  {
+   "name": "과학의 역사와",
+   "gua": "사회",
+   "schools": 1
+  },
+  {
+   "name": "과학의 역사와 문화",
+   "gua": "사회",
+   "schools": 783
+  },
+  {
+   "name": "과학창의연구",
+   "gua": "과학",
+   "schools": 5
+  },
+  {
+   "name": "과학탐구실험",
+   "gua": "과학",
+   "schools": 168
+  },
+  {
+   "name": "과학탐구실험1",
+   "gua": "과학",
+   "schools": 1517
+  },
+  {
+   "name": "과학탐구실험2",
+   "gua": "과학",
+   "schools": 1518
+  },
+  {
+   "name": "관광 일본어",
+   "gua": "기타",
+   "schools": 43
+  },
+  {
+   "name": "관광 중국어",
+   "gua": "국어",
+   "schools": 44
+  },
+  {
+   "name": "광고 콘텐츠 제작",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "광고 콘텐츠제작",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "교목실",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "교무실",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "교시",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "교양",
+   "gua": "기술·가정/정보/교양",
+   "schools": 1
+  },
+  {
+   "name": "교육과정박람회",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "교육과정부",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "교육의 이해",
+   "gua": "기타",
+   "schools": 501
+  },
+  {
+   "name": "교육정보부",
+   "gua": "기술·가정/정보/교양",
+   "schools": 1
+  },
+  {
+   "name": "교육학",
+   "gua": "기타",
+   "schools": 162
+  },
+  {
+   "name": "교장실",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "교통안전",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "국어",
+   "gua": "국어",
+   "schools": 254
+  },
+  {
+   "name": "국어2",
+   "gua": "국어",
+   "schools": 2
+  },
+  {
+   "name": "국어Ⅰ",
+   "gua": "국어",
+   "schools": 4
+  },
+  {
+   "name": "국어Ⅱ",
+   "gua": "국어",
+   "schools": 3
+  },
+  {
+   "name": "국에",
+   "gua": "기타",
+   "schools": 3
+  },
+  {
+   "name": "국제 경제",
+   "gua": "사회",
+   "schools": 101
+  },
+  {
+   "name": "국제 관계와 국제기구",
+   "gua": "사회",
+   "schools": 13
+  },
+  {
+   "name": "국제 관계의 이해",
+   "gua": "사회",
+   "schools": 448
+  },
+  {
+   "name": "국제 정치",
+   "gua": "사회",
+   "schools": 78
+  },
+  {
+   "name": "국제법",
+   "gua": "사회",
+   "schools": 6
+  },
+  {
+   "name": "국제현안과지역탐구",
+   "gua": "사회",
+   "schools": 1
+  },
+  {
+   "name": "군국",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "귀움을",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "근용 매체의사소통",
+   "gua": "국어",
+   "schools": 4
+  },
+  {
+   "name": "글로벌 이슈 세미나1",
+   "gua": "기타",
+   "schools": 3
+  },
+  {
+   "name": "글로벌 이슈와 토론",
+   "gua": "국어",
+   "schools": 6
+  },
+  {
+   "name": "금융 일반",
+   "gua": "사회",
+   "schools": 3
+  },
+  {
+   "name": "금융과 경제생활",
+   "gua": "사회",
+   "schools": 654
+  },
+  {
+   "name": "기가",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "기계기초공작",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "기계일반",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "기말고사",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "기본수학1",
+   "gua": "수학",
+   "schools": 23
+  },
+  {
+   "name": "기본수학2",
+   "gua": "수학",
+   "schools": 22
+  },
+  {
+   "name": "기본영어1",
+   "gua": "영어",
+   "schools": 20
+  },
+  {
+   "name": "기본영어2",
+   "gua": "영어",
+   "schools": 19
+  },
+  {
+   "name": "기술",
+   "gua": "기술·가정/정보/교양",
+   "schools": 0
+  },
+  {
+   "name": "기술·가정",
+   "gua": "기술·가정/정보/교양",
+   "schools": 523
+  },
+  {
+   "name": "기술·가정/정보",
+   "gua": "기술·가정/정보/교양",
+   "schools": 10
+  },
+  {
+   "name": "기술∙가정/정보",
+   "gua": "기술·가정/정보/교양",
+   "schools": 3
+  },
+  {
+   "name": "기술가정/한문",
+   "gua": "기술·가정/정보/교양",
+   "schools": 1
+  },
+  {
+   "name": "기술가정정보",
+   "gua": "기술·가정/정보/교양",
+   "schools": 1
+  },
+  {
+   "name": "기업 자원 통합관리",
+   "gua": "기타",
+   "schools": 3
+  },
+  {
+   "name": "기업과 경영",
+   "gua": "기타",
+   "schools": 5
+  },
+  {
+   "name": "기업과경영",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "기준시간",
+   "gua": "기타",
+   "schools": 3
+  },
+  {
+   "name": "기초전공체육실기",
+   "gua": "체육·예술",
+   "schools": 1
+  },
+  {
+   "name": "기초제도",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "기초체육전공실기",
+   "gua": "체육·예술",
+   "schools": 170
+  },
+  {
+   "name": "기하",
+   "gua": "수학",
+   "schools": 1158
+  },
+  {
+   "name": "기행",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "기후변화와 지속가능한 세계",
+   "gua": "과학",
+   "schools": 597
+  },
+  {
+   "name": "기후변화와 환경생태",
+   "gua": "과학",
+   "schools": 851
+  },
+  {
+   "name": "기후변화와지속가능한",
+   "gua": "과학",
+   "schools": 1
+  },
+  {
+   "name": "나워준후을",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "내선 공사",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "노동인권과 산업안전보건",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "노동인권과산업안전보건",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "노동절",
+   "gua": "기타",
+   "schools": 3
+  },
+  {
+   "name": "논리와 사고",
+   "gua": "기술·가정/정보/교양",
+   "schools": 419
+  },
+  {
+   "name": "논리학",
+   "gua": "기술·가정/정보/교양",
+   "schools": 37
+  },
+  {
+   "name": "논술",
+   "gua": "국어",
+   "schools": 598
+  },
+  {
+   "name": "논출",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "농업 생명 과학",
+   "gua": "과학",
+   "schools": 16
+  },
+  {
+   "name": "누계",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "누곰",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "누적 인원",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "능릉",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "능몽",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "능뭉",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "다문화 교육",
+   "gua": "사회",
+   "schools": 1
+  },
+  {
+   "name": "단체 운동",
+   "gua": "체육·예술",
+   "schools": 1
+  },
+  {
+   "name": "대수",
+   "gua": "수학",
+   "schools": 1536
+  },
+  {
+   "name": "대수-미적분Ⅰ",
+   "gua": "수학",
+   "schools": 2
+  },
+  {
+   "name": "대수학",
+   "gua": "수학",
+   "schools": 1
+  },
+  {
+   "name": "대체공휴일",
+   "gua": "기타",
+   "schools": 3
+  },
+  {
+   "name": "대학수학능력시험",
+   "gua": "수학",
+   "schools": 1
+  },
+  {
+   "name": "데이터과학",
+   "gua": "기타",
+   "schools": 573
+  },
+  {
+   "name": "데이터과학과 머신러닝",
+   "gua": "과학",
+   "schools": 4
+  },
+  {
+   "name": "도덕",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "도시의 미래 탐구",
+   "gua": "사회",
+   "schools": 779
+  },
+  {
+   "name": "독도교육",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "독서",
+   "gua": "국어",
+   "schools": 208
+  },
+  {
+   "name": "독서 글쓰기 토론과",
+   "gua": "국어",
+   "schools": 4
+  },
+  {
+   "name": "독서 토론 글쓰기",
+   "gua": "국어",
+   "schools": 2
+  },
+  {
+   "name": "독서 토론과 글쓰기",
+   "gua": "국어",
+   "schools": 838
+  },
+  {
+   "name": "독서와 작문",
+   "gua": "국어",
+   "schools": 1460
+  },
+  {
+   "name": "독일 문화",
+   "gua": "사회",
+   "schools": 1
+  },
+  {
+   "name": "독일어",
+   "gua": "기타",
+   "schools": 33
+  },
+  {
+   "name": "독일어 독해와 작문Ⅰ",
+   "gua": "국어",
+   "schools": 1
+  },
+  {
+   "name": "독일어 회화",
+   "gua": "기타",
+   "schools": 20
+  },
+  {
+   "name": "독일어Ⅰ",
+   "gua": "과학",
+   "schools": 6
+  },
+  {
+   "name": "독일어Ⅱ",
+   "gua": "과학",
+   "schools": 4
+  },
+  {
+   "name": "독일어권 문화",
+   "gua": "사회",
+   "schools": 21
+  },
+  {
+   "name": "독해와",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "동아시아 역사",
+   "gua": "사회",
+   "schools": 3
+  },
+  {
+   "name": "동아시아 역사 기행",
+   "gua": "사회",
+   "schools": 912
+  },
+  {
+   "name": "동아시아사",
+   "gua": "기타",
+   "schools": 225
+  },
+  {
+   "name": "동아시아사 역사 기행",
+   "gua": "사회",
+   "schools": 3
+  },
+  {
+   "name": "동양근대사 탐구",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "뒤르롬",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "드로잉",
+   "gua": "기타",
+   "schools": 27
+  },
+  {
+   "name": "드로잉 연구1",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "디자인 일반",
+   "gua": "기타",
+   "schools": 9
+  },
+  {
+   "name": "디저트 조리",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "디저트조리",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "디지털 논리 회로",
+   "gua": "기술·가정/정보/교양",
+   "schools": 2
+  },
+  {
+   "name": "디지털 디자인",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "디지털과 직업 생활",
+   "gua": "기타",
+   "schools": 3
+  },
+  {
+   "name": "디지털디자인",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "또는",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "러시아 문화",
+   "gua": "사회",
+   "schools": 6
+  },
+  {
+   "name": "러시아어",
+   "gua": "기타",
+   "schools": 8
+  },
+  {
+   "name": "러시아어 회화",
+   "gua": "기타",
+   "schools": 5
+  },
+  {
+   "name": "러시아어Ⅰ",
+   "gua": "기타",
+   "schools": 3
+  },
+  {
+   "name": "러시아어Ⅱ",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "로봇 기구 개발",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "로봇 소프트웨어 개발",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "로봇 하드웨어설계",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "로봇과 공학",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "로봇과 공학세계",
+   "gua": "기타",
+   "schools": 271
+  },
+  {
+   "name": "로봇과 공학세계/생활과학",
+   "gua": "과학",
+   "schools": 1
+  },
+  {
+   "name": "로봇소프트웨어개발",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "로컬크리에이팅",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "마케팅과 광고",
+   "gua": "기타",
+   "schools": 11
+  },
+  {
+   "name": "마케팅과광고",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "만화 콘텐츠 제작",
+   "gua": "기타",
+   "schools": 3
+  },
+  {
+   "name": "만화콘텐츠 제작",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "매체 미술",
+   "gua": "국어",
+   "schools": 1
+  },
+  {
+   "name": "매체 의사소통",
+   "gua": "국어",
+   "schools": 587
+  },
+  {
+   "name": "모용",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "목서",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "무용 독서토론과글쓰기",
+   "gua": "국어",
+   "schools": 2
+  },
+  {
+   "name": "문서관리",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "문예 창작 입문",
+   "gua": "국어",
+   "schools": 2
+  },
+  {
+   "name": "문예 창작의 이해",
+   "gua": "국어",
+   "schools": 4
+  },
+  {
+   "name": "문장론",
+   "gua": "기타",
+   "schools": 3
+  },
+  {
+   "name": "문제해결형 탐구프로젝트Ⅰ",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "문제해결형탐구프로젝트 Ⅰ",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "문학",
+   "gua": "국어",
+   "schools": 1555
+  },
+  {
+   "name": "문학 감상과 비평",
+   "gua": "국어",
+   "schools": 9
+  },
+  {
+   "name": "문학 개론",
+   "gua": "국어",
+   "schools": 1
+  },
+  {
+   "name": "문학-화법과 언어",
+   "gua": "국어",
+   "schools": 1
+  },
+  {
+   "name": "문학개론",
+   "gua": "국어",
+   "schools": 1
+  },
+  {
+   "name": "문학과 매체",
+   "gua": "국어",
+   "schools": 9
+  },
+  {
+   "name": "문학과 영상",
+   "gua": "국어",
+   "schools": 931
+  },
+  {
+   "name": "문학적 감성과 상상력",
+   "gua": "국어",
+   "schools": 2
+  },
+  {
+   "name": "문화",
+   "gua": "사회",
+   "schools": 2
+  },
+  {
+   "name": "문화로 보는 한국사",
+   "gua": "사회",
+   "schools": 21
+  },
+  {
+   "name": "물리Ⅰ",
+   "gua": "과학",
+   "schools": 1
+  },
+  {
+   "name": "물리Ⅱ",
+   "gua": "과학",
+   "schools": 2
+  },
+  {
+   "name": "물리학",
+   "gua": "과학",
+   "schools": 1162
+  },
+  {
+   "name": "물리학 II",
+   "gua": "과학",
+   "schools": 2
+  },
+  {
+   "name": "물리학 실험",
+   "gua": "과학",
+   "schools": 182
+  },
+  {
+   "name": "물리학 주제 토론",
+   "gua": "국어",
+   "schools": 2
+  },
+  {
+   "name": "물리학/화학/생명과학/지구과학",
+   "gua": "과학",
+   "schools": 1
+  },
+  {
+   "name": "물리학II",
+   "gua": "과학",
+   "schools": 1
+  },
+  {
+   "name": "물리학Ⅰ",
+   "gua": "과학",
+   "schools": 116
+  },
+  {
+   "name": "물리학Ⅱ",
+   "gua": "과학",
+   "schools": 293
+  },
+  {
+   "name": "물운",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "물운 공통국어2",
+   "gua": "국어",
+   "schools": 2
+  },
+  {
+   "name": "물질과 에너지",
+   "gua": "과학",
+   "schools": 1039
+  },
+  {
+   "name": "물질대사 세포와",
+   "gua": "과학",
+   "schools": 2
+  },
+  {
+   "name": "뭔움요",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "뮤지르공",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "미디어 영어",
+   "gua": "영어",
+   "schools": 728
+  },
+  {
+   "name": "미디어 콘텐츠 일반",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "미디어와 사회",
+   "gua": "사회",
+   "schools": 1
+  },
+  {
+   "name": "미디어정보리터러시",
+   "gua": "기술·가정/정보/교양",
+   "schools": 4
+  },
+  {
+   "name": "미디어콘텐츠일반",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "미래사회",
+   "gua": "사회",
+   "schools": 2
+  },
+  {
+   "name": "미래주제연구 Ⅰ",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "미래주제연구 Ⅱ",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "미래주제연구 Ⅲ",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "미래주제연구Ⅰ",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "미래주제연구Ⅱ",
+   "gua": "기타",
+   "schools": 4
+  },
+  {
+   "name": "미래주제연구Ⅲ",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "미를",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "미세먼지교육",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "미술",
+   "gua": "체육·예술",
+   "schools": 1321
+  },
+  {
+   "name": "미술 감상과",
+   "gua": "체육·예술",
+   "schools": 1
+  },
+  {
+   "name": "미술 감상과 비평",
+   "gua": "체육·예술",
+   "schools": 836
+  },
+  {
+   "name": "미술 매체 탐구",
+   "gua": "국어",
+   "schools": 5
+  },
+  {
+   "name": "미술 비평 감상과",
+   "gua": "체육·예술",
+   "schools": 1
+  },
+  {
+   "name": "미술 이론",
+   "gua": "체육·예술",
+   "schools": 1
+  },
+  {
+   "name": "미술 전공 실기",
+   "gua": "체육·예술",
+   "schools": 23
+  },
+  {
+   "name": "미술 창작",
+   "gua": "체육·예술",
+   "schools": 1022
+  },
+  {
+   "name": "미술 창작Ⅰ",
+   "gua": "체육·예술",
+   "schools": 2
+  },
+  {
+   "name": "미술/음악",
+   "gua": "체육·예술",
+   "schools": 6
+  },
+  {
+   "name": "미술과 매체",
+   "gua": "국어",
+   "schools": 469
+  },
+  {
+   "name": "미술과 사회",
+   "gua": "사회",
+   "schools": 4
+  },
+  {
+   "name": "미술사",
+   "gua": "체육·예술",
+   "schools": 13
+  },
+  {
+   "name": "미술실",
+   "gua": "체육·예술",
+   "schools": 1
+  },
+  {
+   "name": "미술실기Ⅰ",
+   "gua": "체육·예술",
+   "schools": 1
+  },
+  {
+   "name": "미술이론",
+   "gua": "체육·예술",
+   "schools": 8
+  },
+  {
+   "name": "미술창작/ 음악감상과비평",
+   "gua": "체육·예술",
+   "schools": 1
+  },
+  {
+   "name": "미시경제학 탐구",
+   "gua": "사회",
+   "schools": 1
+  },
+  {
+   "name": "미적분",
+   "gua": "수학",
+   "schools": 325
+  },
+  {
+   "name": "미적분I",
+   "gua": "수학",
+   "schools": 32
+  },
+  {
+   "name": "미적분Ⅰ",
+   "gua": "수학",
+   "schools": 1397
+  },
+  {
+   "name": "미적분Ⅰ 대수",
+   "gua": "수학",
+   "schools": 1
+  },
+  {
+   "name": "미적분Ⅱ",
+   "gua": "수학",
+   "schools": 890
+  },
+  {
+   "name": "미적분Ⅱ/경제수학",
+   "gua": "수학",
+   "schools": 1
+  },
+  {
+   "name": "미적분학Ⅰ",
+   "gua": "수학",
+   "schools": 2
+  },
+  {
+   "name": "미적분학Ⅱ",
+   "gua": "수학",
+   "schools": 2
+  },
+  {
+   "name": "미출감삼과비평",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "민주시민",
+   "gua": "사회",
+   "schools": 2
+  },
+  {
+   "name": "민주시민교육",
+   "gua": "사회",
+   "schools": 1
+  },
+  {
+   "name": "밀반",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "발명과 기업가정신",
+   "gua": "기술·가정/정보/교양",
+   "schools": 1
+  },
+  {
+   "name": "발명과 메이커",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "방교육",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "방학",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "방학일",
+   "gua": "기타",
+   "schools": 3
+  },
+  {
+   "name": "법과 사회",
+   "gua": "사회",
+   "schools": 962
+  },
+  {
+   "name": "베트남 문화",
+   "gua": "사회",
+   "schools": 1
+  },
+  {
+   "name": "베트남어",
+   "gua": "기타",
+   "schools": 5
+  },
+  {
+   "name": "베트남어Ⅰ",
+   "gua": "기타",
+   "schools": 3
+  },
+  {
+   "name": "베트남어Ⅱ",
+   "gua": "기타",
+   "schools": 3
+  },
+  {
+   "name": "병원실기",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "보건",
+   "gua": "기타",
+   "schools": 570
+  },
+  {
+   "name": "보건 간호",
+   "gua": "기타",
+   "schools": 3
+  },
+  {
+   "name": "보건간호",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "보건교육",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "보건실",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "보통과",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "보통교과",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "분용 스포츠생활2",
+   "gua": "체육·예술",
+   "schools": 4
+  },
+  {
+   "name": "비교 문화",
+   "gua": "사회",
+   "schools": 42
+  },
+  {
+   "name": "비즈니스 커뮤니케이션",
+   "gua": "기타",
+   "schools": 3
+  },
+  {
+   "name": "비판적 사고 연습",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "비평",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "빅 데이터 분석",
+   "gua": "기타",
+   "schools": 16
+  },
+  {
+   "name": "사무 관리",
+   "gua": "기타",
+   "schools": 4
+  },
+  {
+   "name": "사무 행정",
+   "gua": "기타",
+   "schools": 4
+  },
+  {
+   "name": "사물인터넷과 센서 제어",
+   "gua": "기타",
+   "schools": 4
+  },
+  {
+   "name": "사진 표현 기법",
+   "gua": "사회",
+   "schools": 1
+  },
+  {
+   "name": "사진표현기법",
+   "gua": "사회",
+   "schools": 1
+  },
+  {
+   "name": "사회",
+   "gua": "사회",
+   "schools": 7
+  },
+  {
+   "name": "사회 문제와 윤리",
+   "gua": "사회",
+   "schools": 2
+  },
+  {
+   "name": "사회 탐구 방법",
+   "gua": "사회",
+   "schools": 7
+  },
+  {
+   "name": "사회·문화",
+   "gua": "사회",
+   "schools": 215
+  },
+  {
+   "name": "사회과제 연구",
+   "gua": "사회",
+   "schools": 73
+  },
+  {
+   "name": "사회문제 탐구",
+   "gua": "사회",
+   "schools": 1040
+  },
+  {
+   "name": "사회와 문화",
+   "gua": "사회",
+   "schools": 1143
+  },
+  {
+   "name": "사회학 탐구",
+   "gua": "사회",
+   "schools": 1
+  },
+  {
+   "name": "삶과 종교",
+   "gua": "사회",
+   "schools": 146
+  },
+  {
+   "name": "상담 심리",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "상담심리",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "상담심리의 이해",
+   "gua": "기타",
+   "schools": 3
+  },
+  {
+   "name": "상담심리의이해",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "상담주간",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "상업 경제",
+   "gua": "사회",
+   "schools": 3
+  },
+  {
+   "name": "상업경제",
+   "gua": "사회",
+   "schools": 1
+  },
+  {
+   "name": "새해첫날",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "색채 일반",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "생각하기와표현하기",
+   "gua": "기타",
+   "schools": 3
+  },
+  {
+   "name": "생명과학",
+   "gua": "과학",
+   "schools": 1197
+  },
+  {
+   "name": "생명과학 II",
+   "gua": "과학",
+   "schools": 2
+  },
+  {
+   "name": "생명과학 과제연구",
+   "gua": "과학",
+   "schools": 1
+  },
+  {
+   "name": "생명과학 실험",
+   "gua": "과학",
+   "schools": 212
+  },
+  {
+   "name": "생명과학 주제 토론",
+   "gua": "국어",
+   "schools": 2
+  },
+  {
+   "name": "생명과학/지구과학",
+   "gua": "과학",
+   "schools": 2
+  },
+  {
+   "name": "생명과학II",
+   "gua": "과학",
+   "schools": 1
+  },
+  {
+   "name": "생명과학Ⅰ",
+   "gua": "과학",
+   "schools": 123
+  },
+  {
+   "name": "생명과학Ⅱ",
+   "gua": "과학",
+   "schools": 309
+  },
+  {
+   "name": "생명과학Ⅱ/지구과학Ⅱ",
+   "gua": "과학",
+   "schools": 1
+  },
+  {
+   "name": "생명과학세미나Ⅰ",
+   "gua": "과학",
+   "schools": 1
+  },
+  {
+   "name": "생물의 유전",
+   "gua": "과학",
+   "schools": 920
+  },
+  {
+   "name": "생애 설계와 자립",
+   "gua": "기타",
+   "schools": 31
+  },
+  {
+   "name": "생태와 환경",
+   "gua": "과학",
+   "schools": 678
+  },
+  {
+   "name": "생활과 과학",
+   "gua": "과학",
+   "schools": 258
+  },
+  {
+   "name": "생활과 윤리",
+   "gua": "사회",
+   "schools": 254
+  },
+  {
+   "name": "생활과 인성Ⅰ",
+   "gua": "기타",
+   "schools": 4
+  },
+  {
+   "name": "생활과 창의성",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "생활과 한문",
+   "gua": "기술·가정/정보/교양",
+   "schools": 13
+  },
+  {
+   "name": "생활과학탐구",
+   "gua": "기타",
+   "schools": 300
+  },
+  {
+   "name": "생활교양",
+   "gua": "기술·가정/정보/교양",
+   "schools": 1
+  },
+  {
+   "name": "생활안전",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "선택 고급 기하",
+   "gua": "수학",
+   "schools": 1
+  },
+  {
+   "name": "선택 드로잉",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "선택 스포츠 개론",
+   "gua": "체육·예술",
+   "schools": 2
+  },
+  {
+   "name": "선택 스포츠 교육",
+   "gua": "체육·예술",
+   "schools": 1
+  },
+  {
+   "name": "선택 스포츠 생리의학",
+   "gua": "체육·예술",
+   "schools": 2
+  },
+  {
+   "name": "선택 스포츠 생활1",
+   "gua": "체육·예술",
+   "schools": 57
+  },
+  {
+   "name": "선택 심화 영어Ⅰ",
+   "gua": "영어",
+   "schools": 1
+  },
+  {
+   "name": "선택 음악 이론",
+   "gua": "체육·예술",
+   "schools": 2
+  },
+  {
+   "name": "선택 이산 수학",
+   "gua": "수학",
+   "schools": 3
+  },
+  {
+   "name": "선택 지역 이해",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "선택 직무 영어",
+   "gua": "영어",
+   "schools": 7
+  },
+  {
+   "name": "선형대수학",
+   "gua": "수학",
+   "schools": 2
+  },
+  {
+   "name": "성공적인 직업 생활",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "성공적인 직업생활",
+   "gua": "기타",
+   "schools": 5
+  },
+  {
+   "name": "성공적인직업생활",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "세계",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "세계 문화와 영어",
+   "gua": "영어",
+   "schools": 783
+  },
+  {
+   "name": "세계 역사와 문화",
+   "gua": "사회",
+   "schools": 3
+  },
+  {
+   "name": "세계 영어 문화와",
+   "gua": "영어",
+   "schools": 2
+  },
+  {
+   "name": "세계/생물의 유전/행성우주",
+   "gua": "과학",
+   "schools": 1
+  },
+  {
+   "name": "세계문제와 미래사회",
+   "gua": "사회",
+   "schools": 14
+  },
+  {
+   "name": "세계문화지리",
+   "gua": "사회",
+   "schools": 1
+  },
+  {
+   "name": "세계사",
+   "gua": "사회",
+   "schools": 1161
+  },
+  {
+   "name": "세계시민",
+   "gua": "사회",
+   "schools": 8
+  },
+  {
+   "name": "세계시민과",
+   "gua": "사회",
+   "schools": 1
+  },
+  {
+   "name": "세계시민과 지리",
+   "gua": "사회",
+   "schools": 1118
+  },
+  {
+   "name": "세계시민교육",
+   "gua": "사회",
+   "schools": 2
+  },
+  {
+   "name": "세계유산 탐구",
+   "gua": "기타",
+   "schools": 4
+  },
+  {
+   "name": "세계지리",
+   "gua": "사회",
+   "schools": 215
+  },
+  {
+   "name": "세무 일반",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "세무일반",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "세포와 물질대사",
+   "gua": "과학",
+   "schools": 1059
+  },
+  {
+   "name": "소 계",
+   "gua": "기타",
+   "schools": 5
+  },
+  {
+   "name": "소인수",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "소프트웨어와 생활",
+   "gua": "기타",
+   "schools": 540
+  },
+  {
+   "name": "수탁",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "수학",
+   "gua": "수학",
+   "schools": 374
+  },
+  {
+   "name": "수학 I",
+   "gua": "수학",
+   "schools": 2
+  },
+  {
+   "name": "수학 II",
+   "gua": "수학",
+   "schools": 6
+  },
+  {
+   "name": "수학Ⅰ",
+   "gua": "수학",
+   "schools": 932
+  },
+  {
+   "name": "수학Ⅱ",
+   "gua": "수학",
+   "schools": 951
+  },
+  {
+   "name": "수학Ⅲ",
+   "gua": "수학",
+   "schools": 2
+  },
+  {
+   "name": "수학Ⅳ",
+   "gua": "수학",
+   "schools": 2
+  },
+  {
+   "name": "수학과 논리적 사고",
+   "gua": "수학",
+   "schools": 2
+  },
+  {
+   "name": "수학과 문화",
+   "gua": "수학",
+   "schools": 502
+  },
+  {
+   "name": "수학과제",
+   "gua": "수학",
+   "schools": 1
+  },
+  {
+   "name": "수학과제 탐구",
+   "gua": "수학",
+   "schools": 826
+  },
+  {
+   "name": "수학세미나Ⅰ",
+   "gua": "수학",
+   "schools": 1
+  },
+  {
+   "name": "수학적 사고와 적분",
+   "gua": "수학",
+   "schools": 2
+  },
+  {
+   "name": "수학적 사고와 통계",
+   "gua": "수학",
+   "schools": 4
+  },
+  {
+   "name": "수학포",
+   "gua": "수학",
+   "schools": 2
+  },
+  {
+   "name": "수학표",
+   "gua": "수학",
+   "schools": 1
+  },
+  {
+   "name": "수학프",
+   "gua": "수학",
+   "schools": 1
+  },
+  {
+   "name": "스마트문화앱콘텐츠제작",
+   "gua": "사회",
+   "schools": 1
+  },
+  {
+   "name": "스페인 문화",
+   "gua": "사회",
+   "schools": 1
+  },
+  {
+   "name": "스페인어",
+   "gua": "기타",
+   "schools": 63
+  },
+  {
+   "name": "스페인어 회화",
+   "gua": "기타",
+   "schools": 46
+  },
+  {
+   "name": "스페인어Ⅰ",
+   "gua": "기타",
+   "schools": 8
+  },
+  {
+   "name": "스페인어Ⅱ",
+   "gua": "기타",
+   "schools": 6
+  },
+  {
+   "name": "스페인어권 문화",
+   "gua": "사회",
+   "schools": 39
+  },
+  {
+   "name": "스포츠 개론",
+   "gua": "체육·예술",
+   "schools": 12
+  },
+  {
+   "name": "스포츠 경기 기술",
+   "gua": "체육·예술",
+   "schools": 9
+  },
+  {
+   "name": "스포츠 경기 분석",
+   "gua": "체육·예술",
+   "schools": 8
+  },
+  {
+   "name": "스포츠 경기 체력",
+   "gua": "체육·예술",
+   "schools": 17
+  },
+  {
+   "name": "스포츠 과학",
+   "gua": "과학",
+   "schools": 1403
+  },
+  {
+   "name": "스포츠 교육",
+   "gua": "체육·예술",
+   "schools": 10
+  },
+  {
+   "name": "스포츠 문화",
+   "gua": "사회",
+   "schools": 1414
+  },
+  {
+   "name": "스포츠 생리 의학",
+   "gua": "체육·예술",
+   "schools": 3
+  },
+  {
+   "name": "스포츠 생활",
+   "gua": "체육·예술",
+   "schools": 280
+  },
+  {
+   "name": "스포츠 생활 2",
+   "gua": "체육·예술",
+   "schools": 1
+  },
+  {
+   "name": "스포츠 생활1",
+   "gua": "체육·예술",
+   "schools": 602
+  },
+  {
+   "name": "스포츠 생활1 융합",
+   "gua": "체육·예술",
+   "schools": 4
+  },
+  {
+   "name": "스포츠 생활2",
+   "gua": "체육·예술",
+   "schools": 83
+  },
+  {
+   "name": "스포츠 생활2 융합",
+   "gua": "체육·예술",
+   "schools": 3
+  },
+  {
+   "name": "스포츠문화 스포츠과학",
+   "gua": "사회",
+   "schools": 1
+  },
+  {
+   "name": "스포츠생활1 융합",
+   "gua": "체육·예술",
+   "schools": 1
+  },
+  {
+   "name": "스포츠생활2",
+   "gua": "체육·예술",
+   "schools": 1072
+  },
+  {
+   "name": "스포츠생활Ⅰ",
+   "gua": "체육·예술",
+   "schools": 752
+  },
+  {
+   "name": "시각 디자인",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "시각디자인",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "시사 영어",
+   "gua": "영어",
+   "schools": 1
+  },
+  {
+   "name": "시사영어",
+   "gua": "영어",
+   "schools": 2
+  },
+  {
+   "name": "시창·청음",
+   "gua": "기타",
+   "schools": 6
+  },
+  {
+   "name": "시창⋅청음",
+   "gua": "기타",
+   "schools": 3
+  },
+  {
+   "name": "시창과 청음2",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "식품과 영양",
+   "gua": "기타",
+   "schools": 4
+  },
+  {
+   "name": "식품과영양",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "식품과학",
+   "gua": "과학",
+   "schools": 1
+  },
+  {
+   "name": "식품안전과 건강",
+   "gua": "기타",
+   "schools": 6
+  },
+  {
+   "name": "신정",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "실생활 영어 회화",
+   "gua": "영어",
+   "schools": 286
+  },
+  {
+   "name": "실생활 회화 영어",
+   "gua": "영어",
+   "schools": 1
+  },
+  {
+   "name": "실시",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "실용 경제",
+   "gua": "사회",
+   "schools": 8
+  },
+  {
+   "name": "실용 국어",
+   "gua": "기타",
+   "schools": 31
+  },
+  {
+   "name": "실용 수학",
+   "gua": "수학",
+   "schools": 31
+  },
+  {
+   "name": "실용 영어",
+   "gua": "영어",
+   "schools": 39
+  },
+  {
+   "name": "실용 통계",
+   "gua": "수학",
+   "schools": 635
+  },
+  {
+   "name": "실용경제",
+   "gua": "사회",
+   "schools": 41
+  },
+  {
+   "name": "심리학",
+   "gua": "기타",
+   "schools": 182
+  },
+  {
+   "name": "심화 국어",
+   "gua": "국어",
+   "schools": 253
+  },
+  {
+   "name": "심화 독일어",
+   "gua": "기타",
+   "schools": 7
+  },
+  {
+   "name": "심화 러시아어",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "심화 수학",
+   "gua": "수학",
+   "schools": 7
+  },
+  {
+   "name": "심화 수학Ⅰ",
+   "gua": "수학",
+   "schools": 104
+  },
+  {
+   "name": "심화 수학Ⅱ",
+   "gua": "수학",
+   "schools": 32
+  },
+  {
+   "name": "심화 스페인어",
+   "gua": "기타",
+   "schools": 17
+  },
+  {
+   "name": "심화 영어",
+   "gua": "영어",
+   "schools": 791
+  },
+  {
+   "name": "심화 영어 I",
+   "gua": "영어",
+   "schools": 1
+  },
+  {
+   "name": "심화 영어 II",
+   "gua": "영어",
+   "schools": 1
+  },
+  {
+   "name": "심화 영어 Ⅰ",
+   "gua": "영어",
+   "schools": 1
+  },
+  {
+   "name": "심화 영어 독해I",
+   "gua": "영어",
+   "schools": 1
+  },
+  {
+   "name": "심화 영어 독해Ⅰ",
+   "gua": "영어",
+   "schools": 19
+  },
+  {
+   "name": "심화 영어 독해Ⅱ",
+   "gua": "영어",
+   "schools": 5
+  },
+  {
+   "name": "심화 영어 작문Ⅰ",
+   "gua": "국어",
+   "schools": 8
+  },
+  {
+   "name": "심화 영어 작문Ⅱ",
+   "gua": "국어",
+   "schools": 3
+  },
+  {
+   "name": "심화 영어 회화",
+   "gua": "영어",
+   "schools": 1
+  },
+  {
+   "name": "심화 영어 회화Ⅰ",
+   "gua": "영어",
+   "schools": 28
+  },
+  {
+   "name": "심화 영어 회화Ⅱ",
+   "gua": "영어",
+   "schools": 18
+  },
+  {
+   "name": "심화 영어II",
+   "gua": "영어",
+   "schools": 1
+  },
+  {
+   "name": "심화 영어Ⅰ",
+   "gua": "영어",
+   "schools": 23
+  },
+  {
+   "name": "심화 영어Ⅱ",
+   "gua": "영어",
+   "schools": 11
+  },
+  {
+   "name": "심화 일본어",
+   "gua": "기타",
+   "schools": 384
+  },
+  {
+   "name": "심화 중국어",
+   "gua": "국어",
+   "schools": 369
+  },
+  {
+   "name": "심화 프랑스어",
+   "gua": "기타",
+   "schools": 17
+  },
+  {
+   "name": "심화영어Ⅰ",
+   "gua": "영어",
+   "schools": 1
+  },
+  {
+   "name": "심화지구과학",
+   "gua": "과학",
+   "schools": 1
+  },
+  {
+   "name": "심화체육전공실기",
+   "gua": "체육·예술",
+   "schools": 120
+  },
+  {
+   "name": "아동발달과 부모",
+   "gua": "기타",
+   "schools": 181
+  },
+  {
+   "name": "아랍어",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "아랍어Ⅰ",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "아랍어Ⅱ",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "양성평등교육",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "어울림 한마당",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "언어생활 탐구",
+   "gua": "국어",
+   "schools": 725
+  },
+  {
+   "name": "언어생활과 탐구",
+   "gua": "국어",
+   "schools": 4
+  },
+  {
+   "name": "언어생활과 한자",
+   "gua": "국어",
+   "schools": 392
+  },
+  {
+   "name": "언어와 매체",
+   "gua": "국어",
+   "schools": 269
+  },
+  {
+   "name": "에너지와 탄소 중립",
+   "gua": "과학",
+   "schools": 3
+  },
+  {
+   "name": "여행지리",
+   "gua": "사회",
+   "schools": 957
+  },
+  {
+   "name": "역사",
+   "gua": "사회",
+   "schools": 0
+  },
+  {
+   "name": "역사 과제연구",
+   "gua": "사회",
+   "schools": 1
+  },
+  {
+   "name": "역사/도덕포함",
+   "gua": "사회",
+   "schools": 1
+  },
+  {
+   "name": "역사로탐구하는",
+   "gua": "사회",
+   "schools": 1
+  },
+  {
+   "name": "역사학으로 국제사회 읽기",
+   "gua": "사회",
+   "schools": 1
+  },
+  {
+   "name": "역학과 에너지",
+   "gua": "과학",
+   "schools": 1042
+  },
+  {
+   "name": "연극",
+   "gua": "체육·예술",
+   "schools": 91
+  },
+  {
+   "name": "연극 감상과 비평",
+   "gua": "체육·예술",
+   "schools": 1
+  },
+  {
+   "name": "연극제작실습",
+   "gua": "체육·예술",
+   "schools": 3
+  },
+  {
+   "name": "연극제작실습 Ⅰ",
+   "gua": "체육·예술",
+   "schools": 2
+  },
+  {
+   "name": "연극제작실습 Ⅱ",
+   "gua": "체육·예술",
+   "schools": 2
+  },
+  {
+   "name": "연기",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "연기예술공연제작 Ⅰ",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "연중",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "영문학",
+   "gua": "국어",
+   "schools": 1
+  },
+  {
+   "name": "영미 문학 읽기",
+   "gua": "국어",
+   "schools": 718
+  },
+  {
+   "name": "영미 읽기 문학",
+   "gua": "국어",
+   "schools": 1
+  },
+  {
+   "name": "영상 제작 기초",
+   "gua": "기타",
+   "schools": 8
+  },
+  {
+   "name": "영상 제작의 이해",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "영상제작의 이해",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "영상제작의이해",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "영양·식생활 교육",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "영양교육",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "영어",
+   "gua": "영어",
+   "schools": 355
+  },
+  {
+   "name": "영어 I",
+   "gua": "영어",
+   "schools": 5
+  },
+  {
+   "name": "영어 II",
+   "gua": "영어",
+   "schools": 6
+  },
+  {
+   "name": "영어 독해와 작문",
+   "gua": "국어",
+   "schools": 706
+  },
+  {
+   "name": "영어 매체 비평Ⅰ",
+   "gua": "국어",
+   "schools": 1
+  },
+  {
+   "name": "영어 발표와 토론",
+   "gua": "국어",
+   "schools": 177
+  },
+  {
+   "name": "영어 작문 독해와",
+   "gua": "국어",
+   "schools": 1
+  },
+  {
+   "name": "영어 토론 발표와",
+   "gua": "국어",
+   "schools": 1
+  },
+  {
+   "name": "영어 회화",
+   "gua": "영어",
+   "schools": 49
+  },
+  {
+   "name": "영어I",
+   "gua": "영어",
+   "schools": 21
+  },
+  {
+   "name": "영어II",
+   "gua": "영어",
+   "schools": 23
+  },
+  {
+   "name": "영어Ⅰ",
+   "gua": "영어",
+   "schools": 1572
+  },
+  {
+   "name": "영어Ⅰ 영어Ⅱ",
+   "gua": "영어",
+   "schools": 1
+  },
+  {
+   "name": "영어Ⅰ-영어Ⅱ",
+   "gua": "영어",
+   "schools": 1
+  },
+  {
+   "name": "영어Ⅱ",
+   "gua": "영어",
+   "schools": 1594
+  },
+  {
+   "name": "영어권 문화",
+   "gua": "영어",
+   "schools": 184
+  },
+  {
+   "name": "영어독해와",
+   "gua": "영어",
+   "schools": 1
+  },
+  {
+   "name": "영어매체비평Ⅰ",
+   "gua": "국어",
+   "schools": 1
+  },
+  {
+   "name": "영어표",
+   "gua": "영어",
+   "schools": 1
+  },
+  {
+   "name": "영에",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "영화 감상과 비평",
+   "gua": "체육·예술",
+   "schools": 2
+  },
+  {
+   "name": "영화와 삶",
+   "gua": "체육·예술",
+   "schools": 2
+  },
+  {
+   "name": "영화의 이해",
+   "gua": "체육·예술",
+   "schools": 2
+  },
+  {
+   "name": "예술 예술",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "온 국제 정치",
+   "gua": "사회",
+   "schools": 1
+  },
+  {
+   "name": "온 보건",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "올운",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "요양지원",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "우곰굽릉",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "운동과 건강",
+   "gua": "체육·예술",
+   "schools": 770
+  },
+  {
+   "name": "울운",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "울운 공통국어1",
+   "gua": "국어",
+   "schools": 1
+  },
+  {
+   "name": "울운 공통수학",
+   "gua": "수학",
+   "schools": 1
+  },
+  {
+   "name": "울운 공통수학2",
+   "gua": "수학",
+   "schools": 1
+  },
+  {
+   "name": "울운 공통영어2",
+   "gua": "영어",
+   "schools": 1
+  },
+  {
+   "name": "울운 과학탐구실험2",
+   "gua": "과학",
+   "schools": 2
+  },
+  {
+   "name": "울운 통합과학2",
+   "gua": "과학",
+   "schools": 3
+  },
+  {
+   "name": "울운 통합사회",
+   "gua": "사회",
+   "schools": 1
+  },
+  {
+   "name": "울운 한국사1",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "울운 한국사2",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "워후",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "월별",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "웹 프로그래밍 실무",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "웹프로그래밍",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "유용",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "유통 일반",
+   "gua": "기타",
+   "schools": 3
+  },
+  {
+   "name": "육상",
+   "gua": "기타",
+   "schools": 3
+  },
+  {
+   "name": "윤리",
+   "gua": "사회",
+   "schools": 2
+  },
+  {
+   "name": "윤리문제 탐구",
+   "gua": "사회",
+   "schools": 842
+  },
+  {
+   "name": "윤리와 사상",
+   "gua": "사회",
+   "schools": 1083
+  },
+  {
+   "name": "융한",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "융합/ 진로",
+   "gua": "기술·가정/정보/교양",
+   "schools": 1
+  },
+  {
+   "name": "융합과학",
+   "gua": "과학",
+   "schools": 129
+  },
+  {
+   "name": "융합과학 탐구",
+   "gua": "과학",
+   "schools": 900
+  },
+  {
+   "name": "융합선택",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "융합선택 스포츠 생활1",
+   "gua": "체육·예술",
+   "schools": 11
+  },
+  {
+   "name": "융합선택 스포츠 생활2",
+   "gua": "체육·예술",
+   "schools": 10
+  },
+  {
+   "name": "음막연주와참작",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "음악",
+   "gua": "기타",
+   "schools": 1325
+  },
+  {
+   "name": "음악 / 미술",
+   "gua": "체육·예술",
+   "schools": 1
+  },
+  {
+   "name": "음악 /미술",
+   "gua": "체육·예술",
+   "schools": 1
+  },
+  {
+   "name": "음악 감상과",
+   "gua": "체육·예술",
+   "schools": 1
+  },
+  {
+   "name": "음악 감상과 비평",
+   "gua": "체육·예술",
+   "schools": 970
+  },
+  {
+   "name": "음악 공연 실습",
+   "gua": "체육·예술",
+   "schools": 10
+  },
+  {
+   "name": "음악 미술",
+   "gua": "체육·예술",
+   "schools": 2
+  },
+  {
+   "name": "음악 비평 감상과",
+   "gua": "체육·예술",
+   "schools": 1
+  },
+  {
+   "name": "음악 연주",
+   "gua": "체육·예술",
+   "schools": 113
+  },
+  {
+   "name": "음악 연주와 창작",
+   "gua": "체육·예술",
+   "schools": 856
+  },
+  {
+   "name": "음악 이론",
+   "gua": "체육·예술",
+   "schools": 1
+  },
+  {
+   "name": "음악 전공 실기",
+   "gua": "체육·예술",
+   "schools": 14
+  },
+  {
+   "name": "음악 창작 연주와",
+   "gua": "체육·예술",
+   "schools": 1
+  },
+  {
+   "name": "음악 콘텐츠 제작",
+   "gua": "체육·예술",
+   "schools": 2
+  },
+  {
+   "name": "음악/미술",
+   "gua": "체육·예술",
+   "schools": 60
+  },
+  {
+   "name": "음악감상과비평 미술 창작",
+   "gua": "체육·예술",
+   "schools": 1
+  },
+  {
+   "name": "음악감상과비평/ 미술창작",
+   "gua": "체육·예술",
+   "schools": 1
+  },
+  {
+   "name": "음악과 문화",
+   "gua": "사회",
+   "schools": 7
+  },
+  {
+   "name": "음악과 미디어",
+   "gua": "체육·예술",
+   "schools": 437
+  },
+  {
+   "name": "음악과 미디어/미술과 매체",
+   "gua": "국어",
+   "schools": 1
+  },
+  {
+   "name": "음악과 융합",
+   "gua": "체육·예술",
+   "schools": 6
+  },
+  {
+   "name": "음악사",
+   "gua": "체육·예술",
+   "schools": 7
+  },
+  {
+   "name": "음악사Ⅰ",
+   "gua": "체육·예술",
+   "schools": 2
+  },
+  {
+   "name": "음악사미술",
+   "gua": "체육·예술",
+   "schools": 1
+  },
+  {
+   "name": "음악실",
+   "gua": "체육·예술",
+   "schools": 1
+  },
+  {
+   "name": "음악연주와 창작/미술창작",
+   "gua": "체육·예술",
+   "schools": 1
+  },
+  {
+   "name": "음악예술공연제작 Ⅰ",
+   "gua": "체육·예술",
+   "schools": 2
+  },
+  {
+   "name": "음악이론",
+   "gua": "체육·예술",
+   "schools": 14
+  },
+  {
+   "name": "음악전공실기의 실제Ⅰ",
+   "gua": "체육·예술",
+   "schools": 3
+  },
+  {
+   "name": "음악전공실기의 실제Ⅱ",
+   "gua": "체육·예술",
+   "schools": 3
+  },
+  {
+   "name": "음악전공실기의 실제Ⅲ",
+   "gua": "체육·예술",
+   "schools": 2
+  },
+  {
+   "name": "음악전공실기의 실제Ⅳ",
+   "gua": "체육·예술",
+   "schools": 2
+  },
+  {
+   "name": "음악콘텐츠 제작 기초",
+   "gua": "체육·예술",
+   "schools": 4
+  },
+  {
+   "name": "음악콘텐츠제작",
+   "gua": "체육·예술",
+   "schools": 1
+  },
+  {
+   "name": "응급처치",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "응급처치교육",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "응용 프로그래밍 개발",
+   "gua": "기타",
+   "schools": 3
+  },
+  {
+   "name": "이산 수학",
+   "gua": "수학",
+   "schools": 18
+  },
+  {
+   "name": "인간 발달",
+   "gua": "기타",
+   "schools": 6
+  },
+  {
+   "name": "인간과 경제생활",
+   "gua": "사회",
+   "schools": 2
+  },
+  {
+   "name": "인간과 심리",
+   "gua": "기타",
+   "schools": 609
+  },
+  {
+   "name": "인간과 철학",
+   "gua": "사회",
+   "schools": 403
+  },
+  {
+   "name": "인간생활과 생명과학",
+   "gua": "과학",
+   "schools": 2
+  },
+  {
+   "name": "인공지능",
+   "gua": "기타",
+   "schools": 4
+  },
+  {
+   "name": "인공지능 교과 탐구",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "인공지능 기초",
+   "gua": "기타",
+   "schools": 982
+  },
+  {
+   "name": "인공지능 생활 탐구",
+   "gua": "기타",
+   "schools": 3
+  },
+  {
+   "name": "인공지능 수학",
+   "gua": "수학",
+   "schools": 699
+  },
+  {
+   "name": "인공지능 원리 탐구",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "인공지능 일반",
+   "gua": "기타",
+   "schools": 6
+  },
+  {
+   "name": "인공지능 자율주행자동차 탐구",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "인공지능 프로그래밍",
+   "gua": "기타",
+   "schools": 3
+  },
+  {
+   "name": "인공지능과 미래사회",
+   "gua": "사회",
+   "schools": 9
+  },
+  {
+   "name": "인공지능과 피지컬컴퓨팅",
+   "gua": "기타",
+   "schools": 7
+  },
+  {
+   "name": "인공지능과 함께하는 세상",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "인공지능을 위한 선형대수학",
+   "gua": "수학",
+   "schools": 2
+  },
+  {
+   "name": "인구교육",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "인구와 미래",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "인문학과 윤리",
+   "gua": "국어",
+   "schools": 790
+  },
+  {
+   "name": "인문학적 상상여행",
+   "gua": "국어",
+   "schools": 1
+  },
+  {
+   "name": "인문학적상상여행",
+   "gua": "국어",
+   "schools": 1
+  },
+  {
+   "name": "인사",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "인성교육",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "인원",
+   "gua": "기타",
+   "schools": 3
+  },
+  {
+   "name": "인체 구조와 기능",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "인체구조와 기능",
+   "gua": "기타",
+   "schools": 3
+  },
+  {
+   "name": "일반 미술 음악",
+   "gua": "체육·예술",
+   "schools": 1
+  },
+  {
+   "name": "일반 미적분Ⅰ 대수",
+   "gua": "수학",
+   "schools": 2
+  },
+  {
+   "name": "일반 생명과학 화학",
+   "gua": "과학",
+   "schools": 3
+  },
+  {
+   "name": "일반 영어Ⅰ 영어Ⅱ",
+   "gua": "영어",
+   "schools": 4
+  },
+  {
+   "name": "일반 일본어 중국어",
+   "gua": "국어",
+   "schools": 2
+  },
+  {
+   "name": "일본 문화",
+   "gua": "사회",
+   "schools": 727
+  },
+  {
+   "name": "일본어",
+   "gua": "기타",
+   "schools": 1069
+  },
+  {
+   "name": "일본어 / 중국어",
+   "gua": "국어",
+   "schools": 6
+  },
+  {
+   "name": "일본어 II",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "일본어 독해와 작문Ⅰ",
+   "gua": "국어",
+   "schools": 2
+  },
+  {
+   "name": "일본어 독해와 작문Ⅱ",
+   "gua": "국어",
+   "schools": 2
+  },
+  {
+   "name": "일본어 중국어",
+   "gua": "국어",
+   "schools": 2
+  },
+  {
+   "name": "일본어 회화",
+   "gua": "기타",
+   "schools": 745
+  },
+  {
+   "name": "일본어 회화/중국어 회화",
+   "gua": "국어",
+   "schools": 1
+  },
+  {
+   "name": "일본어 회화Ⅰ",
+   "gua": "기타",
+   "schools": 6
+  },
+  {
+   "name": "일본어 회화Ⅱ",
+   "gua": "기타",
+   "schools": 3
+  },
+  {
+   "name": "일본어Ⅰ",
+   "gua": "기타",
+   "schools": 115
+  },
+  {
+   "name": "일본어Ⅱ",
+   "gua": "기타",
+   "schools": 123
+  },
+  {
+   "name": "일수",
+   "gua": "기타",
+   "schools": 5
+  },
+  {
+   "name": "입체 조형",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "자동차일반",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "자료 구조",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "자료구조",
+   "gua": "기타",
+   "schools": 3
+  },
+  {
+   "name": "자아탐색과 글쓰기",
+   "gua": "기타",
+   "schools": 3
+  },
+  {
+   "name": "자율자치",
+   "gua": "기타",
+   "schools": 5
+  },
+  {
+   "name": "작문",
+   "gua": "국어",
+   "schools": 6
+  },
+  {
+   "name": "재난안전",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "전공 기초 스페인어",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "전공 기초 일본어",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "전공 기초 중국어",
+   "gua": "국어",
+   "schools": 5
+  },
+  {
+   "name": "전공 실기",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "전공 일반 조형",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "전공기초 전공어",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "전공기초전공어",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "전공기초프랑스어",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "전공어 독해와 작문Ⅰ",
+   "gua": "국어",
+   "schools": 1
+  },
+  {
+   "name": "전공어독해와작문Ⅰ",
+   "gua": "국어",
+   "schools": 1
+  },
+  {
+   "name": "전공어독해와작문Ⅱ",
+   "gua": "국어",
+   "schools": 1
+  },
+  {
+   "name": "전공어회화Ⅰ",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "전기 · 전자일반",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "전기·전자일반",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "전기전자일반",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "전기회로",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "전로",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "전문교과",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "전자 상거래 실무",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "전자 회로",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "전자기와 양자",
+   "gua": "기타",
+   "schools": 897
+  },
+  {
+   "name": "전자기와 양자/화학 반응의",
+   "gua": "과학",
+   "schools": 1
+  },
+  {
+   "name": "전자상거래 실무",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "점치",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "정 탐구",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "정보",
+   "gua": "기술·가정/정보/교양",
+   "schools": 1145
+  },
+  {
+   "name": "정보 과제 연구",
+   "gua": "기술·가정/정보/교양",
+   "schools": 6
+  },
+  {
+   "name": "정보 처리와 관리",
+   "gua": "기술·가정/정보/교양",
+   "schools": 3
+  },
+  {
+   "name": "정보/ 생태와 환경",
+   "gua": "과학",
+   "schools": 2
+  },
+  {
+   "name": "정보/기술 · 가정",
+   "gua": "기술·가정/정보/교양",
+   "schools": 2
+  },
+  {
+   "name": "정보/기술·가정",
+   "gua": "기술·가정/정보/교양",
+   "schools": 1
+  },
+  {
+   "name": "정보/한문",
+   "gua": "기술·가정/정보/교양",
+   "schools": 4
+  },
+  {
+   "name": "정보·통신",
+   "gua": "기술·가정/정보/교양",
+   "schools": 1
+  },
+  {
+   "name": "정보과학",
+   "gua": "과학",
+   "schools": 164
+  },
+  {
+   "name": "정보와 디지털 문해력",
+   "gua": "기술·가정/정보/교양",
+   "schools": 10
+  },
+  {
+   "name": "정보처리와관리",
+   "gua": "기술·가정/정보/교양",
+   "schools": 5
+  },
+  {
+   "name": "정치",
+   "gua": "사회",
+   "schools": 901
+  },
+  {
+   "name": "정치와 법",
+   "gua": "사회",
+   "schools": 197
+  },
+  {
+   "name": "제2외국어",
+   "gua": "국어",
+   "schools": 2
+  },
+  {
+   "name": "제2외국어/한문",
+   "gua": "국어",
+   "schools": 2
+  },
+  {
+   "name": "제빵",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "제작",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "조형",
+   "gua": "기타",
+   "schools": 4
+  },
+  {
+   "name": "조형 탐구",
+   "gua": "기타",
+   "schools": 9
+  },
+  {
+   "name": "종교1",
+   "gua": "사회",
+   "schools": 1
+  },
+  {
+   "name": "종교2",
+   "gua": "사회",
+   "schools": 1
+  },
+  {
+   "name": "종교와 공동체",
+   "gua": "사회",
+   "schools": 3
+  },
+  {
+   "name": "종교와 생활",
+   "gua": "사회",
+   "schools": 6
+  },
+  {
+   "name": "종교와 실천 Ⅰ",
+   "gua": "사회",
+   "schools": 3
+  },
+  {
+   "name": "종교와 실천 Ⅱ",
+   "gua": "사회",
+   "schools": 3
+  },
+  {
+   "name": "종교학",
+   "gua": "사회",
+   "schools": 2
+  },
+  {
+   "name": "주제 탐구 독서",
+   "gua": "국어",
+   "schools": 1048
+  },
+  {
+   "name": "주제탐구와 독서",
+   "gua": "국어",
+   "schools": 1
+  },
+  {
+   "name": "중간고사",
+   "gua": "기타",
+   "schools": 3
+  },
+  {
+   "name": "중국 문화",
+   "gua": "사회",
+   "schools": 716
+  },
+  {
+   "name": "중국어",
+   "gua": "국어",
+   "schools": 1011
+  },
+  {
+   "name": "중국어 / 일본어",
+   "gua": "국어",
+   "schools": 2
+  },
+  {
+   "name": "중국어 II",
+   "gua": "국어",
+   "schools": 2
+  },
+  {
+   "name": "중국어 독해와 작문Ⅰ",
+   "gua": "국어",
+   "schools": 5
+  },
+  {
+   "name": "중국어 독해와 작문Ⅱ",
+   "gua": "국어",
+   "schools": 4
+  },
+  {
+   "name": "중국어 일본어",
+   "gua": "국어",
+   "schools": 2
+  },
+  {
+   "name": "중국어 회화",
+   "gua": "국어",
+   "schools": 706
+  },
+  {
+   "name": "중국어 회화/일본어 회화",
+   "gua": "국어",
+   "schools": 1
+  },
+  {
+   "name": "중국어 회화Ⅰ",
+   "gua": "국어",
+   "schools": 9
+  },
+  {
+   "name": "중국어 회화Ⅱ",
+   "gua": "국어",
+   "schools": 4
+  },
+  {
+   "name": "중국어/일본어",
+   "gua": "국어",
+   "schools": 1
+  },
+  {
+   "name": "중국어Ⅰ",
+   "gua": "국어",
+   "schools": 97
+  },
+  {
+   "name": "중국어Ⅱ",
+   "gua": "국어",
+   "schools": 98
+  },
+  {
+   "name": "중국에",
+   "gua": "기타",
+   "schools": 4
+  },
+  {
+   "name": "지구과학",
+   "gua": "과학",
+   "schools": 1142
+  },
+  {
+   "name": "지구과학 II",
+   "gua": "과학",
+   "schools": 2
+  },
+  {
+   "name": "지구과학 실험",
+   "gua": "과학",
+   "schools": 128
+  },
+  {
+   "name": "지구과학II",
+   "gua": "과학",
+   "schools": 1
+  },
+  {
+   "name": "지구과학Ⅰ",
+   "gua": "과학",
+   "schools": 121
+  },
+  {
+   "name": "지구과학Ⅱ",
+   "gua": "과학",
+   "schools": 285
+  },
+  {
+   "name": "지구과학개론",
+   "gua": "과학",
+   "schools": 2
+  },
+  {
+   "name": "지구시스템과학",
+   "gua": "과학",
+   "schools": 973
+  },
+  {
+   "name": "지리",
+   "gua": "사회",
+   "schools": 2
+  },
+  {
+   "name": "지리 과제 연구",
+   "gua": "사회",
+   "schools": 1
+  },
+  {
+   "name": "지리과제연구",
+   "gua": "사회",
+   "schools": 1
+  },
+  {
+   "name": "지속가능발전탐구",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "지식 재산 일반",
+   "gua": "기타",
+   "schools": 229
+  },
+  {
+   "name": "지역 국제법 이해",
+   "gua": "사회",
+   "schools": 1
+  },
+  {
+   "name": "지역 이해",
+   "gua": "기타",
+   "schools": 6
+  },
+  {
+   "name": "지역이해",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "직무 수학",
+   "gua": "수학",
+   "schools": 121
+  },
+  {
+   "name": "직무 영어",
+   "gua": "영어",
+   "schools": 101
+  },
+  {
+   "name": "직무 의사소통",
+   "gua": "기타",
+   "schools": 161
+  },
+  {
+   "name": "직업안전",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "진도",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "진로",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "진로·직업 탐구",
+   "gua": "기술·가정/정보/교양",
+   "schools": 5
+  },
+  {
+   "name": "진로·학업 설계",
+   "gua": "기술·가정/정보/교양",
+   "schools": 6
+  },
+  {
+   "name": "진로·학업설계",
+   "gua": "기술·가정/정보/교양",
+   "schools": 1
+  },
+  {
+   "name": "진로선택 선택",
+   "gua": "기술·가정/정보/교양",
+   "schools": 1
+  },
+  {
+   "name": "진로와 기업가 정신",
+   "gua": "기술·가정/정보/교양",
+   "schools": 3
+  },
+  {
+   "name": "진로와 직업",
+   "gua": "기술·가정/정보/교양",
+   "schools": 645
+  },
+  {
+   "name": "진로진학부",
+   "gua": "기술·가정/정보/교양",
+   "schools": 2
+  },
+  {
+   "name": "진로캡스톤디자인",
+   "gua": "기술·가정/정보/교양",
+   "schools": 4
+  },
+  {
+   "name": "진로키스톤디자인",
+   "gua": "기술·가정/정보/교양",
+   "schools": 3
+  },
+  {
+   "name": "질문기반주제탐구",
+   "gua": "기타",
+   "schools": 3
+  },
+  {
+   "name": "창업 일반",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "창의 경영",
+   "gua": "기타",
+   "schools": 15
+  },
+  {
+   "name": "창의 공학 설계",
+   "gua": "기타",
+   "schools": 269
+  },
+  {
+   "name": "창의융합 과제연구",
+   "gua": "기타",
+   "schools": 4
+  },
+  {
+   "name": "창의융합과제연구",
+   "gua": "기타",
+   "schools": 4
+  },
+  {
+   "name": "창의적문제해결연습",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "창작",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "처욱",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "철학",
+   "gua": "사회",
+   "schools": 78
+  },
+  {
+   "name": "체목2",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "체묵2",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "체욱1",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "체육",
+   "gua": "체육·예술",
+   "schools": 223
+  },
+  {
+   "name": "체육 진로 스포츠문화",
+   "gua": "사회",
+   "schools": 1
+  },
+  {
+   "name": "체육 탐구",
+   "gua": "체육·예술",
+   "schools": 1
+  },
+  {
+   "name": "체육1",
+   "gua": "체육·예술",
+   "schools": 1533
+  },
+  {
+   "name": "체육2",
+   "gua": "체육·예술",
+   "schools": 1519
+  },
+  {
+   "name": "체육과 진로 탐구",
+   "gua": "체육·예술",
+   "schools": 2
+  },
+  {
+   "name": "체육관",
+   "gua": "체육·예술",
+   "schools": 1
+  },
+  {
+   "name": "체육로",
+   "gua": "체육·예술",
+   "schools": 1
+  },
+  {
+   "name": "체육전공실기 심화",
+   "gua": "체육·예술",
+   "schools": 2
+  },
+  {
+   "name": "체육전공실기기초",
+   "gua": "체육·예술",
+   "schools": 3
+  },
+  {
+   "name": "체육전공실기응용",
+   "gua": "체육·예술",
+   "schools": 1
+  },
+  {
+   "name": "체육탐구",
+   "gua": "체육·예술",
+   "schools": 7
+  },
+  {
+   "name": "체육한마당",
+   "gua": "체육·예술",
+   "schools": 2
+  },
+  {
+   "name": "체조",
+   "gua": "기타",
+   "schools": 3
+  },
+  {
+   "name": "총 계",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "총무",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "추석",
+   "gua": "기타",
+   "schools": 3
+  },
+  {
+   "name": "춘천공동실습소",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "캐릭터 제작",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "커뮤니케이션",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "컴퓨터 그래픽",
+   "gua": "기타",
+   "schools": 7
+  },
+  {
+   "name": "컴퓨터 시스템 일반",
+   "gua": "기타",
+   "schools": 4
+  },
+  {
+   "name": "컴퓨팅",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "콘텐츠 제작",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "크리스마스",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "키스톤 디자인",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "태백공동실습소",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "택기",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "텅리고",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "토·일요일",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "토론과 논술 활용",
+   "gua": "국어",
+   "schools": 2
+  },
+  {
+   "name": "토요휴업일",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "토의·토론 실습 기초",
+   "gua": "국어",
+   "schools": 1
+  },
+  {
+   "name": "통계와 사회",
+   "gua": "수학",
+   "schools": 2
+  },
+  {
+   "name": "통일교육",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "통합과학",
+   "gua": "과학",
+   "schools": 163
+  },
+  {
+   "name": "통합과학1",
+   "gua": "과학",
+   "schools": 1575
+  },
+  {
+   "name": "통합과학2",
+   "gua": "과학",
+   "schools": 1567
+  },
+  {
+   "name": "통합사회",
+   "gua": "사회",
+   "schools": 170
+  },
+  {
+   "name": "통합사회1",
+   "gua": "사회",
+   "schools": 1575
+  },
+  {
+   "name": "통합사회2",
+   "gua": "사회",
+   "schools": 1565
+  },
+  {
+   "name": "통합수학Ⅰ",
+   "gua": "수학",
+   "schools": 20
+  },
+  {
+   "name": "파0",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "파o8",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "패션 디자인의 기초",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "편집 디자인",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "편집디자인",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "평 점",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "평면 조형",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "평점",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "평화통일교육",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "포함",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "프랑스어",
+   "gua": "기타",
+   "schools": 48
+  },
+  {
+   "name": "프랑스어 독해와 작문Ⅰ",
+   "gua": "국어",
+   "schools": 1
+  },
+  {
+   "name": "프랑스어 회화",
+   "gua": "기타",
+   "schools": 34
+  },
+  {
+   "name": "프랑스어Ⅰ",
+   "gua": "기타",
+   "schools": 6
+  },
+  {
+   "name": "프랑스어Ⅱ",
+   "gua": "기타",
+   "schools": 6
+  },
+  {
+   "name": "프랑스어권 문화",
+   "gua": "사회",
+   "schools": 33
+  },
+  {
+   "name": "프런티어 사이언스",
+   "gua": "기타",
+   "schools": 5
+  },
+  {
+   "name": "프로그래밍",
+   "gua": "기타",
+   "schools": 276
+  },
+  {
+   "name": "프로그래밍 기본 실습",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "프워움요",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "피위르롬",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "피지컬 컴퓨팅",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "학 급 수",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "학 년",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "학교 밖",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "학생",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "학생자치와 민주시민",
+   "gua": "사회",
+   "schools": 1
+  },
+  {
+   "name": "한국사",
+   "gua": "기타",
+   "schools": 204
+  },
+  {
+   "name": "한국사 심화 탐구",
+   "gua": "기타",
+   "schools": 12
+  },
+  {
+   "name": "한국사 심화탐구",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "한국사1",
+   "gua": "사회",
+   "schools": 1575
+  },
+  {
+   "name": "한국사2",
+   "gua": "기타",
+   "schools": 1563
+  },
+  {
+   "name": "한국지리",
+   "gua": "사회",
+   "schools": 228
+  },
+  {
+   "name": "한국지리 탐구",
+   "gua": "사회",
+   "schools": 923
+  },
+  {
+   "name": "한문",
+   "gua": "기술·가정/정보/교양",
+   "schools": 629
+  },
+  {
+   "name": "한문 I",
+   "gua": "기술·가정/정보/교양",
+   "schools": 2
+  },
+  {
+   "name": "한문 고전 읽기",
+   "gua": "국어",
+   "schools": 183
+  },
+  {
+   "name": "한문Ⅰ",
+   "gua": "기술·가정/정보/교양",
+   "schools": 76
+  },
+  {
+   "name": "한문Ⅱ",
+   "gua": "기술·가정/정보/교양",
+   "schools": 72
+  },
+  {
+   "name": "한문고전",
+   "gua": "국어",
+   "schools": 1
+  },
+  {
+   "name": "한문포",
+   "gua": "기술·가정/정보/교양",
+   "schools": 1
+  },
+  {
+   "name": "한식 조리",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "합 계",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "합주",
+   "gua": "기타",
+   "schools": 3
+  },
+  {
+   "name": "합주Ⅰ",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "합주Ⅱ",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "합창",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "합창∙합주",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "합창합주",
+   "gua": "기타",
+   "schools": 3
+  },
+  {
+   "name": "해양 문화와 기술",
+   "gua": "사회",
+   "schools": 1
+  },
+  {
+   "name": "행성우주과학",
+   "gua": "과학",
+   "schools": 859
+  },
+  {
+   "name": "행정실",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "현대 문학 감상",
+   "gua": "국어",
+   "schools": 104
+  },
+  {
+   "name": "현대 세계",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "현대 세계의 변화",
+   "gua": "기타",
+   "schools": 23
+  },
+  {
+   "name": "현대사회와",
+   "gua": "사회",
+   "schools": 2
+  },
+  {
+   "name": "현대사회와 윤리",
+   "gua": "사회",
+   "schools": 1124
+  },
+  {
+   "name": "현대사회와 종교",
+   "gua": "사회",
+   "schools": 3
+  },
+  {
+   "name": "현대정치 철학의 이해",
+   "gua": "사회",
+   "schools": 1
+  },
+  {
+   "name": "현대정치철학의이해",
+   "gua": "사회",
+   "schools": 1
+  },
+  {
+   "name": "호모 스토리텔리쿠스",
+   "gua": "기타",
+   "schools": 3
+  },
+  {
+   "name": "홍천공동실습소",
+   "gua": "기타",
+   "schools": 1
+  },
+  {
+   "name": "화법과 문학 언어",
+   "gua": "국어",
+   "schools": 1
+  },
+  {
+   "name": "화법과 언어",
+   "gua": "국어",
+   "schools": 1425
+  },
+  {
+   "name": "화법과 작문",
+   "gua": "국어",
+   "schools": 329
+  },
+  {
+   "name": "화학",
+   "gua": "과학",
+   "schools": 1123
+  },
+  {
+   "name": "화학 / 지구과학",
+   "gua": "과학",
+   "schools": 1
+  },
+  {
+   "name": "화학 I",
+   "gua": "과학",
+   "schools": 1
+  },
+  {
+   "name": "화학 반응의 세계",
+   "gua": "과학",
+   "schools": 917
+  },
+  {
+   "name": "화학 세계 반응의",
+   "gua": "과학",
+   "schools": 1
+  },
+  {
+   "name": "화학 세미나",
+   "gua": "과학",
+   "schools": 2
+  },
+  {
+   "name": "화학 실험",
+   "gua": "과학",
+   "schools": 197
+  },
+  {
+   "name": "화학 주제 토론",
+   "gua": "국어",
+   "schools": 2
+  },
+  {
+   "name": "화학Ⅰ",
+   "gua": "과학",
+   "schools": 117
+  },
+  {
+   "name": "화학Ⅱ",
+   "gua": "과학",
+   "schools": 308
+  },
+  {
+   "name": "화학Ⅲ",
+   "gua": "과학",
+   "schools": 2
+  },
+  {
+   "name": "화학포",
+   "gua": "과학",
+   "schools": 1
+  },
+  {
+   "name": "확률과 통계",
+   "gua": "수학",
+   "schools": 1482
+  },
+  {
+   "name": "환경",
+   "gua": "과학",
+   "schools": 166
+  },
+  {
+   "name": "회계 실무",
+   "gua": "기타",
+   "schools": 3
+  },
+  {
+   "name": "회계 원리",
+   "gua": "기타",
+   "schools": 3
+  },
+  {
+   "name": "회계정보처리시스템",
+   "gua": "기술·가정/정보/교양",
+   "schools": 1
+  },
+  {
+   "name": "후용",
+   "gua": "기타",
+   "schools": 2
+  },
+  {
+   "name": "후용 스포츠생활",
+   "gua": "체육·예술",
+   "schools": 1
+  },
+  {
+   "name": "후용 윤리문제탐구",
+   "gua": "사회",
+   "schools": 2
+  }
+ ]
+}

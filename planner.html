@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>진학 설계 · 수강 제약 · 6학기 검증 — 과목나침반</title>
+  <link rel="canonical" href="https://kundeuk-cmyk.github.io/subject-compass-sample/planner.html">
+  <meta name="description" content="선택한 고등학교와 목표 대학 모집단위(최대 5개)를 연결해 6대 과목 상태 매칭, 동시 수강 가능성 분석, 6학기 이수 학점 검증, 외부 보완 경로를 한 화면에서 설계합니다.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="진학 설계 · 수강 제약 · 6학기 검증 — 과목나침반">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "진학 설계 — 과목나침반",
+    "description": "과목 매칭 매트릭스, 동시 수강 가능성, 6학기 이수학점 검증, 보완 경로 설계"
+  }
+  </script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <main id="mainContent" class="page-main stack">
+    <section class="page-hero">
+      <h1>진학·교육과정 설계</h1>
+      <p class="hero-desc">기준 고등학교(공시 또는 로컬 PDF)와 희망 모집단위(최대 5개)를 연결해 편성 여부, 선택군·선수과목 제약, 192학점·국수영 81학점 기준, 외부 보완 경로를 검증합니다.</p>
+    </section>
+
+    <section class="context-bar stack" style="gap:0.65rem" aria-label="설계 컨텍스트 설정">
+      <div class="cols-3">
+        <div class="field">
+          <label for="plSchoolSearch">기준 고등학교 선택 / 변경</label>
+          <div class="row" style="flex-wrap:nowrap">
+            <input id="plSchoolSearch" class="input" type="search" placeholder="학교명 입력 (예: 중동고)" list="plSchoolDatalist">
+            <datalist id="plSchoolDatalist"></datalist>
+            <button type="button" id="btnSetSchool" class="btn btn-sm btn-primary" style="white-space:nowrap">적용</button>
+          </div>
+          <span id="plSchoolActiveLabel" class="muted">선택된 학교 없음</span>
+        </div>
+
+        <div class="field">
+          <label for="plCohortSelect">고교 입학년도 (교육과정·대입 연계)</label>
+          <select id="plCohortSelect" class="select">
+            <option value="2025">2025 입학 (2028 대입 직접 대상)</option>
+            <option value="2026" selected>2026 입학 (2029 대입 / 2028 참고)</option>
+            <option value="2027">2027 입학 (2030 대입 / 2028 참고)</option>
+            <option value="2024">2024 입학 (2015 개정 9등급 참고)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="plUnitPicker">희망 모집단위 추가 (최대 5개)</label>
+          <div class="row" style="flex-wrap:nowrap">
+            <select id="plUnitPicker" class="select"></select>
+            <button type="button" id="btnAddTargetUnit" class="btn btn-sm btn-soft" style="white-space:nowrap">추가</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="row" style="justify-content:space-between">
+        <div id="plTargetChips" class="row"></div>
+        <div class="row">
+          <button type="button" id="btnShareShortUrl" class="btn btn-sm btn-soft">단축 URL 공유</button>
+          <button type="button" id="btnSaveScenarioNow" class="btn btn-sm btn-primary">현재 설계 시나리오 저장</button>
+          <a href="my-plan.html" class="btn btn-sm btn-soft">보고서 · 시나리오 관리</a>
+        </div>
+      </div>
+      <div id="plSharePreview" class="banner banner-info" hidden></div>
+    </section>
+
+    <div id="plNoticeBanner" class="banner banner-info" hidden></div>
+
+    <div class="tablist" role="tablist" aria-label="진학 설계 분석 탭">
+      <button type="button" class="tab-btn" role="tab" aria-selected="true" data-ptab="matrix">1. 과목 매칭 매트릭스</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-ptab="feasibility">2. 동시 수강 가능성·제약</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-ptab="grid">3. 6학기 수강계획 검증</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-ptab="remediation">4. 외부 이수 보완 경로</button>
+    </div>
+
+    <section id="ptab-matrix" class="card stack"></section>
+    <section id="ptab-feasibility" class="card stack" hidden></section>
+    <section id="ptab-grid" class="card stack" hidden></section>
+    <section id="ptab-remediation" class="card stack" hidden></section>
+  </main>
+
+  <nav id="mobileNav"></nav>
+  <footer id="siteFooter"></footer>
+
+  <script src="js/engines/policy-engine.js"></script>
+  <script src="js/engines/match-engine.js"></script>
+  <script src="js/engines/constraint-engine.js"></script>
+  <script src="js/engines/grade-engine.js"></script>
+  <script src="js/engines/remediation-engine.js"></script>
+  <script src="js/engines/report-engine.js"></script>
+  <script src="js/core/store.js"></script>
+  <script src="js/core/data-loader.js"></script>
+  <script src="js/core/url-codec.js"></script>
+  <script src="js/core/shell.js"></script>
+  <script src="js/pages/planner.js"></script>
+</body>
+</html>

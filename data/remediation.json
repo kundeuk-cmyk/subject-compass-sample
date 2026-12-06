@@ -1,0 +1,541 @@
+{
+  "meta": {
+    "version": "2026-12-06",
+    "baseTerm": "2026학년도 2학기",
+    "checkedAt": "2026-12-06",
+    "linkCheckedAt": "2026-12-06",
+    "baseTermNote": "이 파일의 신청 시기·경로는 2026년 12월 2일 확인 기준입니다. 학기마다 공고가 바뀌므로 신청 전에 기관 공고를 다시 확인하세요.",
+    "linkPolicy": "수록한 모든 기관 링크는 2026-12-02에 직접 접속해 HTTP 200 응답을 확인한 공식 사이트만 담았습니다. 접속되지 않는 주소는 넣지 않았고, 지역 사이트 주소가 바뀌면 고교학점제 공식 홈페이지의 시·도 바로가기에서 다시 찾을 수 있습니다.",
+    "disclaimer": "개설 과목과 신청 결과는 기관 공고와 소속 학교 승인에 따릅니다. 이 서비스는 경로만 안내하며 개설·배정을 보장하지 않습니다.",
+    "commonRules": [
+      "공동교육과정·온라인학교 과목을 합쳐 학기당 2과목 이내로 이수할 수 있습니다(시·도 지침에 따름).",
+      "정규 일과시간 외(평일 방과 후·주말) 강좌는 학기당 최대 6학점 안에서 시·도교육감이 정한 범위까지 수강할 수 있습니다.",
+      "공동교육과정·온라인학교 과목은 석차등급을 산출하지 않고 성취도(또는 이수 여부)로 평가하는 경우가 많습니다.",
+      "소속 학교에서 이미 편성·이수한 과목은 중복 수강이 제한됩니다."
+    ],
+    "updateChecklist": [
+      "학기 시작 8주 전: 시·도교육청 공동교육과정 공고 확인",
+      "학기 시작 6주 전: 시·도 온라인학교 개설 강좌 목록 갱신",
+      "학기 시작 4주 전: 이 파일의 applyWindow·baseTerm 갱신",
+      "월 1회: 링크 접속 점검(실패한 주소는 삭제하고 고교학점제 공식 홈페이지 시·도 바로가기로 대체 안내)"
+    ],
+    "policyVersion": "2026.2"
+  },
+  "institutions": [
+    {
+      "id": "hscredit-sido",
+      "name": "고교학점제 공식 홈페이지 — 시·도별 지원센터·온라인학교·공동교육과정 바로가기",
+      "region": "전국",
+      "kind": "안내 포털",
+      "url": "https://www.hscredit.kr/sido",
+      "linkStatus": "ok",
+      "linkNote": "",
+      "fallbackQuery": "고교학점제 공동교육과정 시도별 지원센터",
+      "applyWindow": "상시 — 각 시·도 사이트의 학기별 공고에 따라 신청",
+      "scope": "17개 시·도의 고교학점제 지원센터·온라인학교·공동교육과정 공식 사이트로 이동합니다. 소속 지역을 골라 개설 강좌와 신청 일정을 확인하세요.",
+      "howTo": [
+        "‘지원센터 / 온라인학교 / 공동교육과정’ 분야와 지역을 고르면 해당 시·도 공식 사이트가 열립니다.",
+        "학교에 없는 과목은 먼저 소속 학교 교육과정 담당 교사에게 공동교육과정 신청 절차를 문의하세요."
+      ],
+      "notes": "교육부·한국교육과정평가원이 운영하는 고교학점제 공식 홈페이지입니다. 지역 사이트 주소가 바뀌어도 여기서 최신 주소를 찾을 수 있습니다.",
+      "gradingRuleId": "KR-MOE-2025-JOINT-ONLINE",
+      "gradeDisplayNote": "공동교육과정·온라인학교: 성취도 등 산출, 석차등급란은 \"ㆍ\"(미산출) 기재"
+    },
+    {
+      "id": "hscredit-online",
+      "name": "고교학점제 공식 홈페이지 — 온라인학교 안내",
+      "region": "전국",
+      "kind": "안내 포털",
+      "url": "https://www.hscredit.kr/online/intro",
+      "linkStatus": "ok",
+      "linkNote": "",
+      "fallbackQuery": "고교학점제 온라인학교 안내",
+      "applyWindow": "상시 안내 — 수강 신청은 각 시·도 온라인학교 공고",
+      "scope": "온라인학교가 무엇인지, 어떤 과목을 원격으로 여는지, 이수 학점이 어떻게 인정되는지 정리돼 있습니다.",
+      "howTo": [
+        "온라인학교의 운영 방식과 이수 기준을 읽고, 아래 지역 바로가기에서 내 지역 온라인학교 개설 강좌를 확인하세요."
+      ],
+      "notes": "온라인학교는 단위학교에서 개설하기 어려운 과목을 실시간 쌍방향 원격수업으로 운영하는 학교입니다.",
+      "gradingRuleId": "KR-MOE-2025-JOINT-ONLINE",
+      "gradeDisplayNote": "공동교육과정·온라인학교: 성취도 등 산출, 석차등급란은 \"ㆍ\"(미산출) 기재"
+    },
+    {
+      "id": "hscredit-outschool",
+      "name": "고교학점제 공식 홈페이지 — 학교 밖 교육(고교-대학 연계)",
+      "region": "전국",
+      "kind": "안내 포털",
+      "url": "https://www.hscredit.kr/outSchool",
+      "linkStatus": "ok",
+      "linkNote": "",
+      "fallbackQuery": "고교학점제 학교 밖 교육 고교 대학 연계",
+      "applyWindow": "학기별 모집(각 시·도·대학 공고)",
+      "scope": "대학·공공기관과 연계해 학교 밖에서 이수하고 학점으로 인정받는 과정을 안내합니다(3년간 최대 8학점 범위 등 시·도 지침에 따름).",
+      "howTo": [
+        "학교장이 학교 내 개설이 어렵다고 판단한 과목·활동에 한해 인정되므로, 담당 교사와 먼저 상의하세요."
+      ],
+      "notes": "고교-대학 연계 프로그램은 지역과 대학에 따라 참여 방식이 다릅니다.",
+      "gradingRuleId": "KR-MOE-2025-OUT-SCHOOL",
+      "gradeDisplayNote": "학교 밖 교육: 원점수·성취도·석차등급 일괄 \"ㆍ\" 입력 (과목명·학점·학습내용 기재)"
+    },
+    {
+      "id": "sen-collacampus",
+      "name": "서울 공유캠퍼스·거점학교 (콜라캠퍼스)",
+      "region": "서울",
+      "kind": "거점형·공유형 공동교육과정",
+      "url": "https://seoulhsc.sen.go.kr",
+      "linkStatus": "ok",
+      "linkNote": "",
+      "fallbackQuery": "서울 고교학점제지원센터 콜라캠퍼스 수강신청",
+      "applyWindow": "1학기: 전년 12월~1월 말 / 2학기: 7월 신청(통상 일정 — 공고 확인)",
+      "scope": "거점학교가 개설한 강좌를 서울 관내 일반고 학생이 신청해 수강합니다. 정규 일과시간 내 강좌는 학기당 수강 과목 수 제한에 포함되지 않습니다.",
+      "howTo": [
+        "서울고교학점제지원센터 → 학교 간 공동교육과정(콜라캠퍼스) → 운영 현황에서 거점학교·개설 과목을 확인합니다.",
+        "수강안내/신청에서 학생이 과목별로 직접 신청합니다(1학년은 2학기부터 신청 가능)."
+      ],
+      "notes": "2026학년도에는 공유캠퍼스 21개 캠퍼스·거점학교 50개교 규모로 운영됩니다(서울시교육청 2026 기본 계획).",
+      "gradingRuleId": "KR-MOE-2025-JOINT-ONLINE",
+      "gradeDisplayNote": "공동교육과정·온라인학교: 성취도 등 산출, 석차등급란은 \"ㆍ\"(미산출) 기재"
+    },
+    {
+      "id": "sen-online",
+      "name": "서울온라인학교",
+      "region": "서울",
+      "kind": "온라인학교",
+      "url": "https://seoulonline.sen.hs.kr/",
+      "linkStatus": "ok",
+      "linkNote": "",
+      "fallbackQuery": "서울온라인학교 개설 강좌 수강신청",
+      "applyWindow": "방과 후·주말 개방형 강좌는 거점학교 신청 일정과 같게 운영(학기별 공고)",
+      "scope": "단위학교에서 개설하기 어려운 과목을 실시간 쌍방향 온라인 수업으로 운영합니다.",
+      "howTo": [
+        "일과시간 내 정규형 과목은 학교와 서울온라인학교 협의로 개설되어 학생 개별 신청이 불가합니다 — 교육과정 담당 교사에게 문의하세요.",
+        "방과 후·주말 개방형 강좌는 학생이 직접 신청할 수 있습니다(거점학교 신청과 동일)."
+      ],
+      "notes": "2026학년도 1학기 109개 강좌 운영(2025학년도 1학기 61강좌 대비 79% 증가).",
+      "gradingRuleId": "KR-MOE-2025-JOINT-ONLINE",
+      "gradeDisplayNote": "공동교육과정·온라인학교: 성취도 등 산출, 석차등급란은 \"ㆍ\"(미산출) 기재"
+    },
+    {
+      "id": "sen-univ",
+      "name": "서울 고교-대학 연계 프로그램",
+      "region": "서울",
+      "kind": "학교 밖 교육",
+      "url": "https://seoulhsc.sen.go.kr",
+      "linkStatus": "ok",
+      "linkNote": "",
+      "fallbackQuery": "서울 고교-대학 연계 프로그램 신청",
+      "applyWindow": "학기별 모집(2026년 1학기 17개 대학 211개 프로그램 운영)",
+      "scope": "대학·공공기관과 연계한 학점 인정 프로그램입니다(3년간 최대 8학점 이내).",
+      "howTo": [
+        "서울고교학점제지원센터 → 고교-대학 연계에서 프로그램 목록과 신청 방법을 확인합니다."
+      ],
+      "notes": "학교장이 학교 내 개설이 어렵다고 판단한 과목·창의적 체험활동에 한해 인정됩니다.",
+      "gradingRuleId": "KR-MOE-2025-OUT-SCHOOL",
+      "gradeDisplayNote": "학교 밖 교육: 원점수·성취도·석차등급 일괄 \"ㆍ\" 입력 (과목명·학점·학습내용 기재)"
+    },
+    {
+      "id": "goe-coCurr",
+      "name": "경기고교학점제 지원센터 — 공동교육과정 개설 현황",
+      "region": "경기",
+      "kind": "거점형·연합형 공동교육과정",
+      "url": "https://more.goe.go.kr/hagjeomje/subList/30300001175",
+      "linkStatus": "ok",
+      "linkNote": "",
+      "fallbackQuery": "경기고교학점제 지원센터 공동교육과정 개설현황 수강신청",
+      "applyWindow": "학기별 공고(지역교육지원청·거점교 일정)",
+      "scope": "온라인·오프라인 공동교육과정 운영 유형과 성적 처리 기준을 안내합니다.",
+      "howTo": [
+        "개설 현황 및 수강신청 메뉴에서 지역별 개설 과목을 확인합니다.",
+        "신청은 소속 학교 확인 절차를 거쳐 진행됩니다."
+      ],
+      "notes": "공동교육과정 과목은 석차등급란을 ‘·’로 표기하고 성취도(3단계 또는 5단계)로 평가합니다.",
+      "gradingRuleId": "KR-MOE-2025-JOINT-ONLINE",
+      "gradeDisplayNote": "공동교육과정·온라인학교: 성취도 등 산출, 석차등급란은 \"ㆍ\"(미산출) 기재"
+    },
+    {
+      "id": "goe-online",
+      "name": "경기이음온학교 (경기온라인학교)",
+      "region": "경기",
+      "kind": "온라인학교",
+      "url": "https://gg-ieumon.goesw.kr/",
+      "linkStatus": "ok",
+      "linkNote": "",
+      "fallbackQuery": "경기이음온학교 온라인 공동교육과정 수강신청",
+      "applyWindow": "학기별 수강 신청(예: 2026학년도 2학기 추가·2027학년도 신청 5.27~6.12)",
+      "scope": "인공지능 융합, 국제 경제, 보건 간호, 스페인어 회화 등 9개 교과(군) 과목을 실시간 온라인으로 운영합니다.",
+      "howTo": [
+        "경기이음온학교 플랫폼에서 개설 강좌와 모집 상태를 확인합니다.",
+        "수강 신청은 재학 중인 학교에 희망 과목이 없는 학생을 대상으로 소속 학교 확인 절차를 거칩니다."
+      ],
+      "notes": "2025년 개교. 일부 과목(인공지능 화학, 보건 간호 등)은 전국 단위 수강 대상으로 확대되었습니다.",
+      "gradingRuleId": "KR-MOE-2025-JOINT-ONLINE",
+      "gradeDisplayNote": "공동교육과정·온라인학교: 성취도 등 산출, 석차등급란은 \"ㆍ\"(미산출) 기재"
+    }
+  ],
+  "regions": {
+    "부산": [
+      {
+        "kind": "지원센터",
+        "name": "부산 고교학점제 지원센터",
+        "url": "https://home.pen.go.kr/hscredit",
+        "linkStatus": "ok",
+        "gradingRuleId": "KR-MOE-2025-JOINT-ONLINE",
+        "gradeDisplayNote": "공동교육과정·온라인학교: 성취도 등 산출, 석차등급란은 \"ㆍ\"(미산출) 기재"
+      },
+      {
+        "kind": "온라인학교",
+        "name": "부산온라인학교",
+        "url": "https://school.busanedu.net/busanonline-h/",
+        "linkStatus": "ok",
+        "gradingRuleId": "KR-MOE-2025-JOINT-ONLINE",
+        "gradeDisplayNote": "공동교육과정·온라인학교: 성취도 등 산출, 석차등급란은 \"ㆍ\"(미산출) 기재"
+      },
+      {
+        "kind": "공동교육과정",
+        "name": "부산 공동교육과정(공동교육과정센터)",
+        "url": "https://co-school.pen.go.kr/comEdu/main/index.do",
+        "linkStatus": "ok",
+        "gradingRuleId": "KR-MOE-2025-JOINT-ONLINE",
+        "gradeDisplayNote": "공동교육과정·온라인학교: 성취도 등 산출, 석차등급란은 \"ㆍ\"(미산출) 기재"
+      }
+    ],
+    "대구": [
+      {
+        "kind": "지원센터",
+        "name": "대구 고교학점제 지원센터",
+        "url": "https://www.dge.go.kr/hakjeom/main.do",
+        "linkStatus": "ok",
+        "gradingRuleId": "KR-MOE-2025-JOINT-ONLINE",
+        "gradeDisplayNote": "공동교육과정·온라인학교: 성취도 등 산출, 석차등급란은 \"ㆍ\"(미산출) 기재"
+      },
+      {
+        "kind": "온라인학교",
+        "name": "대구온라인학교",
+        "url": "https://online.dge.sc.kr/",
+        "linkStatus": "ok",
+        "gradingRuleId": "KR-MOE-2025-JOINT-ONLINE",
+        "gradeDisplayNote": "공동교육과정·온라인학교: 성취도 등 산출, 석차등급란은 \"ㆍ\"(미산출) 기재"
+      },
+      {
+        "kind": "공동교육과정",
+        "name": "대구 공동교육과정",
+        "url": "https://www.dge.go.kr/gongdong/",
+        "linkStatus": "ok",
+        "gradingRuleId": "KR-MOE-2025-JOINT-ONLINE",
+        "gradeDisplayNote": "공동교육과정·온라인학교: 성취도 등 산출, 석차등급란은 \"ㆍ\"(미산출) 기재"
+      }
+    ],
+    "인천": [
+      {
+        "kind": "지원센터",
+        "name": "인천 고교학점제 지원센터",
+        "url": "https://gotoschool.ice.go.kr/hakjeom/main.do",
+        "linkStatus": "ok",
+        "gradingRuleId": "KR-MOE-2025-JOINT-ONLINE",
+        "gradeDisplayNote": "공동교육과정·온라인학교: 성취도 등 산출, 석차등급란은 \"ㆍ\"(미산출) 기재"
+      },
+      {
+        "kind": "온라인학교",
+        "name": "인천온라인학교",
+        "url": "https://iconline.icehs.kr/",
+        "linkStatus": "ok",
+        "gradingRuleId": "KR-MOE-2025-JOINT-ONLINE",
+        "gradeDisplayNote": "공동교육과정·온라인학교: 성취도 등 산출, 석차등급란은 \"ㆍ\"(미산출) 기재"
+      },
+      {
+        "kind": "공동교육과정",
+        "name": "인천 꿈두레 공동교육과정",
+        "url": "https://www.ice.go.kr/hakjeom/na/ntt/selectNttList.do?mi=10626&bbsId=1570",
+        "linkStatus": "ok",
+        "gradingRuleId": "KR-MOE-2025-JOINT-ONLINE",
+        "gradeDisplayNote": "공동교육과정·온라인학교: 성취도 등 산출, 석차등급란은 \"ㆍ\"(미산출) 기재"
+      }
+    ],
+    "전남광주": [
+      {
+        "kind": "온라인학교",
+        "name": "전남온라인학교",
+        "url": "https://jnonline.hs.jne.kr/jnonline_hs/",
+        "linkStatus": "ok",
+        "gradingRuleId": "KR-MOE-2025-JOINT-ONLINE",
+        "gradeDisplayNote": "공동교육과정·온라인학교: 성취도 등 산출, 석차등급란은 \"ㆍ\"(미산출) 기재"
+      },
+      {
+        "kind": "온라인학교",
+        "name": "광주 빛고을온학교",
+        "url": "https://onschool.jge.hs.kr/",
+        "linkStatus": "ok",
+        "gradingRuleId": "KR-MOE-2025-JOINT-ONLINE",
+        "gradeDisplayNote": "공동교육과정·온라인학교: 성취도 등 산출, 석차등급란은 \"ㆍ\"(미산출) 기재"
+      }
+    ],
+    "대전": [
+      {
+        "kind": "지원센터",
+        "name": "대전 고교학점제 지원센터",
+        "url": "https://www.djehcredit.com",
+        "linkStatus": "ok",
+        "gradingRuleId": "KR-MOE-2025-JOINT-ONLINE",
+        "gradeDisplayNote": "공동교육과정·온라인학교: 성취도 등 산출, 석차등급란은 \"ㆍ\"(미산출) 기재"
+      },
+      {
+        "kind": "온라인학교",
+        "name": "대전온라인학교",
+        "url": "https://djonline.djsch.kr/",
+        "linkStatus": "ok",
+        "gradingRuleId": "KR-MOE-2025-JOINT-ONLINE",
+        "gradeDisplayNote": "공동교육과정·온라인학교: 성취도 등 산출, 석차등급란은 \"ㆍ\"(미산출) 기재"
+      },
+      {
+        "kind": "공동교육과정",
+        "name": "대전 너두나두 공동교육과정",
+        "url": "https://djehcredit.com/hscredit/credit/curriculum.php",
+        "linkStatus": "ok",
+        "gradingRuleId": "KR-MOE-2025-JOINT-ONLINE",
+        "gradeDisplayNote": "공동교육과정·온라인학교: 성취도 등 산출, 석차등급란은 \"ㆍ\"(미산출) 기재"
+      }
+    ],
+    "울산": [
+      {
+        "kind": "온라인학교",
+        "name": "울산온라인학교",
+        "url": "https://school.use.go.kr/usonline",
+        "linkStatus": "ok",
+        "gradingRuleId": "KR-MOE-2025-JOINT-ONLINE",
+        "gradeDisplayNote": "공동교육과정·온라인학교: 성취도 등 산출, 석차등급란은 \"ㆍ\"(미산출) 기재"
+      }
+    ],
+    "세종": [
+      {
+        "kind": "온라인학교",
+        "name": "온세종학교",
+        "url": "https://on.sc.kr/index.do",
+        "linkStatus": "ok",
+        "gradingRuleId": "KR-MOE-2025-JOINT-ONLINE",
+        "gradeDisplayNote": "공동교육과정·온라인학교: 성취도 등 산출, 석차등급란은 \"ㆍ\"(미산출) 기재"
+      },
+      {
+        "kind": "공동교육과정",
+        "name": "세종 캠퍼스형 공동교육과정",
+        "url": "https://campus.on.sc.kr/index.do",
+        "linkStatus": "ok",
+        "gradingRuleId": "KR-MOE-2025-JOINT-ONLINE",
+        "gradeDisplayNote": "공동교육과정·온라인학교: 성취도 등 산출, 석차등급란은 \"ㆍ\"(미산출) 기재"
+      }
+    ],
+    "충북": [
+      {
+        "kind": "지원센터",
+        "name": "충북 고교학점제 지원센터",
+        "url": "https://hscredit.cbe.go.kr/home/main.php",
+        "linkStatus": "ok",
+        "gradingRuleId": "KR-MOE-2025-JOINT-ONLINE",
+        "gradeDisplayNote": "공동교육과정·온라인학교: 성취도 등 산출, 석차등급란은 \"ㆍ\"(미산출) 기재"
+      },
+      {
+        "kind": "온라인학교",
+        "name": "충북온라인학교",
+        "url": "https://school.cbe.go.kr/cbonline-h",
+        "linkStatus": "ok",
+        "gradingRuleId": "KR-MOE-2025-JOINT-ONLINE",
+        "gradeDisplayNote": "공동교육과정·온라인학교: 성취도 등 산출, 석차등급란은 \"ㆍ\"(미산출) 기재"
+      },
+      {
+        "kind": "공동교육과정",
+        "name": "충북 공동교육과정",
+        "url": "https://hscredit.cbe.go.kr/home/sub.php?menukey=6453",
+        "linkStatus": "ok",
+        "gradingRuleId": "KR-MOE-2025-JOINT-ONLINE",
+        "gradeDisplayNote": "공동교육과정·온라인학교: 성취도 등 산출, 석차등급란은 \"ㆍ\"(미산출) 기재"
+      }
+    ],
+    "충남": [
+      {
+        "kind": "지원센터",
+        "name": "충남 고교학점제 지원센터(온마당)",
+        "url": "https://onmadang.or.kr",
+        "linkStatus": "ok",
+        "gradingRuleId": "KR-MOE-2025-JOINT-ONLINE",
+        "gradeDisplayNote": "공동교육과정·온라인학교: 성취도 등 산출, 석차등급란은 \"ㆍ\"(미산출) 기재"
+      },
+      {
+        "kind": "온라인학교",
+        "name": "충남온라인학교",
+        "url": "http://www.cnonlineschool.cnehs.kr/",
+        "linkStatus": "ok",
+        "gradingRuleId": "KR-MOE-2025-JOINT-ONLINE",
+        "gradeDisplayNote": "공동교육과정·온라인학교: 성취도 등 산출, 석차등급란은 \"ㆍ\"(미산출) 기재"
+      },
+      {
+        "kind": "공동교육과정",
+        "name": "충남 참학력 공동교육과정",
+        "url": "https://onmadang.or.kr/safety/jointcurricula.html",
+        "linkStatus": "ok",
+        "gradingRuleId": "KR-MOE-2025-JOINT-ONLINE",
+        "gradeDisplayNote": "공동교육과정·온라인학교: 성취도 등 산출, 석차등급란은 \"ㆍ\"(미산출) 기재"
+      }
+    ],
+    "전북": [
+      {
+        "kind": "지원센터",
+        "name": "전북 고교학점제 지원센터",
+        "url": "https://jbecredit.kr",
+        "linkStatus": "ok",
+        "gradingRuleId": "KR-MOE-2025-JOINT-ONLINE",
+        "gradeDisplayNote": "공동교육과정·온라인학교: 성취도 등 산출, 석차등급란은 \"ㆍ\"(미산출) 기재"
+      },
+      {
+        "kind": "온라인학교",
+        "name": "전북온라인학교",
+        "url": "https://school.jbedu.kr/jbon",
+        "linkStatus": "ok",
+        "gradingRuleId": "KR-MOE-2025-JOINT-ONLINE",
+        "gradeDisplayNote": "공동교육과정·온라인학교: 성취도 등 산출, 석차등급란은 \"ㆍ\"(미산출) 기재"
+      },
+      {
+        "kind": "공동교육과정",
+        "name": "전북 공동교육과정",
+        "url": "https://jbecredit.kr/lecture/",
+        "linkStatus": "ok",
+        "gradingRuleId": "KR-MOE-2025-JOINT-ONLINE",
+        "gradeDisplayNote": "공동교육과정·온라인학교: 성취도 등 산출, 석차등급란은 \"ㆍ\"(미산출) 기재"
+      }
+    ],
+    "경북": [
+      {
+        "kind": "지원센터",
+        "name": "경북 고교학점제 지원센터",
+        "url": "https://curri.gyo6.net",
+        "linkStatus": "ok",
+        "gradingRuleId": "KR-MOE-2025-JOINT-ONLINE",
+        "gradeDisplayNote": "공동교육과정·온라인학교: 성취도 등 산출, 석차등급란은 \"ㆍ\"(미산출) 기재"
+      },
+      {
+        "kind": "온라인학교",
+        "name": "경북온라인학교",
+        "url": "https://school.gyo6.net/gbonline/",
+        "linkStatus": "ok",
+        "gradingRuleId": "KR-MOE-2025-JOINT-ONLINE",
+        "gradeDisplayNote": "공동교육과정·온라인학교: 성취도 등 산출, 석차등급란은 \"ㆍ\"(미산출) 기재"
+      },
+      {
+        "kind": "공동교육과정",
+        "name": "경북 공동교육과정",
+        "url": "https://school.gyo6.net/coschool/main.do",
+        "linkStatus": "ok",
+        "gradingRuleId": "KR-MOE-2025-JOINT-ONLINE",
+        "gradeDisplayNote": "공동교육과정·온라인학교: 성취도 등 산출, 석차등급란은 \"ㆍ\"(미산출) 기재"
+      }
+    ],
+    "경남": [
+      {
+        "kind": "공동교육과정",
+        "name": "경남 고교학점제 지원센터 공동교육과정 안내",
+        "url": "https://www.gne.go.kr/h-creditsystem/education/introduction/introduction_01.jsp",
+        "linkStatus": "ok",
+        "gradingRuleId": "KR-MOE-2025-JOINT-ONLINE",
+        "gradeDisplayNote": "공동교육과정·온라인학교: 성취도 등 산출, 석차등급란은 \"ㆍ\"(미산출) 기재"
+      }
+    ],
+    "제주": [
+      {
+        "kind": "지원센터",
+        "name": "제주 고교학점제 지원센터",
+        "url": "https://jhscs.jje.go.kr",
+        "linkStatus": "ok",
+        "gradingRuleId": "KR-MOE-2025-JOINT-ONLINE",
+        "gradeDisplayNote": "공동교육과정·온라인학교: 성취도 등 산출, 석차등급란은 \"ㆍ\"(미산출) 기재"
+      },
+      {
+        "kind": "온라인학교",
+        "name": "제주온라인학교",
+        "url": "https://school.jje.go.kr/jejuon/",
+        "linkStatus": "ok",
+        "gradingRuleId": "KR-MOE-2025-JOINT-ONLINE",
+        "gradeDisplayNote": "공동교육과정·온라인학교: 성취도 등 산출, 석차등급란은 \"ㆍ\"(미산출) 기재"
+      },
+      {
+        "kind": "공동교육과정",
+        "name": "제주 공동교육과정 안내",
+        "url": "https://jhscs.jje.go.kr/commcurr/guide.do",
+        "linkStatus": "ok",
+        "gradingRuleId": "KR-MOE-2025-JOINT-ONLINE",
+        "gradeDisplayNote": "공동교육과정·온라인학교: 성취도 등 산출, 석차등급란은 \"ㆍ\"(미산출) 기재"
+      }
+    ],
+    "서울": [
+      {
+        "kind": "지원센터·공동교육과정",
+        "name": "서울고교학점제지원센터(콜라캠퍼스·고교-대학연계)",
+        "url": "https://seoulhsc.sen.go.kr",
+        "linkStatus": "ok",
+        "gradingRuleId": "KR-MOE-2025-JOINT-ONLINE",
+        "gradeDisplayNote": "공동교육과정·온라인학교: 성취도 등 산출, 석차등급란은 \"ㆍ\"(미산출) 기재"
+      },
+      {
+        "kind": "온라인학교",
+        "name": "서울온라인학교",
+        "url": "https://seoulonline.sen.hs.kr/",
+        "linkStatus": "ok",
+        "gradingRuleId": "KR-MOE-2025-JOINT-ONLINE",
+        "gradeDisplayNote": "공동교육과정·온라인학교: 성취도 등 산출, 석차등급란은 \"ㆍ\"(미산출) 기재"
+      }
+    ],
+    "경기": [
+      {
+        "kind": "공동교육과정",
+        "name": "경기고교학점제 지원센터 공동교육과정",
+        "url": "https://more.goe.go.kr/hagjeomje/subList/30300001175",
+        "linkStatus": "ok",
+        "gradingRuleId": "KR-MOE-2025-JOINT-ONLINE",
+        "gradeDisplayNote": "공동교육과정·온라인학교: 성취도 등 산출, 석차등급란은 \"ㆍ\"(미산출) 기재"
+      },
+      {
+        "kind": "온라인학교",
+        "name": "경기이음온학교",
+        "url": "https://gg-ieumon.goesw.kr/",
+        "linkStatus": "ok",
+        "gradingRuleId": "KR-MOE-2025-JOINT-ONLINE",
+        "gradeDisplayNote": "공동교육과정·온라인학교: 성취도 등 산출, 석차등급란은 \"ㆍ\"(미산출) 기재"
+      }
+    ],
+    "강원": [
+      {
+        "kind": "지원센터·공동교육과정",
+        "name": "강원특별자치도교육청 고교학점제지원센터",
+        "url": "https://hscredit.gwe.go.kr",
+        "linkStatus": "ok",
+        "gradingRuleId": "KR-MOE-2025-JOINT-ONLINE",
+        "gradeDisplayNote": "공동교육과정·온라인학교: 성취도 등 산출, 석차등급란은 \"ㆍ\"(미산출) 기재"
+      },
+      {
+        "kind": "온라인학교 안내",
+        "name": "고교학점제 시·도별 온라인학교 바로가기(강원)",
+        "url": "https://www.hscredit.kr/sido",
+        "linkStatus": "ok",
+        "gradingRuleId": "KR-MOE-2025-JOINT-ONLINE",
+        "gradeDisplayNote": "공동교육과정·온라인학교: 성취도 등 산출, 석차등급란은 \"ㆍ\"(미산출) 기재"
+      }
+    ],
+    "광주": [
+      {
+        "kind": "온라인학교",
+        "name": "광주 빛고을온학교",
+        "url": "https://onschool.jge.hs.kr/",
+        "linkStatus": "ok",
+        "gradingRuleId": "KR-MOE-2025-JOINT-ONLINE",
+        "gradeDisplayNote": "공동교육과정·온라인학교: 성취도 등 산출, 석차등급란은 \"ㆍ\"(미산출) 기재"
+      }
+    ],
+    "전남": [
+      {
+        "kind": "온라인학교",
+        "name": "전남온라인학교",
+        "url": "https://jnonline.hs.jne.kr/jnonline_hs/",
+        "linkStatus": "ok",
+        "gradingRuleId": "KR-MOE-2025-JOINT-ONLINE",
+        "gradeDisplayNote": "공동교육과정·온라인학교: 성취도 등 산출, 석차등급란은 \"ㆍ\"(미산출) 기재"
+      }
+    ]
+  }
+}
