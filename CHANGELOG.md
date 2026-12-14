@@ -1,5 +1,12 @@
 # CHANGELOG.md — 과목나침반 변경 이력
 
+## [2.0.0-beta] - 2026-12-14 (대학 권장과목 원문 74교 반영)
+### 대학 권장과목 상태 원문 대조 갱신 (`W2-04`)
+- **미확인 82교 중 74교 `unspecified` 반영**: 대학이 공개한 「2028학년도 대학입학전형 시행계획」 원문(PDF·HWP·HWPX·ZIP)을 내려받아 전문을 검색해 모집단위별 권장과목·전공연계과목 지정 항목이 없음을 확인했습니다. 2차 확인으로 과학기술원 4교(KAIST·GIST·DGIST·KENTECH)와 경인교육대학교(배포용 HWP 본문 복호화, 502문단)를 추가 해결했습니다. 추정으로 상태를 올린 대학은 없습니다.
+- **결과**: `unspecified` 75 → **149**, `unverified` 80 → **8**, `needs_manual` 2 → **0** (`specified` 45 · `specified_admission` 4 유지). 남은 8교는 경찰대학·사관학교 4교·한국방송통신대학교·한국예술종합학교·한국전통문화대학교로, 2028 시행계획이 아직 공표되지 않았거나 원문 확보가 막혀 `unverified`를 유지했습니다.
+- **메타 정합화**: `data/universities.json` `meta.statusCount`를 배열 실제 집계와 일치시키고 `unitTotal` 1013 → **1053**, `updatedAt` → 2026-12-14으로 정정했습니다.
+- **미지정 문구 유지**: 모든 `unspecified` 레코드에 “권장과목 미지정은 이수 제한이 없다는 뜻이 아니며, 대학이 공개한 자료가 없다는 뜻”과 “별도 권장과목 안내 공개 시 갱신 필요” 문구를 유지했습니다.
+
 ## [2.0.0-beta] - 2026-12-07 (Maintenance Handoff)
 ### Operational Batch Hardening & Development Freeze (`DEC-016`)
 - **자동 연도·순환 점검·차년도 확인**: `27_refresh.py`에 `--rotate`(체크포인트 순환) 및 `--rotate-weekly`(CI 46주 순환)·`--probe-next-year`(차년도 공시 확인)를 추가하고, 배치 3종과 `data-health.yml`의 `2026` 기본값 하드코딩을 제거했습니다(`AUTO` / `SC_DISCLOSURE_YEAR` / 사용자 지정 우선).
