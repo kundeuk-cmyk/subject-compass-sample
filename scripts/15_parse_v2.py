@@ -639,7 +639,7 @@ def parse_grid_doc(path, ext):
 
     known = score(best)[1]
     if known < 15:
-        # ① 그림으로 붙은 편제표 OCR ② 칸 안의 표준 과목명만 모으기 — 둘 중 나은 쪽
+        # ① 그림으로 붙은 편제표 OCR ② 칸 안의 표준 과목명만 모으기 ③ 학기 열 아래 여러 과목이 나열된 칸
         img = None
         if ext == '.hwpx':
             img = parse_hwpx_images(path)
@@ -657,7 +657,15 @@ def parse_grid_doc(path, ext):
                      'cohortYear': None, 'subjects': hs, 'rows': len(rows),
                      'rowsWithSemester': sum(1 for v in hs.values() if v['terms']),
                      'reason': '표 구조를 일부만 인식 — 칸에 적힌 과목명만 확인(학년·학기 귀속 일부 미확인)'}
-        cands = [x for x in (best, img, loose) if x]
+        multi = None
+        mt = gridparse.multi_subject_rows(pairs)
+        if mt:
+            mrows = mt['rows']
+            curriculum.assign_groups(mrows)
+            mr = decide(mt.get('cohort'), rows_to_subjects(mrows), mrows, ext.lstrip('.') + '-cell')
+            mr['cohorts'] = [mt['cohort']] if mt.get('cohort') else []
+            multi = mr
+        cands = [x for x in (best, img, loose, multi) if x]
         if cands:
             return max(cands, key=score)
     return best

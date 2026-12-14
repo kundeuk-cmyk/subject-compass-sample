@@ -165,6 +165,11 @@ def manifest_from_harvest(year, harvest_path=None, data_dir=None):
         titles = []
         if s.get('sourceFile'):
             titles.append(s['sourceFile'])
+        # 이미 확인한 보조 첨부(공시에 추가된 편제·시간배당 보고서 등)는 변동으로 다시 잡지 않는다
+        for alt in (s.get('sourceAlternatives') or []):
+            t = alt.get('title') if isinstance(alt, dict) else alt
+            if t and t not in titles:
+                titles.append(t)
         for v in (s.get('versions') or {}).values():
             vf = v.get('f')
             if vf and vf not in titles:

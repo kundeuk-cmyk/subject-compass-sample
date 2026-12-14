@@ -215,7 +215,7 @@ def run(verify_only=False):
     os.makedirs(QA_DIR, exist_ok=True)
     dev_list, holdout_list = stratified_split(partial_schools, n_each=50)
     split_payload = {
-        'generatedAt': '2026-12-06',
+        'generatedAt': '2026-12-14',
         'totalPartial': len(partial_schools),
         'dev_sample_ids': [s['id'] for s in dev_list],
         'qa_holdout_ids': [s['id'] for s in holdout_list],
@@ -294,9 +294,9 @@ def run(verify_only=False):
     hold_stats = summarize_group([id_map[i] for i in split_payload['qa_holdout_ids']])
 
     lines = [
-        '# `partial` 845교 품질 감사 보고서 (개발용 50교 vs 독립 검증용 50교)',
+        '# `partial` 학교 품질 감사 보고서 (개발용 50교 vs 독립 검증용 50교)',
         '',
-        '> **생성일**: 2026-12-06 · **원칙**: `partial`→`verified` 임의 상향 0건, 미확인 과목은 `data_unavailable` 유지.',
+        '> **생성일**: 2026-12-14 · **원칙**: `partial`→`verified` 임의 상향 0건, 미확인 과목은 `data_unavailable` 유지.',
         '',
         '## 1. 전국 1,811교 현황 요약',
         f'- 전체 학교: **{len(all_schools)}교** (`verified`: {status_counts["verified"]}, `partial`: {status_counts["partial"]}, `needs_manual`: {status_counts["needs_manual"]})',

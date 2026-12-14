@@ -356,8 +356,21 @@
   var chkConsent = document.getElementById('chkAiConsent');
   var btnRunAi = document.getElementById('btnRunAiBriefing');
   document.getElementById('btnOpenAiBriefing').addEventListener('click', function () {
+    var cfg = window.Store.getSettings();
+    var out = document.getElementById('aiBriefingOut');
+    var hasKey = cfg.llmProvider && cfg.llmProvider !== 'none' && !!cfg.llmKey;
+    var facts = state.lastFacts || {};
+    var hasFacts = !!(facts.school || (facts.targets && facts.targets.length));
     chkConsent.checked = false;
     btnRunAi.disabled = true;
+    // 키·사실이 없으면 동의 체크 전에 이유를 먼저 알려 준다(실행 후 오류로 끝나지 않게)
+    if (!hasKey) {
+      out.textContent = '이 브라우저 세션에 LLM 제공자·API 키가 설정되어 있지 않습니다. 같은 화면의 ‘세션 API 키 및 설정 백업’에서 제공자와 키를 저장하면 사용할 수 있고, 키 없이도 비LLM 상담 보고서 스튜디오로 같은 내용을 만들 수 있습니다.';
+    } else if (!hasFacts) {
+      out.textContent = '먼저 위에서 고교와 목표 모집단위를 고르면 브리핑에 쓸 사실이 준비됩니다.';
+    } else {
+      out.textContent = '동의 체크 후 ‘요약 생성’을 누르세요.';
+    }
     aiDlg.showModal();
   });
   chkConsent.addEventListener('change', function () { btnRunAi.disabled = !chkConsent.checked; });

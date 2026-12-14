@@ -4,23 +4,53 @@
 `tbl.py`가 PDF의 좌표로 하는 일을, 셀 주소가 있는 문서에서는 셀 주소로 한다.
 """
 import html as htmllib
-import io, json, os, re, subprocess, zipfile
+import io, json, os, re, subprocess, sys, zipfile
 from collections import Counter
 
 BASE = os.path.dirname(os.path.abspath(__file__)) + '/..'
+if os.path.dirname(os.path.abspath(__file__)) not in sys.path:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import subjectdict as _sd  # noqa: E402  (사전 표기 대조용)
 HWP_HTML = os.environ.get('HWP5HTML') or 'hwp5html'
 
 
 # ---------- 문서 → 격자 + 표 앞 텍스트 ----------
-def grids_xlsx(path):
+def _load_xlsx(path):
+    """엑셀을 연다. 스타일 표가 깨진 파일(style_id 범위 초과)은 읽기 전용 모드로 다시 연다.
+
+    읽기 전용 모드는 셀 스타일을 붙이지 않으므로 openpyxl 의 IndexError 를 피할 수 있다.
+    (예: 전주한일고 2026 재학생 교육과정 편성표)
+    """
     import openpyxl
+    try:
+        return openpyxl.load_workbook(path, data_only=True), False
+    except (IndexError, KeyError, ValueError):
+        return openpyxl.load_workbook(path, data_only=True, read_only=True), True
+
+
+def _trim_grid(grid, max_cols=120):
+    """행 끝의 빈 칸과 완전히 빈 뒷행을 잘라 낸다(읽기 전용 모드의 16,384열 대응)."""
+    rows = []
+    for row in grid:
+        last = -1
+        for i, v in enumerate(row[:max_cols]):
+            if v:
+                last = i
+        rows.append(row[:last + 1] if last >= 0 else [])
+    while rows and not rows[-1]:
+        rows.pop()
+    return rows
+
+
+def grids_xlsx(path):
     out = []
-    wb = openpyxl.load_workbook(path, data_only=True)
+    wb, readonly = _load_xlsx(path)
     for ws in wb.worksheets:
         grid = [[('' if v is None else str(v)).replace('\n', ' ').strip() for v in row]
                 for row in ws.iter_rows(values_only=True)]
-        # 병합 셀: 왼쪽 위 값만 있으므로 값을 채워 넣는다
-        for rng in ws.merged_cells.ranges:
+        # 병합 셀: 왼쪽 위 값만 있으므로 값을 채워 넣는다(읽기 전용 모드는 병합 정보가 없다)
+        ranges = getattr(getattr(ws, 'merged_cells', None), 'ranges', []) or []
+        for rng in ranges:
             v = grid[rng.min_row - 1][rng.min_col - 1] if rng.min_row - 1 < len(grid) else ''
             if not v:
                 continue
@@ -28,8 +58,11 @@ def grids_xlsx(path):
                 for c in range(rng.min_col - 1, min(rng.max_col, len(grid[r]) if r < len(grid) else 0)):
                     if not grid[r][c]:
                         grid[r][c] = v
+        grid = _trim_grid(grid)
         prelude = ws.title + ' || ' + ' '.join(' '.join(r) for r in grid[:6])
         out.append({'grid': grid, 'prelude': prelude, 'where': ws.title})
+    if readonly:
+        wb.close()
     return out
 
 
@@ -396,6 +429,155 @@ def parse_grid(grid, prelude=''):
     m = re.search(r'(20\d\d)\s*학년도?\s*(?:입학|신입생)', prelude or '')
     cohort = m.group(1) if m else None
     return {'cohort': cohort, 'rows': rows, 'title': (prelude or '')[-100:]}
+
+
+SEM_RE = re.compile(r'([123])\s*학기')
+GRADE_RE = re.compile(r'([123])\s*학년')
+CELL_CREDIT = re.compile(r'[\s]*[\(（]\s*(\d{1,2})\s*[\)）]')
+
+
+_SORTED_NAMES = None
+
+
+def _sorted_names():
+    global _SORTED_NAMES
+    if _SORTED_NAMES is None:
+        _SORTED_NAMES = sorted(set(_sd.DICT_KEYS.values()), key=lambda n: -len(_sd.key_of(n)))
+    return _SORTED_NAMES
+
+
+def _norm_space(text):
+    t = re.sub(r'[\u3000\u00a0]', ' ', str(text or ''))
+    t = t.replace('·', ' ').replace('ㆍ', ' ').replace('∙', ' ').replace('・', ' ')
+    return re.sub(r'\s+', ' ', t).strip()
+
+
+def _names_in_text(text):
+    """문자열 안의 표준 과목명만 긴 이름 우선으로 뽑는다.
+
+    사전 이름을 긴 것부터 찾아 지운 뒤 남은 글자를 따져, 매칭된 글자가 전체의 70% 이상일 때만
+    '과목 나열'로 인정한다(서술 문장·머리글 배제). 억지 분해는 하지 않는다.
+    """
+    body = _norm_space(text)
+    if not body:
+        return []
+    if _sd.key_of(body) in _sd.DICT_KEYS and len(_sd.key_of(body)) >= 2:
+        nm = _sd.DICT_KEYS[_sd.key_of(body)]
+        if _sd.key_of(nm) not in ('국어', '수학', '영어', '사회', '과학', '음악', '미술', '체육', '정보', '기술'):
+            return [nm]
+    work = body
+    found = []
+    for name in _sorted_names():
+        if len(_sd.key_of(name)) < 2:
+            continue
+        if name in work:
+            cnt = work.count(name)
+            work = work.replace(name, '\u00a7')
+            found.extend([name] * cnt)
+    # 사전에 없는 글자가 절반을 넘으면 과목 나열로 보지 않는다
+    letters = len(re.sub(r'[\s\d\u00a7()\[\]{}.,;:/\-–—+*※○●◎◇◆★☆\'"]', '', body))
+    if not found or letters <= 0:
+        return []
+    matched = sum(len(_sd.key_of(n)) for n in found)
+    if matched / letters < 0.7:
+        return []
+    uniq = []
+    for n in found:
+        if n not in uniq:
+            uniq.append(n)
+    return uniq
+
+
+def _cell_names(text):
+    """한 칸에 나열된 표준 과목명과 괄호 학점을 뽑는다.
+
+    · `과목명(3)` 의 괄호 숫자는 바로 앞 과목의 학점으로만 붙인다.
+    """
+    raw = re.sub(r'[\u3000\u00a0]', ' ', str(text or ''))
+    spans = list(CELL_CREDIT.finditer(raw))
+    if not spans:
+        return [(n, None) for n in _names_in_text(raw)]
+    segs, pos = [], 0
+    for m in spans:
+        segs.append(raw[pos:m.start()])
+        pos = m.end()
+    segs.append(raw[pos:])
+    out = []
+    for i, seg in enumerate(segs):
+        ns = _names_in_text(seg)
+        cr = None
+        if i < len(spans):
+            try:
+                v = int(spans[i].group(1))
+                cr = v if 1 <= v <= 12 else None
+            except ValueError:
+                cr = None
+        for j, n in enumerate(ns):
+            out.append((n, cr if (cr and j == len(ns) - 1) else None))
+    uniq, seen = [], set()
+    for n, c in out:
+        if n in seen:
+            continue
+        seen.add(n)
+        uniq.append((n, c))
+    return uniq
+
+
+def multi_subject_rows(pairs):
+    """학기 열 머리글 아래 한 칸에 여러 과목이 나열된 표를 읽는다.
+
+    예) 1학년/1학기 칸에 '공통국어1(4) 공통수학1' 처럼 과목이 이어서 적힌 표.
+    돌려주는 값: {'cohort', 'rows', 'title'} 또는 None. 학년·학기는 머리글에서만 가져온다.
+    """
+    best = None
+    for grid, prelude in pairs or []:
+        if not grid:
+            continue
+        ncol = max((len(r) for r in grid), default=0)
+        hdr = None
+        for ri, row in enumerate(grid[:12]):
+            if sum(1 for c in row if SEM_RE.search(c or '')) >= 2:
+                hdr = ri
+                break
+        if hdr is None:
+            continue
+        cols = {}
+        for c in range(ncol):
+            cell = grid[hdr][c] if c < len(grid[hdr]) else ''
+            m = SEM_RE.search(cell or '')
+            if not m:
+                continue
+            term = int(m.group(1))
+            grade = None
+            for r in range(hdr, -1, -1):
+                g = GRADE_RE.search((grid[r][c] if c < len(grid[r]) else '') or '')
+                if g:
+                    grade = int(g.group(1))
+                    break
+            if grade in (1, 2, 3) and term in (1, 2):
+                cols[c] = (grade, term)
+        if len(cols) < 2:
+            continue
+        rows = []
+        for ri in range(hdr + 1, len(grid)):
+            row = grid[ri]
+            for c, (grade, term) in cols.items():
+                if c >= len(row):
+                    continue
+                for name, credit in _cell_names(row[c]):
+                    sems = [None] * 6
+                    sems[(grade - 1) * 2 + (term - 1)] = credit if credit else 'x'
+                    rows.append({'subject': name, 'type': '', 'gua': '', 'sems': sems,
+                                 'credit': credit, 'rowRef': f'row {ri + 1}·col {c + 1}'})
+        names = {r['subject'] for r in rows}
+        if len(names) < 8 or len(rows) < 10:
+            continue
+        m = re.search(r'(20\d\d)\s*학년도?\s*(?:입학|신입생)', prelude or '')
+        cand = {'cohort': m.group(1) if m else None, 'rows': rows, 'title': (prelude or '')[-100:],
+                'names': len(names)}
+        if best is None or cand['names'] > best['names']:
+            best = cand
+    return best
 
 
 def tables_of(path, ext):

@@ -32,7 +32,8 @@ def classify_reason(reason_text):
     r = (reason_text or '').strip()
     if not r:
         return 'NO_ATTACHMENT'
-    if any(kw in r for kw in ('첨부파일을 내려받지 못했', 'BadZipFile', 'IndexError', '손상·오류')):
+    if any(kw in r for kw in ('첨부파일을 내려받지 못했', 'BadZipFile', 'IndexError', '손상·오류',
+                               '첨부파일 자체가 없', '편제표 원문이 없')):
         return 'NO_ATTACHMENT'
     if any(kw in r for kw in ('스캔 이미지', '텍스트를 얻지 못함', 'OCR로')):
         return 'LOW_SCAN_QUALITY'
