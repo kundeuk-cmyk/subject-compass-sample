@@ -859,7 +859,7 @@
     document.getElementById('st-Partial').textContent = sc.partial;
     document.getElementById('st-Manual').textContent = sc.needs_manual;
     document.getElementById('st-Pdf').textContent = '∞';
-    document.getElementById('footDate').textContent = (global.Data.meta.schools.generatedAt || '2026-12-06') + ' 기준';
+    document.getElementById('footDate').textContent = (global.Data.meta.schools.generatedAt || '2026-12-14') + ' 기준';
     var aboutUni = document.getElementById('aboutUniStats');
     if (aboutUni && global.Data.meta && global.Data.meta.universities && global.Data.meta.universities.statusCount) {
       var uSc = global.Data.meta.universities.statusCount;
