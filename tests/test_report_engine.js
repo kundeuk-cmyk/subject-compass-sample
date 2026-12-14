@@ -216,7 +216,7 @@ check('24_forbidden_word_in_memo_is_caught', () => {
 check('25_beta_notice_and_reference_date_included', () => {
   const m = ReportEngine.buildReportModel(buildSampleCtx());
   assert.strictEqual(m.serviceVersion, 'V2.0 Beta');
-  assert.strictEqual(m.dataReferenceDate, '2026-12-06');
+  assert.strictEqual(m.dataReferenceDate, '2026-12-14');
   assert.ok(m.betaNotice.includes('원문'));
   assert.ok(ReportEngine.toMarkdown(m).includes('V2.0 Beta'));
   assert.ok(ReportEngine.toPrintableHtml(m).includes('V2.0 Beta'));

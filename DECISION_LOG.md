@@ -107,3 +107,8 @@
   3. `scripts/ops_staging.py`를 신설하여 일시별 누적 백업(`backup`, 기존 백업 무삭제), 사본·원본 SHA-256 및 원천별 구분(`neisTimetable=connection_checked_only`, `universityRecommended=out_of_batch_scope`)을 기록하는 `staging_manifest.json`(`write-manifest`), 재수집/재파싱 없는 해시 검증 반영(`publish`), 신규 생성 파일까지 제거해 SHA-256 완전 일치를 보장하는 `rollback`, 관리자 별도 `[Y/N]` 승인 기반 정적 번들 배포·운영 URL 점검(`deploy-bundle`)을 구현하였다.
   4. `data-health.yml`에서 `listForRepo` + `createComment`로 기존 미해결 Issue에 점검 결과를 누적해 중복 Issue 생성을 차단하였으며, 기존 웹 UI·운영 `data/`·`gh-pages`(`dbba25db16e2dee01f5dd237540121263beef344`)를 무변경 유지한 채 신규 기능 개발을 종료하고 유지보수 단계로 전환한다(`W2-01`·`W6-01`은 별도 트랙으로 유지).
 - **사유**: 외부 코드 검수에서 지적된 10개 운영 안정성 결함을 해소하고, 무인 덮어쓰기·백업 유실·이슈 도배 없는 장기 운영 유지보수 체계를 확정하기 위함.
+
+## DEC-017: 데이터 기준일 표기를 실제 데이터(2026-12-14)로 동기화 — 테스트 기대값 1건 정정 (2026-12-14)
+- **결정**: 화면·보고서에 하드코딩돼 있던 데이터 기준일을 `2026-12-14`로 맞췄다(`js/core/shell.js` 푸터·30초 안내, `index.html`, `guide.html`, `js/engines/report-engine.js` 기본값·베타 고지, `js/app.js` 폴백).
+- **테스트 정정**: `tests/test_report_engine.js` `25_beta_notice_and_reference_date_included`의 기대값 `dataReferenceDate`를 `'2026-12-06'` → `'2026-12-14'`로 바꿨다. 12-14 데이터 갱신(고교 `needs_manual` 79→76교, 대학 `unspecified` 74교)으로 `data/stats_summary.json` `generatedAt`이 2026-12-14이 되었는데 화면·보고서만 12-06을 표시하던 불일치를 없애기 위한 것이다. 그 외 기대값·검증 항목은 변경하지 않았다.
+- **사유**: `AGENTS.md §5`(테스트 기대값 수정 시 근거 기록) 준수. 데이터 기준일은 사용자가 보고서의 신선도를 판단하는 근거이므로 실제 데이터 날짜와 다르면 안 된다.

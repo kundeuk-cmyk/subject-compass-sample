@@ -106,13 +106,13 @@
 
     var versions = {
       serviceVersion: 'V2.0 Beta',
-      dataReferenceDate: '2026-12-06',
+      dataReferenceDate: '2026-12-14',
       generatedAt: ctx.generatedAt || new Date().toISOString().slice(0, 10),
       schoolCurriculumVersion: prov.schoolCurriculumVersion || ((ctx.cohortYear || school.cohortYear || '미확인') + '학년도 입학생 편제'),
       universityAdmissionVersion: prov.universityAdmissionVersion || '2028학년도 대입 기준',
       policyVersion: (ctx.policySummary && ctx.policySummary.policyVersion) || prov.policyVersion || '2026.2'
     };
-    var betaNotice = '본 보고서는 과목나침반 V2.0 Beta(데이터 기준일 2026-12-06)에서 공시·입학처·NEIS 자료를 바탕으로 생성되었습니다. 자동 추출 과정의 누락 가능성이 있으므로 최종 교육과정 설계·진학 의사결정 전 반드시 해당 고교 교육과정 편제표와 대학 입학처 공식 원문을 직접 확인하시기 바랍니다.';
+    var betaNotice = '본 보고서는 과목나침반 V2.0 Beta(데이터 기준일 2026-12-14)에서 공시·입학처·NEIS 자료를 바탕으로 생성되었습니다. 자동 추출 과정의 누락 가능성이 있으므로 최종 교육과정 설계·진학 의사결정 전 반드시 해당 고교 교육과정 편제표와 대학 입학처 공식 원문을 직접 확인하시기 바랍니다.';
 
     var sources = [];
     if (school.homepage || school.sourceFile) {
@@ -210,7 +210,7 @@
     var lines = [
       '# ' + (m.title || '교육과정 설계 분석 보고서'),
       '',
-      '- **서비스 버전**: ' + (m.serviceVersion || 'V2.0 Beta') + ' (데이터 기준일: ' + (m.dataReferenceDate || '2026-12-06') + ')',
+      '- **서비스 버전**: ' + (m.serviceVersion || 'V2.0 Beta') + ' (데이터 기준일: ' + (m.dataReferenceDate || '2026-12-14') + ')',
       '- **생성 방식**: 데이터 기반 결정적 분석(비LLM 오프라인 생성)',
       '- **학교 편제 기준**: ' + ((m.versions && m.versions.schoolCurriculumVersion) || '-'),
       '- **대학 입학안내 기준**: ' + ((m.versions && m.versions.universityAdmissionVersion) || '-'),
@@ -298,7 +298,7 @@
       '<article class="report-doc">',
       '<header class="report-head"><h1>' + escHtml(m.title) + '</h1>',
       '<p class="report-meta">' + escHtml(m.serviceVersion || 'V2.0 Beta') +
-        ' (데이터 기준일 ' + escHtml(m.dataReferenceDate || '2026-12-06') + ')' +
+        ' (데이터 기준일 ' + escHtml(m.dataReferenceDate || '2026-12-14') + ')' +
         ' · 학교 편제: ' + escHtml(m.versions && m.versions.schoolCurriculumVersion) +
         ' · 대입 자료: ' + escHtml(m.versions && m.versions.universityAdmissionVersion) +
         ' · 정책 버전: ' + escHtml(m.versions && m.versions.policyVersion) + '</p>' +
