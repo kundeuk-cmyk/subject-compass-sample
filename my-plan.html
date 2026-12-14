@@ -149,11 +149,11 @@
 
   <dialog id="aiBriefingDialog" class="v2-dialog" aria-labelledby="aiDlgTitle">
     <div class="dialog-head">
-      <h2 id="aiDlgTitle" style="margin:0;font-size:1.125rem">선택적 LLM 상담 브리핑 (명시적 동의 게이트)</h2>
+      <h2 id="aiDlgTitle" style="margin:0;font-size:1.125rem">선택적 AI 요약 브리핑(동의 후 실행)</h2>
       <button type="button" class="btn btn-sm" id="btnCloseAiDlg" aria-label="창 닫기">×</button>
     </div>
     <div class="dialog-body stack">
-      <div class="banner banner-info">구조화된 FACTS(학교·과목·수치)만 외부 LLM으로 전송하며, 상담 메모와 자유 텍스트는 자동 제거됩니다.</div>
+      <div class="banner banner-info">선택한 고교·과목·수치 정보만 외부 LLM으로 전송하며, 상담 메모와 자유롭게 쓴 글은 전송 전에 자동으로 제거됩니다.</div>
       <label class="row" style="align-items:flex-start">
         <input type="checkbox" id="chkAiConsent" style="width:18px;height:18px;margin-top:2px">
         <span>선택한 고교·모집단위 과목 데이터를 본인이 입력한 세션 API 키로 외부 LLM에 전송하는 데 동의합니다.</span>
